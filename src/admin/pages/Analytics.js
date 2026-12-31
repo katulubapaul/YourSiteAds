@@ -423,7 +423,10 @@ export default function Analytics() {
 								<span className="ywa-muted">
 									{ sprintf(
 										/* translators: %s: average CTR */
-										__( 'CTR at or above %s', 'yourwordpressad' ),
+										__(
+											'CTR at or above %s',
+											'yourwordpressad'
+										),
 										pct( d.ranking.average_ctr )
 									) }
 								</span>
