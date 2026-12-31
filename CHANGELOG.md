@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-31
+
 ### Changed
 - The GitHub repository moved to https://github.com/katulubapaul/YourSiteAds. Links in the plugin header, admin Documentation page and docs point to the new address (the old address redirects).
 
@@ -46,3 +48,7 @@ First public release.
 - Reports for ads, campaigns and advertisers in branded PDF, CSV and print-friendly HTML; secure share links with expiry and revocation.
 - Optimization engine with statistically tested recommendations, apply/revert, audit history and optional daily automatic optimization.
 - REST API (`yoursiteads/v1`), hooks and filters, documentation, PHPUnit integration test suite.
+
+[Unreleased]: https://github.com/katulubapaul/YourSiteAds/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/katulubapaul/YourSiteAds/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/katulubapaul/YourSiteAds/releases/tag/v1.0.0

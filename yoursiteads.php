@@ -3,7 +3,7 @@
  * Plugin Name:       YourSiteAds
  * Plugin URI:        https://github.com/katulubapaul/YourSiteAds
  * Description:       Sell and run your own advertisements: banners, text and HTML ads with smart rotation, targeting, privacy-friendly analytics, PDF/CSV reports and secure share links for advertisers. No ad network required.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            Katuluba Paul
@@ -26,7 +26,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'YOURSITEADS_VERSION', '1.0.0' );
+define( 'YOURSITEADS_VERSION', '1.0.1' );
 define( 'YOURSITEADS_DB_VERSION', '1.0.0' );
 define( 'YOURSITEADS_FILE', __FILE__ );
 define( 'YOURSITEADS_PATH', plugin_dir_path( __FILE__ ) );
