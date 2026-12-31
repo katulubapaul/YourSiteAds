@@ -1,0 +1,23 @@
+{
+	"name": "yourwordpressad",
+	"version": "1.0.0",
+	"description": "YourWordpressAd: open-source advertising management for WordPress.",
+	"license": "GPL-2.0-or-later",
+	"private": true,
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/katulubapaul/YourWordpressAds.git"
+	},
+	"scripts": {
+		"build": "wp-scripts build",
+		"start": "wp-scripts start",
+		"lint:js": "wp-scripts lint-js src assets/js",
+		"lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
+		"test:js": "wp-scripts test-unit-js",
+		"format": "wp-scripts format src",
+		"package": "bash bin/build-zip.sh"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^30.0.0"
+	}
+}

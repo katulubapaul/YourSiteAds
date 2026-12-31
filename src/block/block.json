@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "yourwordpressad/placement",
+	"title": "YourWordpressAd",
+	"category": "widgets",
+	"icon": "megaphone",
+	"description": "Display advertisements from a YourWordpressAd placement, or a single advertisement.",
+	"keywords": [ "ad", "advertisement", "banner", "sponsor" ],
+	"textdomain": "yourwordpressad",
+	"attributes": {
+		"placementId": { "type": "number", "default": 0 },
+		"adId": { "type": "number", "default": 0 },
+		"align": { "type": "string" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "left", "center", "right", "wide", "full" ],
+		"customClassName": true
+	},
+	"editorScript": "file:./index.js"
+}
