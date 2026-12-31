@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { PageHeader, Card, CopyField } from '../components/ui';
 
-const REPO = 'https://github.com/katulubapaul/YourWordpressAds/blob/HEAD/docs/';
+const REPO = 'https://github.com/katulubapaul/YourSiteAds/blob/HEAD/docs/';
 
 export default function Docs() {
 	return (

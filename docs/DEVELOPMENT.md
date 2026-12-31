@@ -10,7 +10,7 @@
 ## Setup
 
 ```bash
-git clone https://github.com/katulubapaul/YourWordpressAds.git yoursiteads
+git clone https://github.com/katulubapaul/YourSiteAds.git yoursiteads
 cd yoursiteads
 composer install
 npm install

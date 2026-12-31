@@ -8,9 +8,9 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-31T16:43:26+00:00\n"
+"POT-Creation-Date: 2026-12-31T17:09:04+00:00\n"
 "Project-Id-Version: YourSiteAds 1.0.0\n"
-"Report-Msgid-Bugs-To: https://github.com/katulubapaul/YourWordpressAds/issues\n"
+"Report-Msgid-Bugs-To: https://github.com/katulubapaul/YourSiteAds/issues\n"
 "X-Domain: yoursiteads\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -21,7 +21,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: yoursiteads.php:4
-msgid "https://github.com/katulubapaul/YourWordpressAds"
+msgid "https://github.com/katulubapaul/YourSiteAds"
 msgstr ""
 
 #. Description of the plugin

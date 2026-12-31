@@ -5,7 +5,7 @@
 <p align="center"><strong>Your Website. Your Advertisements. Your Analytics.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/katulubapaul/YourWordpressAds/releases/latest">Download</a> ·
+  <a href="https://github.com/katulubapaul/YourSiteAds/releases/latest">Download</a> ·
   <a href="#how-to-use-it">How to use it</a> ·
   <a href="docs/">Documentation</a> ·
   <a href="LICENSE">GPL-2.0-or-later</a>
@@ -72,7 +72,7 @@ Created by **Katuluba Paul**.
 
 ## Installation
 
-1. Download **`yoursiteads-1.0.0.zip`** from the [latest release](https://github.com/katulubapaul/YourWordpressAds/releases/latest). Don't unzip it.
+1. Download **`yoursiteads-1.0.0.zip`** from the [latest release](https://github.com/katulubapaul/YourSiteAds/releases/latest). Don't unzip it.
 2. In your WordPress admin go to **Plugins → Add New Plugin → Upload Plugin**.
 3. Choose the ZIP file, click **Install Now**, then **Activate Plugin**.
 4. A new **YourSiteAds** menu appears in the admin sidebar.
