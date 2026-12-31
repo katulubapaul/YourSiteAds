@@ -7,6 +7,7 @@
 
 namespace YourSiteAds\Analytics;
 
+use YourSiteAds\Database\Db;
 use YourSiteAds\Database\Tables;
 use YourSiteAds\Targeting\DeviceDetector;
 
@@ -18,60 +19,64 @@ defined( 'ABSPATH' ) || exit;
 class StatsQuery {
 
 	/**
-	 * Build WHERE clause for filters.
+	 * Statistics query over the daily table joined with ads (and optionally one more table).
 	 *
-	 * Filters: ad_ids (int[]), placement_id, campaign_id, advertiser_id, device (name).
+	 * Every part of the SQL is a placeholder template; all identifiers and values are
+	 * bound by $wpdb->prepare() inside Db.
 	 *
-	 * @param string              $from    Y-m-d.
-	 * @param string              $to      Y-m-d.
-	 * @param array<string,mixed> $filters Filters.
-	 * @return string Prepared SQL fragment starting with WHERE.
+	 * Filters: ad_ids (int[]), placement_id, campaign_id, advertiser_id, device (name), include_demo.
+	 *
+	 * @param string                        $select  SELECT list template (may contain %i).
+	 * @param array<int,mixed>              $sargs   Values for the SELECT list.
+	 * @param string                        $from    Y-m-d.
+	 * @param string                        $to      Y-m-d.
+	 * @param array<string,mixed>           $filters Filters.
+	 * @param string                        $tail    GROUP BY / ORDER BY template (may contain %i).
+	 * @param array<int,mixed>              $targs   Values for the tail.
+	 * @param array{0:string,1:string}|null $join Extra LEFT JOIN: [table, column on the joined row "s.x" or "a.x"].
+	 * @return array<int,array<string,mixed>>
 	 */
-	private function where( string $from, string $to, array $filters ): string {
-		global $wpdb;
-		$sql = $wpdb->prepare( 'WHERE s.stat_date BETWEEN %s AND %s', $from, $to );
+	private function select( string $select, array $sargs, string $from, string $to, array $filters, string $tail = '', array $targs = array(), ?array $join = null ): array {
+		$sql  = 'SELECT ' . $select . ' FROM %i s LEFT JOIN %i a ON a.id = s.ad_id';
+		$args = array_merge( $sargs, array( Tables::stats_daily(), Tables::ads() ) );
+		if ( $join ) {
+			[ $outer_alias, $outer_col ] = explode( '.', $join[1], 2 );
+			$sql                        .= ' LEFT JOIN %i j ON j.id = %i.%i';
+			array_push( $args, $join[0], $outer_alias, $outer_col );
+		}
+		$sql   .= ' WHERE s.stat_date BETWEEN %s AND %s';
+		$args[] = $from;
+		$args[] = $to;
 		if ( isset( $filters['ad_ids'] ) ) {
-			$ids  = array_values( array_filter( array_map( 'intval', (array) $filters['ad_ids'] ) ) );
-			$sql .= $ids ? ' AND s.ad_id IN (' . implode( ',', $ids ) . ')' : ' AND 1=0';
+			$ids = array_values( array_filter( array_map( 'intval', (array) $filters['ad_ids'] ) ) );
+			if ( $ids ) {
+				$sql .= ' AND s.ad_id IN (' . Db::in( $ids ) . ')';
+				$args = array_merge( $args, $ids );
+			} else {
+				$sql .= ' AND 1=0';
+			}
 		}
-		if ( ! empty( $filters['placement_id'] ) ) {
-			$sql .= $wpdb->prepare( ' AND s.placement_id = %d', $filters['placement_id'] );
-		}
-		if ( ! empty( $filters['campaign_id'] ) ) {
-			$sql .= $wpdb->prepare( ' AND a.campaign_id = %d', $filters['campaign_id'] );
-		}
-		if ( ! empty( $filters['advertiser_id'] ) ) {
-			$sql .= $wpdb->prepare( ' AND a.advertiser_id = %d', $filters['advertiser_id'] );
+		foreach ( array(
+			'placement_id'  => 's.placement_id',
+			'campaign_id'   => 'a.campaign_id',
+			'advertiser_id' => 'a.advertiser_id',
+		) as $key => $column ) {
+			if ( ! empty( $filters[ $key ] ) ) {
+				$sql   .= ' AND ' . $column . ' = %d';
+				$args[] = (int) $filters[ $key ];
+			}
 		}
 		if ( ! empty( $filters['device'] ) && isset( DeviceDetector::CODES[ $filters['device'] ] ) ) {
-			$sql .= $wpdb->prepare( ' AND s.device = %d', DeviceDetector::CODES[ $filters['device'] ] );
+			$sql   .= ' AND s.device = %d';
+			$args[] = DeviceDetector::CODES[ $filters['device'] ];
 		}
 		if ( isset( $filters['include_demo'] ) && ! $filters['include_demo'] ) {
 			$sql .= ' AND (a.is_demo = 0 OR a.is_demo IS NULL)';
 		}
-		return $sql;
+		return Db::results( $sql . ( '' !== $tail ? ' ' . $tail : '' ), array_merge( $args, $targs ) );
 	}
 
-	/**
-	 * FROM clause with the ads join.
-	 */
-	private function from(): string {
-		global $wpdb;
-		return $wpdb->prepare( 'FROM %i s LEFT JOIN %i a ON a.id = s.ad_id', Tables::stats_daily(), Tables::ads() );
-	}
-
-	/**
-	 * Prepared LEFT JOIN fragment.
-	 *
-	 * @param string $table       Table.
-	 * @param string $alias       Alias.
-	 * @param string $outer_alias Alias of the joined-to table.
-	 * @param string $outer_col   Column on the joined-to table.
-	 */
-	private function join( string $table, string $alias, string $outer_alias, string $outer_col ): string {
-		global $wpdb;
-		return $wpdb->prepare( 'LEFT JOIN %i %i ON %i.id = %i.%i', $table, $alias, $alias, $outer_alias, $outer_col );
-	}
+	private const METRICS = 'SUM(s.impressions) AS impressions, SUM(s.unique_impressions) AS unique_impressions, SUM(s.clicks) AS clicks';
 
 	/**
 	 * Totals.
@@ -82,9 +87,8 @@ class StatsQuery {
 	 * @return array{impressions:int,unique_impressions:int,clicks:int,ctr:float}
 	 */
 	public function totals( string $from, string $to, array $filters = array() ): array {
-		global $wpdb;
-		$row = $wpdb->get_row( "SELECT SUM(s.impressions) AS impressions, SUM(s.unique_impressions) AS unique_impressions, SUM(s.clicks) AS clicks {$this->from()} {$this->where( $from, $to, $filters )}", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL -- every fragment is built with $wpdb->prepare() or a whitelist.
-		return Metrics::decorate( (array) $row );
+		$rows = $this->select( self::METRICS, array(), $from, $to, $filters );
+		return Metrics::decorate( $rows[0] ?? array() );
 	}
 
 	/**
@@ -97,10 +101,9 @@ class StatsQuery {
 	 * @return array<int,array<string,mixed>>
 	 */
 	public function timeseries( string $from, string $to, array $filters = array(), string $interval = 'day' ): array {
-		global $wpdb;
-		$rows  = $wpdb->get_results( "SELECT s.stat_date AS d, SUM(s.impressions) AS impressions, SUM(s.unique_impressions) AS unique_impressions, SUM(s.clicks) AS clicks {$this->from()} {$this->where( $from, $to, $filters )} GROUP BY s.stat_date", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL -- every fragment is built with $wpdb->prepare() or a whitelist.
+		$rows  = $this->select( 's.stat_date AS d, ' . self::METRICS, array(), $from, $to, $filters, 'GROUP BY s.stat_date' );
 		$byday = array();
-		foreach ( (array) $rows as $r ) {
+		foreach ( $rows as $r ) {
 			$byday[ $r['d'] ] = $r;
 		}
 
@@ -156,8 +159,14 @@ class StatsQuery {
 	 * @return array<int,array<string,mixed>>
 	 */
 	public function by_ad( string $from, string $to, array $filters = array() ): array {
-		global $wpdb;
-		$rows = $wpdb->get_results( "SELECT s.ad_id, a.title, a.status, a.type, a.campaign_id, a.advertiser_id, a.weight, a.priority, SUM(s.impressions) AS impressions, SUM(s.unique_impressions) AS unique_impressions, SUM(s.clicks) AS clicks {$this->from()} {$this->where( $from, $to, $filters )} GROUP BY s.ad_id, a.title, a.status, a.type, a.campaign_id, a.advertiser_id, a.weight, a.priority ORDER BY impressions DESC", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL -- every fragment is built with $wpdb->prepare() or a whitelist.
+		$rows = $this->select(
+			's.ad_id, a.title, a.status, a.type, a.campaign_id, a.advertiser_id, a.weight, a.priority, ' . self::METRICS,
+			array(),
+			$from,
+			$to,
+			$filters,
+			'GROUP BY s.ad_id, a.title, a.status, a.type, a.campaign_id, a.advertiser_id, a.weight, a.priority ORDER BY impressions DESC'
+		);
 		return array_map(
 			static function ( $r ) {
 				$r                  = Metrics::decorate( $r );
@@ -169,7 +178,7 @@ class StatsQuery {
 				$r['title']         = null === $r['title'] ? sprintf( '#%d', $r['ad_id'] ) : $r['title'];
 				return $r;
 			},
-			(array) $rows
+			$rows
 		);
 	}
 
@@ -182,8 +191,16 @@ class StatsQuery {
 	 * @return array<int,array<string,mixed>>
 	 */
 	public function by_placement( string $from, string $to, array $filters = array() ): array {
-		global $wpdb;
-				$rows = $wpdb->get_results( "SELECT s.placement_id, p.name, p.location, SUM(s.impressions) AS impressions, SUM(s.unique_impressions) AS unique_impressions, SUM(s.clicks) AS clicks {$this->from()} {$this->join( Tables::placements(), 'p', 's', 'placement_id' )} {$this->where( $from, $to, $filters )} GROUP BY s.placement_id, p.name, p.location ORDER BY impressions DESC", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL -- every fragment is built with $wpdb->prepare() or a whitelist.
+		$rows = $this->select(
+			's.placement_id, j.name, j.location, ' . self::METRICS,
+			array(),
+			$from,
+			$to,
+			$filters,
+			'GROUP BY s.placement_id, j.name, j.location ORDER BY impressions DESC',
+			array(),
+			array( Tables::placements(), 's.placement_id' )
+		);
 		return array_map(
 			static function ( $r ) {
 				$r                 = Metrics::decorate( $r );
@@ -191,7 +208,7 @@ class StatsQuery {
 				$r['name']         = $r['name'] ?? ( 0 === $r['placement_id'] ? __( 'Direct (no placement)', 'yoursiteads' ) : sprintf( '#%d', $r['placement_id'] ) );
 				return $r;
 			},
-			(array) $rows
+			$rows
 		);
 	}
 
@@ -204,13 +221,12 @@ class StatsQuery {
 	 * @return array<int,array<string,mixed>>
 	 */
 	public function by_device( string $from, string $to, array $filters = array() ): array {
-		global $wpdb;
-		$rows = $wpdb->get_results( "SELECT s.device, SUM(s.impressions) AS impressions, SUM(s.unique_impressions) AS unique_impressions, SUM(s.clicks) AS clicks {$this->from()} {$this->where( $from, $to, $filters )} GROUP BY s.device", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL -- every fragment is built with $wpdb->prepare() or a whitelist.
+		$rows = $this->select( 's.device, ' . self::METRICS, array(), $from, $to, $filters, 'GROUP BY s.device' );
 		$out  = array();
 		foreach ( array( 'desktop', 'tablet', 'mobile' ) as $d ) {
 			$out[ $d ] = Metrics::decorate( array( 'device' => $d ) );
 		}
-		foreach ( (array) $rows as $r ) {
+		foreach ( $rows as $r ) {
 			$name         = DeviceDetector::name( (int) $r['device'] );
 			$r['device']  = $name;
 			$out[ $name ] = Metrics::decorate( $r );
@@ -228,12 +244,18 @@ class StatsQuery {
 	 * @return array<int,array<string,mixed>>
 	 */
 	public function by_group( string $group, string $from, string $to, array $filters = array() ): array {
-		global $wpdb;
-		// Both values come from a fixed whitelist.
 		$col   = 'advertiser' === $group ? 'advertiser_id' : 'campaign_id';
 		$table = 'advertiser' === $group ? Tables::advertisers() : Tables::campaigns();
-		$join  = $this->join( $table, 'g', 'a', $col );
-		$rows  = $wpdb->get_results( "SELECT a.{$col} AS id, g.name, SUM(s.impressions) AS impressions, SUM(s.unique_impressions) AS unique_impressions, SUM(s.clicks) AS clicks, COUNT(DISTINCT s.ad_id) AS ads {$this->from()} {$join} {$this->where( $from, $to, $filters )} GROUP BY a.{$col}, g.name ORDER BY impressions DESC", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL -- every fragment is built with $wpdb->prepare() or a whitelist.
+		$rows  = $this->select(
+			'a.%i AS id, j.name, ' . self::METRICS . ', COUNT(DISTINCT s.ad_id) AS ads',
+			array( $col ),
+			$from,
+			$to,
+			$filters,
+			'GROUP BY a.%i, j.name ORDER BY impressions DESC',
+			array( $col ),
+			array( $table, 'a.' . $col )
+		);
 		return array_map(
 			static function ( $r ) {
 				$r         = Metrics::decorate( $r );
@@ -242,7 +264,7 @@ class StatsQuery {
 				$r['name'] = $r['name'] ?? __( '(none)', 'yoursiteads' );
 				return $r;
 			},
-			(array) $rows
+			$rows
 		);
 	}
 

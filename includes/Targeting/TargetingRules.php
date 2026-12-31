@@ -28,7 +28,7 @@ final class TargetingRules {
 			'devices'   => array(),
 			'visitor'   => 'all',
 			'include'   => self::empty_content(),
-			'exclude'   => self::empty_content(),
+			'exclude'   => self::empty_content(), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- "never show on" targeting rules, not a WP_Query argument.
 			'days'      => array(),
 			'hours'     => array(
 				'from' => null,

@@ -7,6 +7,8 @@
 
 namespace YourSiteAds\Cli;
 
+use YourSiteAds\Database\Db;
+
 use WP_CLI;
 use YourSiteAds\Core\Clock;
 use YourSiteAds\Core\Plugin;
@@ -88,7 +90,6 @@ class Commands {
 	 * @param array<string,string> $assoc Assoc args.
 	 */
 	public function seed( $args, $assoc ): void {
-		global $wpdb;
 		WP_CLI::confirm( 'This creates [Demo] records with simulated statistics. Continue?', $assoc );
 		$days = max( 1, min( 365, (int) ( $assoc['days'] ?? 45 ) ) );
 		$p    = $this->plugin;
@@ -225,7 +226,7 @@ class Commands {
 							}
 						}
 						$unique = (int) round( $impr * ( 0.62 + mt_rand( 0, 20 ) / 100 ) );
-						$wpdb->query( $wpdb->prepare( 'INSERT INTO %i (stat_date, ad_id, placement_id, device, impressions, unique_impressions, clicks) VALUES (%s, %d, %d, %d, %d, %d, %d) ON DUPLICATE KEY UPDATE impressions = VALUES(impressions), unique_impressions = VALUES(unique_impressions), clicks = VALUES(clicks)', $stats, $date, $ad['id'], $pid, $dev, $impr, $unique, $clicks ) );
+						Db::execute( 'INSERT INTO %i (stat_date, ad_id, placement_id, device, impressions, unique_impressions, clicks) VALUES (%s, %d, %d, %d, %d, %d, %d) ON DUPLICATE KEY UPDATE impressions = VALUES(impressions), unique_impressions = VALUES(unique_impressions), clicks = VALUES(clicks)', array( $stats, $date, $ad['id'], $pid, $dev, $impr, $unique, $clicks ) );
 						$totals[ $ad['id'] ][0] = ( $totals[ $ad['id'] ][0] ?? 0 ) + $impr;
 						$totals[ $ad['id'] ][1] = ( $totals[ $ad['id'] ][1] ?? 0 ) + $clicks;
 					}

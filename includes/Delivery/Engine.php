@@ -7,6 +7,8 @@
 
 namespace YourSiteAds\Delivery;
 
+use YourSiteAds\Database\Db;
+
 use YourSiteAds\Core\Clock;
 use YourSiteAds\Settings\Settings;
 use YourSiteAds\Targeting\Context;
@@ -276,15 +278,13 @@ class Engine {
 	 * @return array<int,string>
 	 */
 	private function inactive_titles( array $ids, array $active ): array {
-		global $wpdb;
 		$missing = array_values( array_diff( $ids, array_keys( $active ) ) );
 		if ( ! $missing ) {
 			return array();
 		}
-		$table        = \YourSiteAds\Database\Tables::ads();
-		$placeholders = implode( ',', array_fill( 0, count( $missing ), '%d' ) );
-		$rows         = $wpdb->get_results( $wpdb->prepare( "SELECT id, title FROM %i WHERE id IN ({$placeholders})", array_merge( array( $table ), $missing ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders are generated.
-		$out          = array();
+		$table = \YourSiteAds\Database\Tables::ads();
+		$rows  = Db::results( 'SELECT id, title FROM %i WHERE id IN (' . Db::in( $missing ) . ')', array_merge( array( $table ), $missing ) );
+		$out   = array();
 		foreach ( (array) $rows as $r ) {
 			$out[ (int) $r['id'] ] = (string) $r['title'];
 		}

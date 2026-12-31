@@ -7,19 +7,19 @@
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
+// The plugin is not loaded during uninstall; load just the database classes.
+require_once __DIR__ . '/includes/Core/Autoloader.php';
+\YourSiteAds\Core\Autoloader::register( 'YourSiteAds\\', __DIR__ . '/includes/' );
+
 /**
  * Remove plugin data for the current site.
  */
 function yoursiteads_uninstall_site(): void {
-	global $wpdb;
 	$settings = get_option( 'yoursiteads_settings', array() );
 	if ( empty( $settings['delete_data_on_uninstall'] ) ) {
 		return;
 	}
-	$tables = array( 'yoursiteads_ads', 'yoursiteads_campaigns', 'yoursiteads_advertisers', 'yoursiteads_placements', 'yoursiteads_placement_ads', 'yoursiteads_events', 'yoursiteads_stats_daily', 'yoursiteads_share_links', 'yoursiteads_optimization_log' );
-	foreach ( $tables as $table ) {
-		$wpdb->query( "DROP TABLE IF EXISTS `{$wpdb->prefix}{$table}`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-	}
+	\YourSiteAds\Database\Schema::drop();
 	foreach ( array( 'yoursiteads_settings', 'yoursiteads_db_version', 'yoursiteads_secret', 'yoursiteads_daily_salt', 'yoursiteads_last_aggregated_event', 'yoursiteads_aggregation_lock' ) as $option ) {
 		delete_option( $option );
 	}

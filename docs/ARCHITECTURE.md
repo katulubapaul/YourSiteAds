@@ -6,7 +6,8 @@
 yoursiteads.php         bootstrap: constants, autoloader, activation hooks
 includes/
   Core/          Plugin (service wiring), Installer (activation + upgrades), Capabilities, Cron, Clock, Autoloader
-  Database/      Schema (dbDelta), Tables (names), Repository (whitelisted CRUD base)
+  Database/      Db (the only class that talks to $wpdb: prepared queries + cached reads),
+                 Schema (dbDelta), Tables (names), Repository (CRUD base)
   Support/       Sanitize helpers
   Settings/      Settings (defaults, sanitization, access)
   Ads/           AdRepository, AdService (lifecycle), AdRenderer (markup)
@@ -147,7 +148,8 @@ This is an original, documented algorithm. It does not reproduce any proprietary
 - All admin REST routes require them in `permission_callback`. WordPress REST nonces handle CSRF for cookie auth.
 - Input is validated in the services (`sanitize_*`, `esc_url_raw`, enums, ranges). HTML creatives require
   `unfiltered_html`, otherwise they are filtered with `wp_kses_post`.
-- All SQL goes through `$wpdb->prepare` or `$wpdb->insert/update`. Column names come from whitelists.
+- All SQL goes through `Database\Db`, which binds every table name, column name and value with `$wpdb->prepare()` placeholders (`%i`, `%s`, `%d`). Column names additionally come from whitelists.
+- Reads are cached in the object cache group `yoursiteads`. Each cache key includes `wp_cache_get_last_changed( 'yoursiteads' )`, and every write through `Db` bumps it, so a cached result is never served after a change. Raw events (tracking, rate limits, duplicate checks) bypass the cache.
 - Share tokens are 32 random bytes. Only a SHA-256 hash is stored, and comparison uses `hash_equals`.
 
 ## 7. Performance

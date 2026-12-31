@@ -36,8 +36,6 @@
 	<!-- Hook callbacks must accept WordPress-defined arguments. -->
 	<rule ref="Generic.CodeAnalysis.UnusedFunctionParameter"><severity>0</severity></rule>
 	<rule ref="WordPress.WP.CronInterval.ChangeDetected"><severity>0</severity></rule>
-	<!-- Direct queries on the plugin's own custom tables are intentional and cached at the application level. -->
-	<rule ref="WordPress.DB.DirectDatabaseQuery">
-		<severity>0</severity>
-	</rule>
+	<!-- Direct queries are allowed only inside includes/Database/Db.php, where each one is annotated. -->
+	<rule ref="WordPress.DB.DirectDatabaseQuery"/>
 </ruleset>

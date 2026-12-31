@@ -7,6 +7,8 @@
 
 namespace YourSiteAds\Advertisers;
 
+use YourSiteAds\Database\Db;
+
 use WP_Error;
 use YourSiteAds\Ads\AdRepository;
 use YourSiteAds\Campaigns\CampaignRepository;
@@ -74,12 +76,11 @@ class AdvertiserService {
 	 * @param int $id ID.
 	 */
 	public function delete( int $id ): bool {
-		global $wpdb;
 		if ( ! $this->advertisers->find( $id ) ) {
 			return false;
 		}
 		$this->ads->detach( 'advertiser_id', $id );
-		$wpdb->update( Tables::campaigns(), array( 'advertiser_id' => 0 ), array( 'advertiser_id' => $id ), array( '%d' ), array( '%d' ) );
+		Db::update( Tables::campaigns(), array( 'advertiser_id' => 0 ), array( 'advertiser_id' => $id ), array( '%d' ), array( '%d' ) );
 		$this->advertisers->delete( $id );
 		do_action( 'yoursiteads_advertiser_deleted', $id );
 		return true;
