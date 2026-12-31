@@ -23,3 +23,4 @@ webpack.config.js
 *.log
 .DS_Store
 .eslintrc.json
+phpunit-multisite.xml.dist

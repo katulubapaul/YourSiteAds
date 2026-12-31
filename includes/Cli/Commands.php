@@ -225,7 +225,7 @@ class Commands {
 							}
 						}
 						$unique = (int) round( $impr * ( 0.62 + mt_rand( 0, 20 ) / 100 ) );
-						$wpdb->query( $wpdb->prepare( "INSERT INTO {$stats} (stat_date, ad_id, placement_id, device, impressions, unique_impressions, clicks) VALUES (%s, %d, %d, %d, %d, %d, %d) ON DUPLICATE KEY UPDATE impressions = VALUES(impressions), unique_impressions = VALUES(unique_impressions), clicks = VALUES(clicks)", $date, $ad['id'], $pid, $dev, $impr, $unique, $clicks ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+						$wpdb->query( $wpdb->prepare( 'INSERT INTO %i (stat_date, ad_id, placement_id, device, impressions, unique_impressions, clicks) VALUES (%s, %d, %d, %d, %d, %d, %d) ON DUPLICATE KEY UPDATE impressions = VALUES(impressions), unique_impressions = VALUES(unique_impressions), clicks = VALUES(clicks)', $stats, $date, $ad['id'], $pid, $dev, $impr, $unique, $clicks ) );
 						$totals[ $ad['id'] ][0] = ( $totals[ $ad['id'] ][0] ?? 0 ) + $impr;
 						$totals[ $ad['id'] ][1] = ( $totals[ $ad['id'] ][1] ?? 0 ) + $clicks;
 					}

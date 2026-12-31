@@ -48,13 +48,16 @@ class Assets {
 			)
 		);
 		$config = array(
-			'serve'    => rest_url( 'ywa/v1/serve' ),
-			'track'    => rest_url( 'ywa/v1/track' ),
-			'mode'     => $this->settings->get( 'delivery_mode' ),
-			'viewable' => $this->settings->bool( 'viewable_impressions' ),
-			'mobile'   => $this->settings->int( 'mobile_breakpoint' ),
-			'tablet'   => $this->settings->int( 'tablet_breakpoint' ),
-			'fc'       => $this->settings->bool( 'frequency_capping' ),
+			'serve'     => rest_url( 'ywa/v1/serve' ),
+			'track'     => rest_url( 'ywa/v1/track' ),
+			'ajaxServe' => AjaxEndpoints::url( AjaxEndpoints::SERVE ),
+			'ajaxTrack' => AjaxEndpoints::url( AjaxEndpoints::TRACK ),
+			'ajax'      => 'ajax' === $this->settings->get( 'endpoint' ),
+			'mode'      => $this->settings->get( 'delivery_mode' ),
+			'viewable'  => $this->settings->bool( 'viewable_impressions' ),
+			'mobile'    => $this->settings->int( 'mobile_breakpoint' ),
+			'tablet'    => $this->settings->int( 'tablet_breakpoint' ),
+			'fc'        => $this->settings->bool( 'frequency_capping' ),
 		);
 		wp_add_inline_script( self::HANDLE, 'window.ywaConfig=' . wp_json_encode( $config ) . ';', 'before' );
 	}

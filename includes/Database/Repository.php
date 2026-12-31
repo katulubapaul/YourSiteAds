@@ -57,7 +57,7 @@ abstract class Repository {
 		if ( $id <= 0 ) {
 			return null;
 		}
-		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$this->table()} WHERE id = %d", $id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $this->table(), $id ), ARRAY_A );
 		return $row ? $this->hydrate( $row ) : null;
 	}
 
@@ -74,7 +74,7 @@ abstract class Repository {
 			return array();
 		}
 		$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
-		$rows         = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$this->table()} WHERE id IN ({$placeholders})", $ids ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders are generated.
+		$rows         = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i WHERE id IN ({$placeholders})", array_merge( array( $this->table() ), $ids ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders are generated.
 		$out          = array();
 		foreach ( (array) $rows as $row ) {
 			$item               = $this->hydrate( $row );
@@ -90,6 +90,9 @@ abstract class Repository {
 	 * @return array{items: array<int,array<string,mixed>>, total: int}
 	 */
 	public function query( array $args = array() ): array {
+		// SQL is composed from the prepared table name, whitelisted column names
+		// (build_where(), sortable()) and %s/%d placeholders, then passed through
+		// $wpdb->prepare() as a whole.
 		global $wpdb;
 		[ $where_sql, $params ] = $this->build_where( $args );
 
@@ -98,17 +101,17 @@ abstract class Repository {
 		$per_page = max( 0, (int) ( $args['per_page'] ?? 20 ) );
 		$page     = max( 1, (int) ( $args['page'] ?? 1 ) );
 
-		$sql = "SELECT * FROM {$this->table()} {$where_sql} ORDER BY {$orderby} {$order}";
+		$limit = $per_page > 0 ? ' LIMIT %d OFFSET %d' : '';
+		$args  = array_merge( array( $this->table() ), $params, array( $orderby ) );
 		if ( $per_page > 0 ) {
-			$sql .= $wpdb->prepare( ' LIMIT %d OFFSET %d', $per_page, ( $page - 1 ) * $per_page );
+			$args[] = $per_page;
+			$args[] = ( $page - 1 ) * $per_page;
 		}
-		$count_sql = "SELECT COUNT(*) FROM {$this->table()} {$where_sql}";
-		if ( $params ) {
-			$sql       = $wpdb->prepare( $sql, $params ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-			$count_sql = $wpdb->prepare( $count_sql, $params ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-		}
-		$rows  = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-		$total = (int) $wpdb->get_var( $count_sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+		// $where_sql only contains whitelisted columns and placeholders; $order is ASC or DESC.
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM %i {$where_sql} ORDER BY %i {$order}{$limit}", $args ), ARRAY_A );
+		$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i {$where_sql}", array_merge( array( $this->table() ), $params ) ) );
+		// phpcs:enable
 
 		return array(
 			'items' => array_map( array( $this, 'hydrate' ), (array) $rows ),
@@ -124,11 +127,8 @@ abstract class Repository {
 	public function count( array $where = array() ): int {
 		global $wpdb;
 		[ $where_sql, $params ] = $this->build_where( array( 'where' => $where ) );
-		$sql                    = "SELECT COUNT(*) FROM {$this->table()} {$where_sql}";
-		if ( $params ) {
-			$sql = $wpdb->prepare( $sql, $params ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-		}
-		return (int) $wpdb->get_var( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $where_sql only contains whitelisted columns and placeholders.
+		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i {$where_sql}", array_merge( array( $this->table() ), $params ) ) );
 	}
 
 	/**

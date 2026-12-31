@@ -126,6 +126,23 @@ class AnalyticsTest extends TestCase {
 		$rank = StatsQuery::rank( $by_ad, 100, 1 );
 		$this->assertSame( $a['id'], $rank['top'][0]['ad_id'] );
 		$this->assertSame( $b['id'], $rank['under'][0]['ad_id'] );
+		$this->assertSame( 1.75, $rank['average_ctr'] );
+	}
+
+	public function test_ranking_never_lists_an_ad_twice_and_keeps_weak_ads_on_small_sites(): void {
+		$rows = array();
+		foreach ( array( 1.96, 1.44, 1.04, 0.75, 0.21 ) as $i => $ctr ) {
+			$rows[] = array(
+				'ad_id'       => $i + 1,
+				'impressions' => 10000,
+				'clicks'      => (int) round( $ctr * 100 ),
+				'ctr'         => $ctr,
+			);
+		}
+		$rank = StatsQuery::rank( $rows, 100, 5 );
+		$this->assertSame( array( 1, 2 ), array_column( $rank['top'], 'ad_id' ) );
+		$this->assertSame( array( 5, 4, 3 ), array_column( $rank['under'], 'ad_id' ), 'Weakest first.' );
+		$this->assertSame( array(), array_intersect( array_column( $rank['top'], 'ad_id' ), array_column( $rank['under'], 'ad_id' ) ) );
 	}
 
 	public function test_previous_period(): void {

@@ -185,10 +185,17 @@ export function Delta( { value, unit = '%', digits = 1 } ) {
 		);
 	}
 	const up = value >= 0;
+	// Use a real sign (not only colour or an arrow glyph) so the direction is
+	// readable with any font, for colour-blind users and for screen readers.
+	const sign = value > 0 ? '+' : value < 0 ? '\u2212' : '';
 	return (
 		<span className={ 'ywa-delta ' + ( up ? 'is-up' : 'is-down' ) }>
-			{ up ? '▲' : '▼' } { Math.abs( value ).toFixed( digits ) }
-			{ unit }
+			{ sign }
+			{ Math.abs( value ).toFixed( digits ) }
+			{ unit }{ ' ' }
+			<span className="ywa-delta__vs">
+				{ __( 'vs previous', 'yourwordpressad' ) }
+			</span>
 		</span>
 	);
 }

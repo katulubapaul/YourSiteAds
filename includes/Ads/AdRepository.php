@@ -97,7 +97,7 @@ class AdRepository extends Repository {
 	 */
 	public function status_counts(): array {
 		global $wpdb;
-		$rows = $wpdb->get_results( "SELECT status, COUNT(*) AS n FROM {$this->table()} GROUP BY status", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT status, COUNT(*) AS n FROM %i GROUP BY status', $this->table() ), ARRAY_A );
 		$out  = array_fill_keys( AdService::statuses(), 0 );
 		foreach ( (array) $rows as $row ) {
 			$out[ $row['status'] ] = (int) $row['n'];

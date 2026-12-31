@@ -282,6 +282,10 @@ $radius: 10px;
 		font-weight: 400;
 	}
 }
+.ywa-delta__vs {
+	color: $muted;
+	font-weight: 400;
+}
 
 /* Badges */
 .ywa-badge {
@@ -309,7 +313,7 @@ $radius: 10px;
 	}
 	&.is-archived {
 		background: #f3f4f6;
-		color: #6b7280;
+		color: #4b5563;
 	}
 }
 
@@ -549,6 +553,10 @@ tr:focus-within .ywa-row-actions {
 		&.is-active {
 			border-color: $brand;
 			background: $brand-soft;
+
+			span {
+				color: #4b5563;
+			}
 		}
 	}
 }

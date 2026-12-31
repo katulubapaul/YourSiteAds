@@ -45,6 +45,10 @@ class SlotRenderer {
 	 */
 	public static function can_render(): bool {
 		$can = ! is_admin() && ! is_feed() && ! is_embed() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) && ! wp_doing_ajax() && ! is_robots();
+		// AMP pages do not allow custom JavaScript, so client-side slots cannot work there.
+		if ( $can && function_exists( 'amp_is_request' ) && amp_is_request() ) {
+			$can = false;
+		}
 		/**
 		 * Filters whether ad slots render for this request.
 		 *

@@ -148,7 +148,7 @@ class DeliveryIndex {
 
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$rows = $wpdb->get_results(
-			$wpdb->prepare( "SELECT s.ad_id, s.placement_id, SUM(s.impressions) AS impr, a.campaign_id FROM {$stats} s LEFT JOIN {$ads} a ON a.id = s.ad_id WHERE s.stat_date = %s GROUP BY s.ad_id, s.placement_id, a.campaign_id", $today ),
+			$wpdb->prepare( 'SELECT s.ad_id, s.placement_id, SUM(s.impressions) AS impr, a.campaign_id FROM %i s LEFT JOIN %i a ON a.id = s.ad_id WHERE s.stat_date = %s GROUP BY s.ad_id, s.placement_id, a.campaign_id', $stats, $ads, $today ),
 			ARRAY_A
 		);
 		foreach ( (array) $rows as $r ) {
@@ -163,7 +163,7 @@ class DeliveryIndex {
 			}
 		}
 
-		$rows = $wpdb->get_results( "SELECT id, campaign_id, total_impressions FROM {$ads}", ARRAY_A );
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT id, campaign_id, total_impressions FROM %i', $ads ), ARRAY_A );
 		foreach ( (array) $rows as $r ) {
 			$out['ad_total'][ (int) $r['id'] ] = (int) $r['total_impressions'];
 			if ( (int) $r['campaign_id'] ) {
@@ -172,7 +172,7 @@ class DeliveryIndex {
 		}
 
 		$rows = $wpdb->get_results(
-			$wpdb->prepare( "SELECT placement_id, ad_id, SUM(impressions) AS impr, SUM(clicks) AS clk FROM {$stats} WHERE stat_date >= %s GROUP BY placement_id, ad_id", $from ),
+			$wpdb->prepare( 'SELECT placement_id, ad_id, SUM(impressions) AS impr, SUM(clicks) AS clk FROM %i WHERE stat_date >= %s GROUP BY placement_id, ad_id', $stats, $from ),
 			ARRAY_A
 		);
 		// phpcs:enable

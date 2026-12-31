@@ -43,17 +43,17 @@ class Retention {
 		// Only delete events that were already aggregated, in chunks to avoid long locks.
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		do {
-			$n                 = (int) $wpdb->query( $wpdb->prepare( "DELETE FROM {$events} WHERE created_at < %s AND id <= %d LIMIT 10000", $cutoff, $cursor ) );
+			$n                 = (int) $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE created_at < %s AND id <= %d LIMIT 10000', $events, $cutoff, $cursor ) );
 			$pruned['events'] += $n;
 		} while ( 10000 === $n );
 
 		$stats_days = $this->settings->int( 'stats_retention_days' );
 		if ( $stats_days > 0 ) {
-			$pruned['stats'] = (int) $wpdb->query( $wpdb->prepare( "DELETE FROM {$stats} WHERE stat_date < %s", Clock::date_offset( -$stats_days ) ) );
+			$pruned['stats'] = (int) $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE stat_date < %s', $stats, Clock::date_offset( -$stats_days ) ) );
 		}
 
 		// Remove share links that expired more than 30 days ago.
-		$pruned['share_links'] = (int) $wpdb->query( $wpdb->prepare( "DELETE FROM {$share} WHERE expires_at IS NOT NULL AND expires_at < %s", gmdate( 'Y-m-d H:i:s', Clock::local_ts() - 30 * DAY_IN_SECONDS ) ) );
+		$pruned['share_links'] = (int) $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE expires_at IS NOT NULL AND expires_at < %s', $share, gmdate( 'Y-m-d H:i:s', Clock::local_ts() - 30 * DAY_IN_SECONDS ) ) );
 		// phpcs:enable
 
 		do_action( 'ywa_retention_completed', $pruned );

@@ -119,6 +119,32 @@ export default function Settings() {
 						__nextHasNoMarginBottom
 					/>
 					<SelectControl
+						label={ __( 'Front-end endpoint', 'yourwordpressad' ) }
+						value={ s.endpoint }
+						options={ [
+							{
+								value: 'rest',
+								label: __(
+									'REST API (recommended)',
+									'yourwordpressad'
+								),
+							},
+							{
+								value: 'ajax',
+								label: __(
+									'admin-ajax.php (compatibility mode)',
+									'yourwordpressad'
+								),
+							},
+						] }
+						help={ __(
+							'If a security plugin blocks the REST API for visitors, ads switch to admin-ajax.php automatically. Choose compatibility mode to always use it, including for click links.',
+							'yourwordpressad'
+						) }
+						onChange={ ( endpoint ) => set( { endpoint } ) }
+						__nextHasNoMarginBottom
+					/>
+					<SelectControl
 						label={ __(
 							'Default strategy for new placements',
 							'yourwordpressad'

@@ -83,7 +83,7 @@ class PlacementRepository extends Repository {
 	 */
 	public function find_by_slug( string $slug ): ?array {
 		global $wpdb;
-		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$this->table()} WHERE slug = %s", $slug ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE slug = %s', $this->table(), $slug ), ARRAY_A );
 		return $row ? $this->hydrate( $row ) : null;
 	}
 
@@ -129,7 +129,7 @@ class PlacementRepository extends Repository {
 	public function pool( int $placement_id ): array {
 		global $wpdb;
 		$table = Tables::placement_ads();
-		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT ad_id, weight_override FROM {$table} WHERE placement_id = %d ORDER BY ad_id", $placement_id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$rows  = $wpdb->get_results( $wpdb->prepare( 'SELECT ad_id, weight_override FROM %i WHERE placement_id = %d ORDER BY ad_id', $table, $placement_id ), ARRAY_A );
 		$out   = array();
 		foreach ( (array) $rows as $row ) {
 			$out[ (int) $row['ad_id'] ] = null === $row['weight_override'] ? null : (int) $row['weight_override'];
@@ -145,7 +145,7 @@ class PlacementRepository extends Repository {
 	public function all_pools(): array {
 		global $wpdb;
 		$table = Tables::placement_ads();
-		$rows  = $wpdb->get_results( "SELECT placement_id, ad_id, weight_override FROM {$table}", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$rows  = $wpdb->get_results( $wpdb->prepare( 'SELECT placement_id, ad_id, weight_override FROM %i', $table ), ARRAY_A );
 		$out   = array();
 		foreach ( (array) $rows as $row ) {
 			$out[ (int) $row['placement_id'] ][ (int) $row['ad_id'] ] = null === $row['weight_override'] ? null : (int) $row['weight_override'];
@@ -210,7 +210,7 @@ class PlacementRepository extends Repository {
 	public function placements_for_ad( int $ad_id ): array {
 		global $wpdb;
 		$table = Tables::placement_ads();
-		return array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT placement_id FROM {$table} WHERE ad_id = %d ORDER BY placement_id", $ad_id ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		return array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( 'SELECT placement_id FROM %i WHERE ad_id = %d ORDER BY placement_id', $table, $ad_id ) ) );
 	}
 
 	/**
@@ -277,7 +277,7 @@ class PlacementRepository extends Repository {
 	public function pool_counts(): array {
 		global $wpdb;
 		$table = Tables::placement_ads();
-		$rows  = $wpdb->get_results( "SELECT placement_id, COUNT(*) AS n FROM {$table} GROUP BY placement_id", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$rows  = $wpdb->get_results( $wpdb->prepare( 'SELECT placement_id, COUNT(*) AS n FROM %i GROUP BY placement_id', $table ), ARRAY_A );
 		$out   = array();
 		foreach ( (array) $rows as $row ) {
 			$out[ (int) $row['placement_id'] ] = (int) $row['n'];

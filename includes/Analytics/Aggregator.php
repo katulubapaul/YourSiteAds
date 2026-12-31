@@ -79,11 +79,11 @@ class Aggregator {
 		$settle = max( 0, (int) apply_filters( 'ywa_aggregation_settle_seconds', 10 ) );
 		$cutoff = gmdate( 'Y-m-d H:i:s', \YourWordpressAd\Core\Clock::local_ts() - $settle );
 
-		$max = (int) $wpdb->get_var( $wpdb->prepare( "SELECT MAX(id) FROM (SELECT id FROM {$events} WHERE id > %d AND created_at <= %s ORDER BY id LIMIT %d) t", $last, $cutoff, self::BATCH ) );
+		$max = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT MAX(id) FROM (SELECT id FROM %i WHERE id > %d AND created_at <= %s ORDER BY id LIMIT %d) t', $events, $last, $cutoff, self::BATCH ) );
 		if ( $max <= $last ) {
 			return 0;
 		}
-		$count = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$events} WHERE id > %d AND id <= %d", $last, $max ) );
+		$count = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE id > %d AND id <= %d', $events, $last, $max ) );
 
 		/**
 		 * Whether to wrap a batch in a database transaction (disable inside test transactions).
@@ -96,11 +96,13 @@ class Aggregator {
 		}
 		$ok = false !== $wpdb->query(
 			$wpdb->prepare(
-				"INSERT INTO {$stats} (stat_date, ad_id, placement_id, device, impressions, unique_impressions, clicks)
+				'INSERT INTO %i (stat_date, ad_id, placement_id, device, impressions, unique_impressions, clicks)
 				SELECT DATE(created_at), ad_id, placement_id, device, SUM(type = 1), SUM(type = 1 AND is_unique = 1), SUM(type = 2)
-				FROM {$events} WHERE id > %d AND id <= %d AND type IN (1, 2)
+				FROM %i WHERE id > %d AND id <= %d AND type IN (1, 2)
 				GROUP BY DATE(created_at), ad_id, placement_id, device
-				ON DUPLICATE KEY UPDATE impressions = impressions + VALUES(impressions), unique_impressions = unique_impressions + VALUES(unique_impressions), clicks = clicks + VALUES(clicks)",
+				ON DUPLICATE KEY UPDATE impressions = impressions + VALUES(impressions), unique_impressions = unique_impressions + VALUES(unique_impressions), clicks = clicks + VALUES(clicks)',
+				$stats,
+				$events,
 				$last,
 				$max
 			)
@@ -108,8 +110,10 @@ class Aggregator {
 		if ( $ok ) {
 			$ok = false !== $wpdb->query(
 				$wpdb->prepare(
-					"UPDATE {$ads} a JOIN (SELECT ad_id, SUM(type = 1) AS i, SUM(type = 2) AS c FROM {$events} WHERE id > %d AND id <= %d GROUP BY ad_id) e ON e.ad_id = a.id
-					SET a.total_impressions = a.total_impressions + e.i, a.total_clicks = a.total_clicks + e.c",
+					'UPDATE %i a JOIN (SELECT ad_id, SUM(type = 1) AS i, SUM(type = 2) AS c FROM %i WHERE id > %d AND id <= %d GROUP BY ad_id) e ON e.ad_id = a.id
+					SET a.total_impressions = a.total_impressions + e.i, a.total_clicks = a.total_clicks + e.c',
+					$ads,
+					$events,
 					$last,
 					$max
 				)
@@ -158,6 +162,6 @@ class Aggregator {
 	public function pending(): int {
 		global $wpdb;
 		$events = Tables::events();
-		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$events} WHERE id > %d", (int) get_option( self::CURSOR_OPTION, 0 ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE id > %d', $events, (int) get_option( self::CURSOR_OPTION, 0 ) ) );
 	}
 }

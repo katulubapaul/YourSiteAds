@@ -31,6 +31,7 @@ final class Settings {
 	public static function defaults(): array {
 		return array(
 			'delivery_mode'            => 'client',
+			'endpoint'                 => 'rest',
 			'default_strategy'         => 'weighted',
 			'pacing'                   => true,
 			'show_label'               => true,
@@ -67,6 +68,7 @@ final class Settings {
 	public static function enums(): array {
 		return array(
 			'delivery_mode'    => array( 'client', 'server' ),
+			'endpoint'         => array( 'rest', 'ajax' ),
 			'default_strategy' => array( 'priority', 'weighted', 'even', 'random', 'performance' ),
 			'ip_header'        => array( 'REMOTE_ADDR', 'HTTP_CF_CONNECTING_IP', 'HTTP_X_REAL_IP', 'HTTP_X_FORWARDED_FOR', 'HTTP_TRUE_CLIENT_IP' ),
 		);

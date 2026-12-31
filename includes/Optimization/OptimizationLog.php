@@ -57,7 +57,7 @@ class OptimizationLog {
 			if ( ! $rec['auto'] || 'weight_override' !== ( $rec['action']['kind'] ?? '' ) ) {
 				continue;
 			}
-			$recent = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE ad_id = %d AND placement_id = %d AND created_at >= %s AND reverted_at IS NULL", $rec['action']['ad_id'], $rec['action']['placement_id'], $since ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$recent = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE ad_id = %d AND placement_id = %d AND created_at >= %s AND reverted_at IS NULL', $table, $rec['action']['ad_id'], $rec['action']['placement_id'], $since ) );
 			if ( $recent ) {
 				continue;
 			}
@@ -200,7 +200,7 @@ class OptimizationLog {
 	public function find( int $id ): ?array {
 		global $wpdb;
 		$table = Tables::opt_log();
-		$row   = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE id = %d", $id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$row   = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $table, $id ), ARRAY_A );
 		return $row ? self::format( $row ) : null;
 	}
 
@@ -215,7 +215,7 @@ class OptimizationLog {
 		$table = Tables::opt_log();
 		$ads   = Tables::ads();
 		$pl    = Tables::placements();
-		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT l.*, a.title AS ad_title, p.name AS placement_name FROM {$table} l LEFT JOIN {$ads} a ON a.id = l.ad_id LEFT JOIN {$pl} p ON p.id = l.placement_id ORDER BY l.id DESC LIMIT %d", $limit ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$rows  = $wpdb->get_results( $wpdb->prepare( 'SELECT l.*, a.title AS ad_title, p.name AS placement_name FROM %i l LEFT JOIN %i a ON a.id = l.ad_id LEFT JOIN %i p ON p.id = l.placement_id ORDER BY l.id DESC LIMIT %d', $table, $ads, $pl, $limit ), ARRAY_A );
 		return array_map( array( self::class, 'format' ), (array) $rows );
 	}
 

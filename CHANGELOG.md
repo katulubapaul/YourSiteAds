@@ -4,6 +4,23 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+- Automatic admin-ajax.php fallback when a security plugin blocks the REST API for visitors, plus a "Front-end endpoint" setting to force it (including click links).
+- WordPress privacy tools: suggested privacy-policy text, and export/erase of advertiser contact data by email.
+- Site Health test for background aggregation and a debug information section.
+- RTL stylesheet for the admin app and logical CSS properties for ads on right-to-left sites.
+- Multisite PHPUnit configuration; CI now covers PHP 8.1–8.4, WordPress 6.5 and latest, multisite, PHPCS and ESLint.
+
+### Changed
+- All SQL table names use `%i` identifier placeholders.
+- Translations and upgrade routines load on `init` (avoids the WordPress 6.7+ "translation loading triggered too early" notice).
+- Ads are not rendered on AMP pages, which do not allow the delivery script.
+
+### Fixed
+- Period changes on stat cards show a +/− sign and "vs previous" text instead of relying on an arrow glyph and colour.
+- "Underperforming" now lists ads below the average CTR, so it is no longer empty on sites with only a few ads.
+- Two colour-contrast failures (WCAG AA) in the placement editor and optimization history.
+
 ## [1.0.0]
 
 ### Added

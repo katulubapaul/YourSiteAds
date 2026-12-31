@@ -68,8 +68,16 @@
 			( location.protocol === 'https:' ? '; Secure' : '' );
 	}
 
+	// Use admin-ajax.php when configured, or after a REST request failed
+	// (some security plugins block the REST API for visitors).
+	let useAjax = !! cfg.ajax;
+	function endpoint( name ) {
+		return useAjax ? cfg[ 'ajax' + name ] : cfg[ name.toLowerCase() ];
+	}
+
 	function send( events ) {
-		if ( ! events.length || ! cfg.track ) {
+		const url = endpoint( 'Track' );
+		if ( ! events.length || ! url ) {
 			return;
 		}
 		const body = JSON.stringify( {
@@ -81,7 +89,7 @@
 		if ( navigator.sendBeacon ) {
 			try {
 				sent = navigator.sendBeacon(
-					cfg.track,
+					url,
 					new Blob( [ body ], { type: 'application/json' } )
 				);
 			} catch ( e ) {
@@ -89,7 +97,7 @@
 			}
 		}
 		if ( ! sent && window.fetch ) {
-			fetch( cfg.track, {
+			fetch( url, {
 				method: 'POST',
 				body,
 				headers: { 'Content-Type': 'application/json' },
@@ -180,7 +188,8 @@
 					if (
 						link &&
 						link.href.indexOf( '/ywa/v1/click/' ) === -1 &&
-						link.href.indexOf( 'ywa%2Fv1%2Fclick' ) === -1
+						link.href.indexOf( 'ywa%2Fv1%2Fclick' ) === -1 &&
+						link.href.indexOf( 'action=ywa_click' ) === -1
 					) {
 						impression( ad );
 						queue.push( {
@@ -222,7 +231,7 @@
 		const slots = document.querySelectorAll(
 			'.ywa-slot:not([data-ywa-mode="server"]):not(.ywa-slot--loaded)'
 		);
-		if ( ! slots.length || ! cfg.serve || ! window.fetch ) {
+		if ( ! slots.length || ! endpoint( 'Serve' ) || ! window.fetch ) {
 			return;
 		}
 		const payload = [];
@@ -245,18 +254,33 @@
 				ctx,
 			} );
 		} );
-		fetch( cfg.serve, {
-			method: 'POST',
-			credentials: 'same-origin',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify( {
-				slots: payload,
-				width: width(),
-				shown: shownAds(),
-			} ),
-		} )
-			.then( function ( r ) {
-				return r.ok ? r.json() : { slots: {} };
+		const body = JSON.stringify( {
+			slots: payload,
+			width: width(),
+			shown: shownAds(),
+		} );
+		const request = function () {
+			return fetch( endpoint( 'Serve' ), {
+				method: 'POST',
+				credentials: 'same-origin',
+				headers: { 'Content-Type': 'application/json' },
+				body,
+			} ).then( function ( r ) {
+				if ( ! r.ok ) {
+					throw new Error( 'HTTP ' + r.status );
+				}
+				return r.json();
+			} );
+		};
+		request()
+			.catch( function () {
+				if ( useAjax || ! cfg.ajaxServe ) {
+					return { slots: {} };
+				}
+				useAjax = true;
+				return request().catch( function () {
+					return { slots: {} };
+				} );
 			} )
 			.then( function ( data ) {
 				Object.keys( map ).forEach( function ( key ) {

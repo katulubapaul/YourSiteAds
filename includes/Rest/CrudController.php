@@ -28,13 +28,18 @@ class CrudController extends BaseController {
 	 * @param object     $service     Service with create/update/delete.
 	 * @param Repository $repo        Repository.
 	 * @param string     $group_col   Column on ads/campaigns that references this entity.
+	 * @throws \InvalidArgumentException When the column is not supported.
 	 */
 	public function __construct(
 		private string $base,
 		private object $service,
 		private Repository $repo,
 		private string $group_col
-	) {}
+	) {
+		if ( ! in_array( $group_col, array( 'campaign_id', 'advertiser_id' ), true ) ) {
+			throw new \InvalidArgumentException( 'Invalid group column.' );
+		}
+	}
 
 	public function routes(): void {
 		register_rest_route(
@@ -92,18 +97,29 @@ class CrudController extends BaseController {
 			return $items;
 		}
 		$ids  = array_map( static fn ( $i ) => (int) $i['id'], $items );
-		$in   = implode( ',', $ids );
-		$col  = $this->group_col;
-		$ads  = Tables::ads();
-		$rows = $wpdb->get_results( "SELECT {$col} AS gid, COUNT(*) AS ads, SUM(status = 'active') AS active_ads, SUM(total_impressions) AS impressions, SUM(total_clicks) AS clicks FROM {$ads} WHERE {$col} IN ({$in}) GROUP BY {$col}", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$in   = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+		$col  = $this->group_col; // Fixed per controller: campaign_id or advertiser_id.
+		$rows = $wpdb->get_results(
+			$wpdb->prepare( // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- replacements are passed as one array.
+				"SELECT %i AS gid, COUNT(*) AS ads, SUM(status = 'active') AS active_ads, SUM(total_impressions) AS impressions, SUM(total_clicks) AS clicks FROM %i WHERE %i IN ({$in}) GROUP BY %i", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $in only contains %d placeholders.
+				array_merge( array( $col, Tables::ads(), $col ), $ids, array( $col ) )
+			),
+			ARRAY_A
+		);
 		$map  = array();
 		foreach ( (array) $rows as $r ) {
 			$map[ (int) $r['gid'] ] = $r;
 		}
 		$campaign_counts = array();
 		if ( 'advertiser_id' === $col ) {
-			$camps = Tables::campaigns();
-			foreach ( (array) $wpdb->get_results( "SELECT advertiser_id AS gid, COUNT(*) AS n FROM {$camps} WHERE advertiser_id IN ({$in}) GROUP BY advertiser_id", ARRAY_A ) as $r ) { // phpcs:ignore WordPress.DB.PreparedSQL
+			$camps = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT advertiser_id AS gid, COUNT(*) AS n FROM %i WHERE advertiser_id IN ({$in}) GROUP BY advertiser_id", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $in only contains %d placeholders.
+					array_merge( array( Tables::campaigns() ), $ids )
+				),
+				ARRAY_A
+			);
+			foreach ( (array) $camps as $r ) {
 				$campaign_counts[ (int) $r['gid'] ] = (int) $r['n'];
 			}
 		}

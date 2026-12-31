@@ -142,14 +142,18 @@ final class Plugin {
 	 * Register hooks.
 	 */
 	private function hooks(): void {
-		load_plugin_textdomain( 'yourwordpressad', false, dirname( plugin_basename( YWA_FILE ) ) . '/languages' );
-		Installer::maybe_upgrade();
+		// Translations and upgrades run on init: since WordPress 6.7 translating
+		// strings earlier triggers a "_load_textdomain_just_in_time" notice.
+		add_action( 'init', array( $this, 'load_textdomain' ), 0 );
+		add_action( 'init', array( Installer::class, 'maybe_upgrade' ), 1 );
 
 		add_filter( 'user_has_cap', array( Capabilities::class, 'map_caps' ) );
 		add_action( 'wp_initialize_site', array( Installer::class, 'new_site' ), 20 );
 		add_action( 'ywa_settings_updated', array( $this->settings, 'flush' ) );
 
 		$this->index->register();
+		( new Privacy() )->register();
+		( new SiteHealth( $this->settings, $this->aggregator ) )->register();
 		$this->cron->register();
 		$this->assets->register();
 		( new Locations( $this->index, $this->slot_renderer, $this->settings ) )->register();
@@ -160,6 +164,7 @@ final class Plugin {
 		( new ReportController( $this->reports, new CsvExporter(), new PdfRenderer(), new HtmlReport(), $this->share_links, $this->aggregator ) )->register();
 
 		add_action( 'rest_api_init', array( $this, 'rest' ) );
+		( new \YourWordpressAd\Frontend\AjaxEndpoints( $this->public_controller() ) )->register();
 
 		if ( is_admin() ) {
 			( new Menu( $this->settings ) )->register();
@@ -169,6 +174,14 @@ final class Plugin {
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			\WP_CLI::add_command( 'ywa', new \YourWordpressAd\Cli\Commands( $this ) );
 		}
+	}
+
+	/**
+	 * Load bundled translations. Translations from translate.wordpress.org in
+	 * wp-content/languages are loaded by WordPress automatically and take precedence.
+	 */
+	public function load_textdomain(): void {
+		load_plugin_textdomain( 'yourwordpressad', false, dirname( plugin_basename( YWA_FILE ) ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- needed for installs outside WordPress.org.
 	}
 
 	/**
@@ -184,11 +197,22 @@ final class Plugin {
 			new Rest\ReportsController( $this->reports, $this->share_links, $this->aggregator, $this->settings ),
 			new Rest\OptimizationController( $this->optimizer, $this->optimization_log, $this->aggregator ),
 			new Rest\SettingsController( $this->settings, $this->strategies, $this->aggregator, $this->retention, $this->index ),
-			new Rest\PublicController( $this->delivery, $this->tracker, $this->settings ),
+			$this->public_controller(),
 		);
 		foreach ( $controllers as $controller ) {
 			$controller->routes();
 		}
+	}
+
+	/**
+	 * Public delivery/tracking controller (shared by REST and admin-ajax).
+	 */
+	public function public_controller(): Rest\PublicController {
+		static $controller = null;
+		if ( null === $controller ) {
+			$controller = new Rest\PublicController( $this->delivery, $this->tracker, $this->settings );
+		}
+		return $controller;
 	}
 
 	/**

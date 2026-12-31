@@ -196,14 +196,14 @@ class Tracker {
 		if ( self::TYPE_CLICK === $type ) {
 			$limit  = $this->settings->int( 'click_rate_limit' );
 			$window = HOUR_IN_SECONDS;
-			$types  = '2,3';
+			$types  = array( self::TYPE_CLICK, self::TYPE_INVALID_CLICK );
 		} else {
 			$limit  = $this->settings->int( 'impression_rate_limit' );
 			$window = MINUTE_IN_SECONDS;
-			$types  = '1';
+			$types  = array( self::TYPE_IMPRESSION );
 		}
 		$since = gmdate( 'Y-m-d H:i:s', Clock::local_ts() - $window );
-		$count = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE visitor_hash = %s AND created_at >= %s AND type IN ({$types})", $visitor, $since ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$count = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE visitor_hash = %s AND created_at >= %s AND type IN (' . implode( ',', array_fill( 0, count( $types ), '%d' ) ) . ')', array_merge( array( $table, $visitor, $since ), $types ) ) );
 		return $count >= $limit;
 	}
 
@@ -219,7 +219,7 @@ class Tracker {
 		global $wpdb;
 		$table = Tables::events();
 		$since = gmdate( 'Y-m-d H:i:s', Clock::local_ts() - $window );
-		return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$table} WHERE visitor_hash = %s AND ad_id = %d AND created_at >= %s AND placement_id = %d AND type = 1 LIMIT 1", $visitor, $ad_id, $since, $placement_id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT 1 FROM %i WHERE visitor_hash = %s AND ad_id = %d AND created_at >= %s AND placement_id = %d AND type = 1 LIMIT 1', $table, $visitor, $ad_id, $since, $placement_id ) );
 	}
 
 	/**
@@ -231,7 +231,7 @@ class Tracker {
 	private function seen_today( string $visitor, int $ad_id ): bool {
 		global $wpdb;
 		$table = Tables::events();
-		return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$table} WHERE visitor_hash = %s AND ad_id = %d AND created_at >= %s AND type = 1 LIMIT 1", $visitor, $ad_id, Clock::today() . ' 00:00:00' ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT 1 FROM %i WHERE visitor_hash = %s AND ad_id = %d AND created_at >= %s AND type = 1 LIMIT 1', $table, $visitor, $ad_id, Clock::today() . ' 00:00:00' ) );
 	}
 
 	/**
@@ -243,7 +243,7 @@ class Tracker {
 	private function impression_exists( string $token_id, string $visitor ): bool {
 		global $wpdb;
 		$table = Tables::events();
-		return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM {$table} WHERE dedupe_key = %s LIMIT 1", self::dedupe_key( self::TYPE_IMPRESSION, $token_id, $visitor ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT 1 FROM %i WHERE dedupe_key = %s LIMIT 1', $table, self::dedupe_key( self::TYPE_IMPRESSION, $token_id, $visitor ) ) );
 	}
 
 	/**
@@ -255,7 +255,8 @@ class Tracker {
 		global $wpdb;
 		$table = Tables::events();
 		$sql   = $wpdb->prepare(
-			"INSERT IGNORE INTO {$table} (type, ad_id, placement_id, campaign_id, device, visitor_hash, dedupe_key, is_unique, created_at) VALUES (%d, %d, %d, %d, %d, %s, %s, %d, %s)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			'INSERT IGNORE INTO %i (type, ad_id, placement_id, campaign_id, device, visitor_hash, dedupe_key, is_unique, created_at) VALUES (%d, %d, %d, %d, %d, %s, %s, %d, %s)',
+			$table,
 			$row['type'],
 			$row['ad_id'],
 			$row['placement_id'],

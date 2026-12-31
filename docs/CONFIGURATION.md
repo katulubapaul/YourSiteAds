@@ -7,6 +7,7 @@ All settings are under **YourWordpressAd → Settings** and stored in the `ywa_s
 | Setting | Default | Notes |
 |---|---|---|
 | Delivery mode | Client-side | **Client-side**: the HTML contains empty slots, and one request after page load selects ads per visitor. Works with every page cache and CDN. **Server-side**: ads are chosen while the page is generated. Use it only without full-page caching, because device detection relies on the user agent and cached pages would show the same ads to everyone. |
+| Front-end endpoint | REST API | The front-end script and click links use the REST API. If a request fails (for example because a security plugin blocks the REST API for visitors) the script switches to `admin-ajax.php` automatically. Choose **admin-ajax.php (compatibility mode)** to always use it, which also changes click links to `admin-ajax.php?action=ywa_click`. |
 | Default strategy | Weighted | Preselected when you create a placement. |
 | Pacing | On | For ads or campaigns with a total impression limit **and** start and end dates, delivery speeds up or slows down (×0.5–×1.5) to spread the goal evenly. |
 | Frequency capping | On | Enables the per-ad "Frequency cap (per visitor per day)". It uses the `ywa_fc` cookie, which contains only ad IDs and counts. |
@@ -46,6 +47,11 @@ Other protections that are always on: HMAC-signed tokens, database-level duplica
 ### Suggested privacy policy text
 
 > This site displays its own advertisements using the YourWordpressAd plugin. To count how often ads are seen and clicked, and to filter automated traffic, the plugin computes a temporary anonymous code from your IP address and browser. The code changes every day and cannot be used to identify you, and your IP address is not stored. A cookie named `ywa_fc` may store how many times you have seen each ad today, so the same ad is not shown too often. It expires at midnight.
+
+### WordPress privacy tools
+
+- **Settings → Privacy → Policy Guide** contains suggested text from YourWordpressAd.
+- **Tools → Export Personal Data / Erase Personal Data** find advertiser records by email address. Erasing clears the contact person, email, phone and notes. The advertiser name and its statistics stay, because they are business records, not visitor data.
 
 ## Optimization
 

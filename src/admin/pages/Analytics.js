@@ -419,6 +419,15 @@ export default function Analytics() {
 						<Card
 							title={ __( 'Top performers', 'yourwordpressad' ) }
 							flush
+							actions={
+								<span className="ywa-muted">
+									{ sprintf(
+										/* translators: %s: average CTR */
+										__( 'CTR at or above %s', 'yourwordpressad' ),
+										pct( d.ranking.average_ctr )
+									) }
+								</span>
+							}
 						>
 							<Table
 								rowKey="ad_id"
@@ -459,9 +468,13 @@ export default function Analytics() {
 								rows={ d.ranking.under }
 								empty={
 									<p className="ywa-muted ywa-pad">
-										{ __(
-											'No underperforming ads detected.',
-											'yourwordpressad'
+										{ sprintf(
+											/* translators: %s: average CTR */
+											__(
+												'No ad with enough impressions is below the average CTR of %s.',
+												'yourwordpressad'
+											),
+											pct( d.ranking.average_ctr )
 										) }
 									</p>
 								}

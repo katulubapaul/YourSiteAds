@@ -56,7 +56,21 @@ class StatsQuery {
 	 * FROM clause with the ads join.
 	 */
 	private function from(): string {
-		return 'FROM ' . Tables::stats_daily() . ' s LEFT JOIN ' . Tables::ads() . ' a ON a.id = s.ad_id';
+		global $wpdb;
+		return $wpdb->prepare( 'FROM %i s LEFT JOIN %i a ON a.id = s.ad_id', Tables::stats_daily(), Tables::ads() );
+	}
+
+	/**
+	 * Prepared LEFT JOIN fragment.
+	 *
+	 * @param string $table       Table.
+	 * @param string $alias       Alias.
+	 * @param string $outer_alias Alias of the joined-to table.
+	 * @param string $outer_col   Column on the joined-to table.
+	 */
+	private function join( string $table, string $alias, string $outer_alias, string $outer_col ): string {
+		global $wpdb;
+		return $wpdb->prepare( 'LEFT JOIN %i %i ON %i.id = %i.%i', $table, $alias, $alias, $outer_alias, $outer_col );
 	}
 
 	/**
@@ -69,7 +83,7 @@ class StatsQuery {
 	 */
 	public function totals( string $from, string $to, array $filters = array() ): array {
 		global $wpdb;
-		$row = $wpdb->get_row( "SELECT SUM(s.impressions) AS impressions, SUM(s.unique_impressions) AS unique_impressions, SUM(s.clicks) AS clicks {$this->from()} {$this->where( $from, $to, $filters )}", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$row = $wpdb->get_row( "SELECT SUM(s.impressions) AS impressions, SUM(s.unique_impressions) AS unique_impressions, SUM(s.clicks) AS clicks {$this->from()} {$this->where( $from, $to, $filters )}", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL -- every fragment is built with $wpdb->prepare() or a whitelist.
 		return Metrics::decorate( (array) $row );
 	}
 
@@ -84,7 +98,7 @@ class StatsQuery {
 	 */
 	public function timeseries( string $from, string $to, array $filters = array(), string $interval = 'day' ): array {
 		global $wpdb;
-		$rows  = $wpdb->get_results( "SELECT s.stat_date AS d, SUM(s.impressions) AS impressions, SUM(s.unique_impressions) AS unique_impressions, SUM(s.clicks) AS clicks {$this->from()} {$this->where( $from, $to, $filters )} GROUP BY s.stat_date", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$rows  = $wpdb->get_results( "SELECT s.stat_date AS d, SUM(s.impressions) AS impressions, SUM(s.unique_impressions) AS unique_impressions, SUM(s.clicks) AS clicks {$this->from()} {$this->where( $from, $to, $filters )} GROUP BY s.stat_date", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL -- every fragment is built with $wpdb->prepare() or a whitelist.
 		$byday = array();
 		foreach ( (array) $rows as $r ) {
 			$byday[ $r['d'] ] = $r;
@@ -143,7 +157,7 @@ class StatsQuery {
 	 */
 	public function by_ad( string $from, string $to, array $filters = array() ): array {
 		global $wpdb;
-		$rows = $wpdb->get_results( "SELECT s.ad_id, a.title, a.status, a.type, a.campaign_id, a.advertiser_id, a.weight, a.priority, SUM(s.impressions) AS impressions, SUM(s.unique_impressions) AS unique_impressions, SUM(s.clicks) AS clicks {$this->from()} {$this->where( $from, $to, $filters )} GROUP BY s.ad_id, a.title, a.status, a.type, a.campaign_id, a.advertiser_id, a.weight, a.priority ORDER BY impressions DESC", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$rows = $wpdb->get_results( "SELECT s.ad_id, a.title, a.status, a.type, a.campaign_id, a.advertiser_id, a.weight, a.priority, SUM(s.impressions) AS impressions, SUM(s.unique_impressions) AS unique_impressions, SUM(s.clicks) AS clicks {$this->from()} {$this->where( $from, $to, $filters )} GROUP BY s.ad_id, a.title, a.status, a.type, a.campaign_id, a.advertiser_id, a.weight, a.priority ORDER BY impressions DESC", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL -- every fragment is built with $wpdb->prepare() or a whitelist.
 		return array_map(
 			static function ( $r ) {
 				$r                  = Metrics::decorate( $r );
@@ -169,8 +183,7 @@ class StatsQuery {
 	 */
 	public function by_placement( string $from, string $to, array $filters = array() ): array {
 		global $wpdb;
-		$p    = Tables::placements();
-		$rows = $wpdb->get_results( "SELECT s.placement_id, p.name, p.location, SUM(s.impressions) AS impressions, SUM(s.unique_impressions) AS unique_impressions, SUM(s.clicks) AS clicks {$this->from()} LEFT JOIN {$p} p ON p.id = s.placement_id {$this->where( $from, $to, $filters )} GROUP BY s.placement_id, p.name, p.location ORDER BY impressions DESC", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL
+				$rows = $wpdb->get_results( "SELECT s.placement_id, p.name, p.location, SUM(s.impressions) AS impressions, SUM(s.unique_impressions) AS unique_impressions, SUM(s.clicks) AS clicks {$this->from()} {$this->join( Tables::placements(), 'p', 's', 'placement_id' )} {$this->where( $from, $to, $filters )} GROUP BY s.placement_id, p.name, p.location ORDER BY impressions DESC", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL -- every fragment is built with $wpdb->prepare() or a whitelist.
 		return array_map(
 			static function ( $r ) {
 				$r                 = Metrics::decorate( $r );
@@ -192,7 +205,7 @@ class StatsQuery {
 	 */
 	public function by_device( string $from, string $to, array $filters = array() ): array {
 		global $wpdb;
-		$rows = $wpdb->get_results( "SELECT s.device, SUM(s.impressions) AS impressions, SUM(s.unique_impressions) AS unique_impressions, SUM(s.clicks) AS clicks {$this->from()} {$this->where( $from, $to, $filters )} GROUP BY s.device", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$rows = $wpdb->get_results( "SELECT s.device, SUM(s.impressions) AS impressions, SUM(s.unique_impressions) AS unique_impressions, SUM(s.clicks) AS clicks {$this->from()} {$this->where( $from, $to, $filters )} GROUP BY s.device", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL -- every fragment is built with $wpdb->prepare() or a whitelist.
 		$out  = array();
 		foreach ( array( 'desktop', 'tablet', 'mobile' ) as $d ) {
 			$out[ $d ] = Metrics::decorate( array( 'device' => $d ) );
@@ -216,9 +229,11 @@ class StatsQuery {
 	 */
 	public function by_group( string $group, string $from, string $to, array $filters = array() ): array {
 		global $wpdb;
+		// Both values come from a fixed whitelist.
 		$col   = 'advertiser' === $group ? 'advertiser_id' : 'campaign_id';
 		$table = 'advertiser' === $group ? Tables::advertisers() : Tables::campaigns();
-		$rows  = $wpdb->get_results( "SELECT a.{$col} AS id, g.name, SUM(s.impressions) AS impressions, SUM(s.unique_impressions) AS unique_impressions, SUM(s.clicks) AS clicks, COUNT(DISTINCT s.ad_id) AS ads {$this->from()} LEFT JOIN {$table} g ON g.id = a.{$col} {$this->where( $from, $to, $filters )} GROUP BY a.{$col}, g.name ORDER BY impressions DESC", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL
+		$join  = $this->join( $table, 'g', 'a', $col );
+		$rows  = $wpdb->get_results( "SELECT a.{$col} AS id, g.name, SUM(s.impressions) AS impressions, SUM(s.unique_impressions) AS unique_impressions, SUM(s.clicks) AS clicks, COUNT(DISTINCT s.ad_id) AS ads {$this->from()} {$join} {$this->where( $from, $to, $filters )} GROUP BY a.{$col}, g.name ORDER BY impressions DESC", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL -- every fragment is built with $wpdb->prepare() or a whitelist.
 		return array_map(
 			static function ( $r ) {
 				$r         = Metrics::decorate( $r );
@@ -250,6 +265,10 @@ class StatsQuery {
 	/**
 	 * Top and underperforming ads by CTR among ads with enough impressions.
 	 *
+	 * Ads are split at the pooled average CTR of the qualifying ads: ads at or
+	 * above it are "top", ads below it are "under". An ad can therefore never be
+	 * in both lists, and a small site with few ads still sees its weak ones.
+	 *
 	 * @param array<int,array<string,mixed>> $rows            by_ad() rows.
 	 * @param int                            $min_impressions Minimum impressions.
 	 * @param int                            $limit           Limit.
@@ -257,15 +276,18 @@ class StatsQuery {
 	 */
 	public static function rank( array $rows, int $min_impressions = 100, int $limit = 5 ): array {
 		$qualified = array_values( array_filter( $rows, static fn ( $r ) => $r['impressions'] >= $min_impressions ) );
-		$top       = $qualified;
+		$impr      = array_sum( array_column( $qualified, 'impressions' ) );
+		$clicks    = array_sum( array_column( $qualified, 'clicks' ) );
+		$average   = Metrics::ctr( (int) $clicks, (int) $impr );
+
+		$top   = array_values( array_filter( $qualified, static fn ( $r ) => $r['ctr'] >= $average ) );
+		$under = array_values( array_filter( $qualified, static fn ( $r ) => $r['ctr'] < $average ) );
 		usort( $top, static fn ( $a, $b ) => array( $b['ctr'], $b['clicks'] ) <=> array( $a['ctr'], $a['clicks'] ) );
-		$under = $qualified;
 		usort( $under, static fn ( $a, $b ) => array( $a['ctr'], -$a['impressions'] ) <=> array( $b['ctr'], -$b['impressions'] ) );
-		$top_ids = array_column( array_slice( $top, 0, $limit ), 'ad_id' );
-		$under   = array_values( array_filter( $under, static fn ( $r ) => ! in_array( $r['ad_id'], $top_ids, true ) ) );
 		return array(
-			'top'   => array_slice( $top, 0, $limit ),
-			'under' => array_slice( $under, 0, $limit ),
+			'top'         => array_slice( $top, 0, $limit ),
+			'under'       => array_slice( $under, 0, $limit ),
+			'average_ctr' => $average,
 		);
 	}
 

@@ -17,14 +17,34 @@ defined( 'ABSPATH' ) || exit;
  */
 class AdRenderer {
 
+	/**
+	 * Force admin-ajax click URLs for the current request (set by the AJAX fallback).
+	 *
+	 * @var bool
+	 */
+	private static bool $ajax_clicks = false;
+
 	public function __construct( private Settings $settings ) {}
+
+	/**
+	 * Use admin-ajax click URLs for the rest of this request.
+	 *
+	 * @param bool $on On.
+	 */
+	public static function use_ajax_clicks( bool $on ): void {
+		self::$ajax_clicks = $on;
+	}
 
 	/**
 	 * Tracking click URL for a token.
 	 *
 	 * @param string $token Token.
+	 * @param bool   $ajax  Use admin-ajax.php instead of the REST API.
 	 */
-	public static function click_url( string $token ): string {
+	public static function click_url( string $token, bool $ajax = false ): string {
+		if ( $ajax || self::$ajax_clicks ) {
+			return add_query_arg( 't', rawurlencode( $token ), \YourWordpressAd\Frontend\AjaxEndpoints::url( \YourWordpressAd\Frontend\AjaxEndpoints::CLICK ) );
+		}
 		return rest_url( 'ywa/v1/click/' . rawurlencode( $token ) );
 	}
 
@@ -35,7 +55,7 @@ class AdRenderer {
 	 * @param string|null         $token Tracking token, or null for preview.
 	 */
 	public function render( array $ad, ?string $token = null ): string {
-		$href   = $token ? self::click_url( $token ) : (string) $ad['destination_url'];
+		$href   = $token ? self::click_url( $token, 'ajax' === $this->settings->get( 'endpoint' ) ) : (string) $ad['destination_url'];
 		$target = ! empty( $ad['open_new_tab'] ) ? ' target="_blank"' : '';
 		$rel    = ' rel="sponsored noopener' . ( $target ? ' noreferrer' : '' ) . '"';
 		$style  = '';

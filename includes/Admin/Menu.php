@@ -130,6 +130,7 @@ class Menu {
 		wp_enqueue_style( 'wp-components' );
 		wp_enqueue_style( 'ywa-front-preview', YWA_URL . 'assets/css/front.css', array(), YWA_VERSION );
 		wp_enqueue_style( 'ywa-admin', YWA_URL . 'build/admin.css', array( 'wp-components' ), $asset['version'] );
+		wp_style_add_data( 'ywa-admin', 'rtl', 'replace' ); // Loads build/admin-rtl.css for right-to-left languages.
 		wp_enqueue_script( 'ywa-admin', YWA_URL . 'build/admin.js', $asset['dependencies'], $asset['version'], true );
 		wp_set_script_translations( 'ywa-admin', 'yourwordpressad', YWA_PATH . 'languages' );
 

@@ -106,7 +106,7 @@ class ShareLinks {
 	public function find( int $id ): ?array {
 		global $wpdb;
 		$table = Tables::share_links();
-		$row   = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE id = %d", $id ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$row   = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $table, $id ), ARRAY_A );
 		return $row ? $this->format( $row ) : null;
 	}
 
@@ -120,11 +120,11 @@ class ShareLinks {
 	public function all( ?string $scope = null, ?int $scope_id = null ): array {
 		global $wpdb;
 		$table = Tables::share_links();
-		$sql   = "SELECT * FROM {$table}";
 		if ( $scope && $scope_id ) {
-			$sql .= $wpdb->prepare( ' WHERE scope = %s AND scope_id = %d', $scope, $scope_id );
+			$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE scope = %s AND scope_id = %d ORDER BY id DESC LIMIT 200', $table, $scope, $scope_id ), ARRAY_A );
+		} else {
+			$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i ORDER BY id DESC LIMIT 200', $table ), ARRAY_A );
 		}
-		$rows = $wpdb->get_results( $sql . ' ORDER BY id DESC LIMIT 200', ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		return array_map( array( $this, 'format' ), (array) $rows );
 	}
 
@@ -161,7 +161,7 @@ class ShareLinks {
 		}
 		$hash  = self::hash( $token );
 		$table = Tables::share_links();
-		$row   = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE token_hash = %s", $hash ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$row   = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE token_hash = %s', $table, $hash ), ARRAY_A );
 		if ( ! $row || ! hash_equals( (string) $row['token_hash'], $hash ) ) {
 			return new WP_Error( 'ywa_invalid_link', __( 'This report link is invalid.', 'yourwordpressad' ), array( 'status' => 404 ) );
 		}
@@ -180,7 +180,7 @@ class ShareLinks {
 	public function touch( int $id ): void {
 		global $wpdb;
 		$table = Tables::share_links();
-		$wpdb->query( $wpdb->prepare( "UPDATE {$table} SET views = views + 1, last_viewed_at = %s WHERE id = %d", Clock::now(), $id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$wpdb->query( $wpdb->prepare( 'UPDATE %i SET views = views + 1, last_viewed_at = %s WHERE id = %d', $table, Clock::now(), $id ) );
 	}
 
 	/**

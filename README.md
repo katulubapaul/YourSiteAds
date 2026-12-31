@@ -56,6 +56,7 @@ Or insert the **YourWordpressAd** block or the **YourWordpressAd Placement** wid
 | Shortcodes, block, widget, template tags | [docs/SHORTCODES.md](docs/SHORTCODES.md) |
 | Hooks and filters | [docs/HOOKS.md](docs/HOOKS.md) |
 | REST API | [docs/REST-API.md](docs/REST-API.md) |
+| Compatibility (themes, caching, hosts, multisite, languages) | [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) |
 | Development, testing, packaging | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) |
 | Roadmap and milestones | [docs/ROADMAP.md](docs/ROADMAP.md) |
 

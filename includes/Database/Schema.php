@@ -34,7 +34,7 @@ final class Schema {
 		global $wpdb;
 		foreach ( Tables::all() as $table ) {
 			$name = Tables::name( $table );
-			$wpdb->query( "DROP TABLE IF EXISTS `{$name}`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $name ) );
 		}
 	}
 

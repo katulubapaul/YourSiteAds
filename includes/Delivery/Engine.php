@@ -283,7 +283,7 @@ class Engine {
 		}
 		$table        = \YourWordpressAd\Database\Tables::ads();
 		$placeholders = implode( ',', array_fill( 0, count( $missing ), '%d' ) );
-		$rows         = $wpdb->get_results( $wpdb->prepare( "SELECT id, title FROM {$table} WHERE id IN ({$placeholders})", $missing ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders are generated.
+		$rows         = $wpdb->get_results( $wpdb->prepare( "SELECT id, title FROM %i WHERE id IN ({$placeholders})", array_merge( array( $table ), $missing ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders are generated.
 		$out          = array();
 		foreach ( (array) $rows as $r ) {
 			$out[ (int) $r['id'] ] = (string) $r['title'];

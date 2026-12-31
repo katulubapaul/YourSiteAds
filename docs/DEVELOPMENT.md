@@ -64,6 +64,7 @@ The suite uses the WordPress PHPUnit library and a **dedicated, empty** database
 ```bash
 bin/install-wp-tests.sh wp_tests root '' 127.0.0.1 latest
 composer test
+vendor/bin/phpunit -c phpunit-multisite.xml.dist   # multisite
 # or with an existing library:
 WP_TESTS_DIR=/path/to/wordpress-develop/tests/phpunit vendor/bin/phpunit
 ```
