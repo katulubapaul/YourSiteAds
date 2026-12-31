@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       YourSiteAds
- * Plugin URI:        https://github.com/katulubapaul/YourWordpressAds
+ * Plugin URI:        https://github.com/katulubapaul/YourSiteAds
  * Description:       Sell and run your own advertisements: banners, text and HTML ads with smart rotation, targeting, privacy-friendly analytics, PDF/CSV reports and secure share links for advertisers. No ad network required.
  * Version:           1.0.0
  * Requires at least: 6.5

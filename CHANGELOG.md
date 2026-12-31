@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+- The GitHub repository moved to https://github.com/katulubapaul/YourSiteAds. Links in the plugin header, admin Documentation page and docs point to the new address (the old address redirects).
+
 ## [1.0.0] - 2026-12-31
 
 First public release.

@@ -10,7 +10,7 @@
 
 Please **do not** open a public issue for security problems.
 
-Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/katulubapaul/YourWordpressAds/security/advisories/new). Include:
+Report vulnerabilities privately through [GitHub Security Advisories](https://github.com/katulubapaul/YourSiteAds/security/advisories/new). Include:
 
 - the affected version and component (for example "REST /track" or "share links"),
 - steps to reproduce or a proof of concept,
