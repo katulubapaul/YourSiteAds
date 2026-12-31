@@ -1,0 +1,22 @@
+/* YourWordpressAd front-end styles (kept intentionally small). */
+.ywa-slot{margin:1.5em 0;clear:both;line-height:1.4}
+.ywa-slot:empty,.ywa-slot--empty{display:none;margin:0}
+.ywa-align-center{text-align:center}
+.ywa-align-center .ywa-ad{margin-left:auto;margin-right:auto}
+.ywa-align-left{text-align:left}
+.ywa-align-right{text-align:right}
+.ywa-align-right .ywa-ad{margin-left:auto}
+.ywa-label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin:0 0 4px}
+.ywa-ad{display:block;max-width:100%;margin-bottom:8px;text-align:initial}
+.ywa-ad:last-child{margin-bottom:0}
+.ywa-ad__link{display:block;line-height:0}
+.ywa-ad__img,.ywa-ad picture img{display:block;max-width:100%;height:auto;border:0}
+.ywa-ad--responsive,.ywa-ad--responsive img{width:100%}
+.ywa-ad__text{display:block;padding:12px 14px;border:1px solid rgba(0,0,0,.12);border-radius:8px;text-decoration:none;color:inherit;background:rgba(0,0,0,.02);max-width:640px}
+.ywa-align-center .ywa-ad__text{margin:0 auto}
+.ywa-ad__text:hover,.ywa-ad__text:focus{border-color:currentColor}
+.ywa-ad__headline{display:block;font-weight:700;font-size:1.05em;text-decoration:underline}
+.ywa-ad__body{display:block;margin-top:4px;opacity:.85}
+.ywa-ad__url{display:inline-block;margin-top:6px;font-size:.85em;opacity:.7}
+.ywa-ad__cta{display:inline-block;margin:6px 0 0 10px;padding:2px 10px;border-radius:999px;border:1px solid currentColor;font-size:.85em}
+.ywa-ad__html{max-width:100%;overflow:hidden}
