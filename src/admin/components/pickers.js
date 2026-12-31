@@ -12,9 +12,9 @@ export function MediaButton( { value, onSelect, label } ) {
 			return;
 		}
 		const frame = window.wp.media( {
-			title: label || __( 'Select image', 'yourwordpressad' ),
+			title: label || __( 'Select image', 'yoursiteads' ),
 			library: { type: 'image' },
-			button: { text: __( 'Use this image', 'yourwordpressad' ) },
+			button: { text: __( 'Use this image', 'yoursiteads' ) },
 			multiple: false,
 		} );
 		frame.on( 'select', () => {
@@ -30,19 +30,19 @@ export function MediaButton( { value, onSelect, label } ) {
 		frame.open();
 	};
 	return (
-		<div className="ywa-media">
+		<div className="ysa-media">
 			{ value ? (
-				<img src={ value } alt="" className="ywa-media__thumb" />
+				<img src={ value } alt="" className="ysa-media__thumb" />
 			) : (
-				<div className="ywa-media__empty">
-					{ __( 'No image', 'yourwordpressad' ) }
+				<div className="ysa-media__empty">
+					{ __( 'No image', 'yoursiteads' ) }
 				</div>
 			) }
-			<div className="ywa-media__actions">
+			<div className="ysa-media__actions">
 				<Button variant="secondary" onClick={ open }>
 					{ value
-						? __( 'Replace image', 'yourwordpressad' )
-						: __( 'Upload or choose image', 'yourwordpressad' ) }
+						? __( 'Replace image', 'yoursiteads' )
+						: __( 'Upload or choose image', 'yoursiteads' ) }
 				</Button>
 				{ value && (
 					<Button
@@ -50,7 +50,7 @@ export function MediaButton( { value, onSelect, label } ) {
 						isDestructive
 						onClick={ () => onSelect( { id: 0, url: '' } ) }
 					>
-						{ __( 'Remove', 'yourwordpressad' ) }
+						{ __( 'Remove', 'yoursiteads' ) }
 					</Button>
 				) }
 			</div>
@@ -99,7 +99,7 @@ export function IdTokenPicker( {
 	}, [ value.join( ',' ) ] );
 
 	const label_ = ( id ) =>
-		`${ names[ id ] || __( 'Item', 'yourwordpressad' ) } (#${ id })`;
+		`${ names[ id ] || __( 'Item', 'yoursiteads' ) } (#${ id })`;
 	const tokens = value.map( label_ );
 
 	const onInput = ( term ) => {
@@ -155,7 +155,7 @@ export function TermPicker( { taxonomy, value, onChange, label } ) {
 			label={ label }
 			value={ value }
 			onChange={ onChange }
-			placeholder={ __( 'Type to search…', 'yourwordpressad' ) }
+			placeholder={ __( 'Type to search…', 'yoursiteads' ) }
 			search={ ( term ) =>
 				api.wp( base, {
 					search: term,
@@ -180,7 +180,7 @@ export function PostPicker( { value, onChange, label } ) {
 			label={ label }
 			value={ value }
 			onChange={ onChange }
-			placeholder={ __( 'Type a title to search…', 'yourwordpressad' ) }
+			placeholder={ __( 'Type a title to search…', 'yoursiteads' ) }
 			search={ ( term ) =>
 				api
 					.wp( '/search', {

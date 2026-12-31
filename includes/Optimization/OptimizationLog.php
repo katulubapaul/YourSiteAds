@@ -2,16 +2,16 @@
 /**
  * Applies and reverts optimization actions with a full audit trail.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Optimization;
+namespace YourSiteAds\Optimization;
 
 use WP_Error;
-use YourWordpressAd\Ads\AdRepository;
-use YourWordpressAd\Core\Clock;
-use YourWordpressAd\Database\Tables;
-use YourWordpressAd\Placements\PlacementRepository;
+use YourSiteAds\Ads\AdRepository;
+use YourSiteAds\Core\Clock;
+use YourSiteAds\Database\Tables;
+use YourSiteAds\Placements\PlacementRepository;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -39,7 +39,7 @@ class OptimizationLog {
 				return $this->execute( $rec, $automatic );
 			}
 		}
-		return new WP_Error( 'ywa_recommendation_gone', __( 'This recommendation is no longer valid. Refresh the list.', 'yourwordpressad' ), array( 'status' => 409 ) );
+		return new WP_Error( 'yoursiteads_recommendation_gone', __( 'This recommendation is no longer valid. Refresh the list.', 'yoursiteads' ), array( 'status' => 409 ) );
 	}
 
 	/**
@@ -92,7 +92,7 @@ class OptimizationLog {
 				$field = 'strategy';
 				break;
 			default:
-				return new WP_Error( 'ywa_unknown_action', __( 'Unknown optimization action.', 'yourwordpressad' ), array( 'status' => 400 ) );
+				return new WP_Error( 'yoursiteads_unknown_action', __( 'Unknown optimization action.', 'yoursiteads' ), array( 'status' => 400 ) );
 		}
 
 		$wpdb->insert(
@@ -112,7 +112,7 @@ class OptimizationLog {
 			array( '%d', '%d', '%s', '%s', '%s', '%s', '%s', '%d', '%d', '%s' )
 		);
 		$entry = $this->find( (int) $wpdb->insert_id );
-		do_action( 'ywa_optimization_applied', $entry );
+		do_action( 'yoursiteads_optimization_applied', $entry );
 		return $entry;
 	}
 
@@ -126,14 +126,14 @@ class OptimizationLog {
 		global $wpdb;
 		$entry = $this->find( $id );
 		if ( ! $entry ) {
-			return new WP_Error( 'ywa_not_found', __( 'Log entry not found.', 'yourwordpressad' ), array( 'status' => 404 ) );
+			return new WP_Error( 'yoursiteads_not_found', __( 'Log entry not found.', 'yoursiteads' ), array( 'status' => 404 ) );
 		}
 		if ( $entry['reverted_at'] ) {
-			return new WP_Error( 'ywa_already_reverted', __( 'This change was already reverted.', 'yourwordpressad' ), array( 'status' => 409 ) );
+			return new WP_Error( 'yoursiteads_already_reverted', __( 'This change was already reverted.', 'yoursiteads' ), array( 'status' => 409 ) );
 		}
 		$current = $this->current_value( $entry );
 		if ( null === $current || (string) $current !== $entry['new_value'] ) {
-			return new WP_Error( 'ywa_changed_since', __( 'The value was changed after this optimization, so it cannot be reverted automatically.', 'yourwordpressad' ), array( 'status' => 409 ) );
+			return new WP_Error( 'yoursiteads_changed_since', __( 'The value was changed after this optimization, so it cannot be reverted automatically.', 'yoursiteads' ), array( 'status' => 409 ) );
 		}
 		switch ( $entry['field'] ) {
 			case 'weight_override':
@@ -160,7 +160,7 @@ class OptimizationLog {
 			array( '%d' )
 		);
 		$entry = $this->find( $id );
-		do_action( 'ywa_optimization_applied', $entry );
+		do_action( 'yoursiteads_optimization_applied', $entry );
 		return $entry;
 	}
 
@@ -239,7 +239,7 @@ class OptimizationLog {
 			'reason'          => (string) $row['reason'],
 			'rule'            => (string) $row['rule'],
 			'applied_by'      => (int) $row['applied_by'],
-			'applied_by_name' => $user ? $user->display_name : ( (int) $row['is_automatic'] ? __( 'Automatic optimizer', 'yourwordpressad' ) : '' ),
+			'applied_by_name' => $user ? $user->display_name : ( (int) $row['is_automatic'] ? __( 'Automatic optimizer', 'yoursiteads' ) : '' ),
 			'is_automatic'    => (bool) (int) $row['is_automatic'],
 			'created_at'      => (string) $row['created_at'],
 			'reverted_at'     => $row['reverted_at'] ?: null,

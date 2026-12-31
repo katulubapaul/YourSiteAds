@@ -4,7 +4,7 @@
  *
  * Set WP_TESTS_DIR to the WordPress PHPUnit library (see bin/install-wp-tests.sh).
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
 $_tests_dir = getenv( 'WP_TESTS_DIR' );
@@ -23,7 +23,7 @@ require_once "{$_tests_dir}/includes/functions.php";
 tests_add_filter(
 	'muplugins_loaded',
 	static function () {
-		require dirname( __DIR__, 2 ) . '/yourwordpressad.php';
+		require dirname( __DIR__, 2 ) . '/yoursiteads.php';
 	}
 );
 
@@ -31,14 +31,14 @@ tests_add_filter(
 tests_add_filter(
 	'plugins_loaded',
 	static function () {
-		\YourWordpressAd\Core\Installer::install_site();
+		\YourSiteAds\Core\Installer::install_site();
 	},
 	5
 );
 
 // Tests run inside DB transactions; never let the aggregator open its own.
-tests_add_filter( 'ywa_aggregation_use_transaction', '__return_false' );
-tests_add_filter( 'ywa_aggregation_settle_seconds', '__return_zero' );
+tests_add_filter( 'yoursiteads_aggregation_use_transaction', '__return_false' );
+tests_add_filter( 'yoursiteads_aggregation_settle_seconds', '__return_zero' );
 
 require "{$_tests_dir}/includes/bootstrap.php";
 require __DIR__ . '/TestCase.php';

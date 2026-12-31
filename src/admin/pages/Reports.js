@@ -81,29 +81,29 @@ export default function Reports() {
 	return (
 		<>
 			<PageHeader
-				title={ __( 'Reports', 'yourwordpressad' ) }
+				title={ __( 'Reports', 'yoursiteads' ) }
 				subtitle={ __(
 					'Branded PDF, CSV and print-friendly reports for any advertisement, campaign or advertiser, with secure share links.',
-					'yourwordpressad'
+					'yoursiteads'
 				) }
 			/>
-			<Card title={ __( 'Build a report', 'yourwordpressad' ) }>
-				<div className="ywa-toolbar">
+			<Card title={ __( 'Build a report', 'yoursiteads' ) }>
+				<div className="ysa-toolbar">
 					<SelectControl
-						label={ __( 'Report on', 'yourwordpressad' ) }
+						label={ __( 'Report on', 'yoursiteads' ) }
 						value={ scope }
 						options={ [
 							{
 								value: 'ad',
-								label: __( 'Advertisement', 'yourwordpressad' ),
+								label: __( 'Advertisement', 'yoursiteads' ),
 							},
 							{
 								value: 'campaign',
-								label: __( 'Campaign', 'yourwordpressad' ),
+								label: __( 'Campaign', 'yoursiteads' ),
 							},
 							{
 								value: 'advertiser',
-								label: __( 'Advertiser', 'yourwordpressad' ),
+								label: __( 'Advertiser', 'yoursiteads' ),
 							},
 						] }
 						onChange={ ( s ) => {
@@ -113,12 +113,12 @@ export default function Reports() {
 						__nextHasNoMarginBottom
 					/>
 					<SelectControl
-						label={ __( 'Subject', 'yourwordpressad' ) }
+						label={ __( 'Subject', 'yoursiteads' ) }
 						value={ id }
 						options={ [
 							{
 								value: '',
-								label: __( '— Choose —', 'yourwordpressad' ),
+								label: __( '— Choose —', 'yoursiteads' ),
 							},
 							...options,
 						] }
@@ -126,8 +126,8 @@ export default function Reports() {
 						__nextHasNoMarginBottom
 					/>
 					<div>
-						<span className="ywa-field__label">
-							{ __( 'Period', 'yourwordpressad' ) }
+						<span className="ysa-field__label">
+							{ __( 'Period', 'yoursiteads' ) }
 						</span>
 						<DateRange value={ range } onChange={ setRange } />
 					</div>
@@ -140,12 +140,12 @@ export default function Reports() {
 						icon="📄"
 						title={ __(
 							'Choose what to report on',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 					>
 						{ __(
 							'Reports include campaign details, totals with comparison to the previous period, daily performance, devices, placements and charts.',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 					</EmptyState>
 				</Card>
@@ -164,10 +164,10 @@ export default function Reports() {
 							/>
 						}
 					>
-						<p className="ywa-muted">
+						<p className="ysa-muted">
 							{ date( report.data.period.from ) } –{ ' ' }
 							{ date( report.data.period.to ) } ·{ ' ' }
-							{ __( 'compared with', 'yourwordpressad' ) }{ ' ' }
+							{ __( 'compared with', 'yoursiteads' ) }{ ' ' }
 							{ date( report.data.previous.from ) } –{ ' ' }
 							{ date( report.data.previous.to ) }
 						</p>
@@ -177,9 +177,7 @@ export default function Reports() {
 						/>
 						<PerformanceChart data={ report.data.series } />
 					</Card>
-					<Card
-						title={ __( 'Share this report', 'yourwordpressad' ) }
-					>
+					<Card title={ __( 'Share this report', 'yoursiteads' ) }>
 						<ShareLinks
 							scope={ scope }
 							scopeId={ parseInt( id, 10 ) }
@@ -190,7 +188,7 @@ export default function Reports() {
 			) }
 
 			<Card
-				title={ __( 'All share links', 'yourwordpressad' ) }
+				title={ __( 'All share links', 'yoursiteads' ) }
 				flush
 				actions={
 					<Button
@@ -198,7 +196,7 @@ export default function Reports() {
 						size="small"
 						onClick={ links.reload }
 					>
-						{ __( 'Refresh', 'yourwordpressad' ) }
+						{ __( 'Refresh', 'yoursiteads' ) }
 					</Button>
 				}
 			>
@@ -208,21 +206,21 @@ export default function Reports() {
 					<Table
 						rows={ links.data || [] }
 						empty={
-							<p className="ywa-muted ywa-pad">
+							<p className="ysa-muted ysa-pad">
 								{ __(
 									'No share links have been created.',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 							</p>
 						}
 						columns={ [
 							{
 								key: 'subject',
-								label: __( 'Subject', 'yourwordpressad' ),
+								label: __( 'Subject', 'yoursiteads' ),
 								render: ( l ) => (
 									<span>
 										{ nameOf( l ) }{ ' ' }
-										<span className="ywa-muted">
+										<span className="ysa-muted">
 											({ l.scope })
 										</span>
 									</span>
@@ -230,13 +228,13 @@ export default function Reports() {
 							},
 							{
 								key: 'label',
-								label: __( 'Label', 'yourwordpressad' ),
+								label: __( 'Label', 'yoursiteads' ),
 								render: ( l ) =>
 									l.label || <code>{ l.token_hint }…</code>,
 							},
 							{
 								key: 'state',
-								label: __( 'Status', 'yourwordpressad' ),
+								label: __( 'Status', 'yoursiteads' ),
 								render: ( l ) => (
 									<Badge
 										status={
@@ -251,21 +249,21 @@ export default function Reports() {
 							},
 							{
 								key: 'expires_at',
-								label: __( 'Expires', 'yourwordpressad' ),
+								label: __( 'Expires', 'yoursiteads' ),
 								render: ( l ) =>
 									l.expires_at
 										? dateTime( l.expires_at )
-										: __( 'Never', 'yourwordpressad' ),
+										: __( 'Never', 'yoursiteads' ),
 							},
 							{
 								key: 'views',
-								label: __( 'Views', 'yourwordpressad' ),
+								label: __( 'Views', 'yoursiteads' ),
 								align: 'right',
 								render: ( l ) => num( l.views ),
 							},
 							{
 								key: 'last',
-								label: __( 'Last viewed', 'yourwordpressad' ),
+								label: __( 'Last viewed', 'yoursiteads' ),
 								render: ( l ) => dateTime( l.last_viewed_at ),
 							},
 						] }
@@ -273,7 +271,7 @@ export default function Reports() {
 				) }
 			</Card>
 			{ report.data && (
-				<p className="ywa-muted">{ sprintf_ctr( report.data ) }</p>
+				<p className="ysa-muted">{ sprintf_ctr( report.data ) }</p>
 			) }
 		</>
 	);
@@ -282,7 +280,7 @@ export default function Reports() {
 function sprintf_ctr( d ) {
 	return `${ __(
 		'CTR = clicks ÷ impressions × 100.',
-		'yourwordpressad'
+		'yoursiteads'
 	) } ${ num( d.totals.clicks ) } ÷ ${ num(
 		d.totals.impressions
 	) } × 100 = ${ pct( d.totals.ctr ) }`;

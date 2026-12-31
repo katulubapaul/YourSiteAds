@@ -2,23 +2,23 @@
 /**
  * Impression and click tracking.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Tests\Integration;
+namespace YourSiteAds\Tests\Integration;
 
-use YourWordpressAd\Core\Clock;
-use YourWordpressAd\Tests\TestCase;
-use YourWordpressAd\Tracking\BotDetector;
-use YourWordpressAd\Tracking\FrequencyCap;
-use YourWordpressAd\Tracking\Token;
-use YourWordpressAd\Tracking\Tracker;
+use YourSiteAds\Core\Clock;
+use YourSiteAds\Tests\TestCase;
+use YourSiteAds\Tracking\BotDetector;
+use YourSiteAds\Tracking\FrequencyCap;
+use YourSiteAds\Tracking\Token;
+use YourSiteAds\Tracking\Tracker;
 
 /**
- * @covers \YourWordpressAd\Tracking\Tracker
- * @covers \YourWordpressAd\Tracking\Token
- * @covers \YourWordpressAd\Tracking\Visitor
- * @covers \YourWordpressAd\Tracking\BotDetector
+ * @covers \YourSiteAds\Tracking\Tracker
+ * @covers \YourSiteAds\Tracking\Token
+ * @covers \YourSiteAds\Tracking\Visitor
+ * @covers \YourSiteAds\Tracking\BotDetector
  */
 class TrackingTest extends TestCase {
 
@@ -36,7 +36,7 @@ class TrackingTest extends TestCase {
 	}
 
 	private function record( int $type, string $token, array $server = array() ): string {
-		return ywa()->tracker->record( $type, $token, 'desktop', array(), array_merge( $_SERVER, $server ) );
+		return yoursiteads()->tracker->record( $type, $token, 'desktop', array(), array_merge( $_SERVER, $server ) );
 	}
 
 	public function test_tokens_are_signed(): void {
@@ -75,14 +75,14 @@ class TrackingTest extends TestCase {
 		$this->record( Tracker::TYPE_IMPRESSION, $this->token() );
 		$this->record( Tracker::TYPE_IMPRESSION, $this->token() );
 		$this->record( Tracker::TYPE_IMPRESSION, $this->token(), array( 'REMOTE_ADDR' => '198.51.100.7' ) );
-		$flags = array_map( 'intval', $wpdb->get_col( 'SELECT is_unique FROM ' . \YourWordpressAd\Database\Tables::events() . ' ORDER BY id' ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+		$flags = array_map( 'intval', $wpdb->get_col( 'SELECT is_unique FROM ' . \YourSiteAds\Database\Tables::events() . ' ORDER BY id' ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		$this->assertSame( array( 1, 0, 1 ), $flags );
 	}
 
 	public function test_no_ip_or_user_agent_is_stored(): void {
 		global $wpdb;
 		$this->record( Tracker::TYPE_IMPRESSION, $this->token() );
-		$row = $wpdb->get_row( 'SELECT * FROM ' . \YourWordpressAd\Database\Tables::events(), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+		$row = $wpdb->get_row( 'SELECT * FROM ' . \YourSiteAds\Database\Tables::events(), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		$this->assertStringNotContainsString( '203.0.113.10', implode( '|', $row ) );
 		$this->assertStringNotContainsString( 'Mozilla', implode( '|', $row ) );
 		$this->assertMatchesRegularExpression( '/^[a-f0-9]{32}$/', $row['visitor_hash'] );
@@ -91,7 +91,7 @@ class TrackingTest extends TestCase {
 	public function test_bots_and_automation_are_filtered(): void {
 		$this->assertSame( 'bot', $this->record( Tracker::TYPE_IMPRESSION, $this->token(), array( 'HTTP_USER_AGENT' => 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' ) ) );
 		$this->assertSame( 'bot', $this->record( Tracker::TYPE_IMPRESSION, $this->token(), array( 'HTTP_USER_AGENT' => '' ) ) );
-		$this->assertSame( 'bot', ywa()->tracker->record( Tracker::TYPE_IMPRESSION, $this->token(), 'desktop', array( 'webdriver' => true ) ) );
+		$this->assertSame( 'bot', yoursiteads()->tracker->record( Tracker::TYPE_IMPRESSION, $this->token(), 'desktop', array( 'webdriver' => true ) ) );
 		$this->assertTrue( BotDetector::is_bot( 'Mozilla/5.0 HeadlessChrome/120.0' ) );
 		$this->assertFalse( BotDetector::is_bot( self::UA ) );
 		$this->assertSame( 0, $this->event_count() );
@@ -131,8 +131,8 @@ class TrackingTest extends TestCase {
 	}
 
 	public function test_click_destination_is_the_stored_url(): void {
-		$this->assertSame( 'https://example.com/landing', ywa()->tracker->destination( $this->token() ) );
-		$this->assertNull( ywa()->tracker->destination( 'forged.0000000000000000000000' ) );
+		$this->assertSame( 'https://example.com/landing', yoursiteads()->tracker->destination( $this->token() ) );
+		$this->assertNull( yoursiteads()->tracker->destination( 'forged.0000000000000000000000' ) );
 	}
 
 	public function test_ad_managers_and_dnt_visitors_are_excluded(): void {
@@ -158,9 +158,9 @@ class TrackingTest extends TestCase {
 		$cb    = static function () use ( &$fired ) {
 			++$fired;
 		};
-		add_action( 'ywa_event_recorded', $cb );
+		add_action( 'yoursiteads_event_recorded', $cb );
 		$this->record( Tracker::TYPE_IMPRESSION, $this->token() );
-		remove_action( 'ywa_event_recorded', $cb );
+		remove_action( 'yoursiteads_event_recorded', $cb );
 		$this->assertSame( 1, $fired );
 	}
 }

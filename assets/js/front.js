@@ -1,12 +1,12 @@
 /*!
- * YourWordpressAd front-end delivery and tracking.
+ * YourSiteAds front-end delivery and tracking.
  * No dependencies. Loaded only on pages that contain ad slots.
  */
 ( function () {
 	'use strict';
 
-	const cfg = window.ywaConfig || {};
-	const FC_COOKIE = 'ywa_fc';
+	const cfg = window.yourSiteAdsConfig || {};
+	const FC_COOKIE = 'yoursiteads_fc';
 	const queue = [];
 	let flushTimer = null;
 	const seenTokens = {};
@@ -27,7 +27,7 @@
 
 	// Frequency-cap cookie: "YYYYMMDD~id:count,id:count" (no identifiers).
 	function readCaps() {
-		const m = document.cookie.match( /(?:^|;\s*)ywa_fc=([^;]*)/ );
+		const m = document.cookie.match( /(?:^|;\s*)yoursiteads_fc=([^;]*)/ );
 		const out = {};
 		if ( ! m ) {
 			return out;
@@ -126,17 +126,17 @@
 	}
 
 	function impression( el ) {
-		const token = el.getAttribute( 'data-ywa-token' );
+		const token = el.getAttribute( 'data-ysa-token' );
 		if ( ! token || seenTokens[ token ] ) {
 			return;
 		}
 		seenTokens[ token ] = true;
 		enqueue( { type: 'impression', token } );
-		bumpCap( el.getAttribute( 'data-ywa-ad' ) );
+		bumpCap( el.getAttribute( 'data-ysa-ad' ) );
 	}
 
 	function observe( root ) {
-		const ads = root.querySelectorAll( '.ywa-ad[data-ywa-token]' );
+		const ads = root.querySelectorAll( '.ysa-ad[data-ysa-token]' );
 		if ( ! ads.length ) {
 			return;
 		}
@@ -168,7 +168,7 @@
 	// HTML creatives with their own links are tracked with a click beacon.
 	function bindClicks( ads ) {
 		Array.prototype.forEach.call( ads, function ( ad ) {
-			const html = ad.classList.contains( 'ywa-ad--html' );
+			const html = ad.classList.contains( 'ysa-ad--html' );
 			const early = function () {
 				impression( ad );
 				flush();
@@ -187,14 +187,15 @@
 							: null;
 					if (
 						link &&
-						link.href.indexOf( '/ywa/v1/click/' ) === -1 &&
-						link.href.indexOf( 'ywa%2Fv1%2Fclick' ) === -1 &&
-						link.href.indexOf( 'action=ywa_click' ) === -1
+						link.href.indexOf( '/yoursiteads/v1/click/' ) === -1 &&
+						link.href.indexOf( 'yoursiteads%2Fv1%2Fclick' ) ===
+							-1 &&
+						link.href.indexOf( 'action=yoursiteads_click' ) === -1
 					) {
 						impression( ad );
 						queue.push( {
 							type: 'click',
-							token: ad.getAttribute( 'data-ywa-token' ),
+							token: ad.getAttribute( 'data-ysa-token' ),
 						} );
 						flush();
 					}
@@ -206,7 +207,7 @@
 	// innerHTML does not execute scripts; re-create them for HTML creatives.
 	function runScripts( root ) {
 		Array.prototype.forEach.call(
-			root.querySelectorAll( '.ywa-ad--html script' ),
+			root.querySelectorAll( '.ysa-ad--html script' ),
 			function ( old ) {
 				const s = document.createElement( 'script' );
 				Array.prototype.forEach.call( old.attributes, function ( a ) {
@@ -220,16 +221,16 @@
 
 	function shownAds() {
 		return Array.prototype.map.call(
-			document.querySelectorAll( '.ywa-ad[data-ywa-ad]' ),
+			document.querySelectorAll( '.ysa-ad[data-ysa-ad]' ),
 			function ( el ) {
-				return parseInt( el.getAttribute( 'data-ywa-ad' ), 10 );
+				return parseInt( el.getAttribute( 'data-ysa-ad' ), 10 );
 			}
 		);
 	}
 
 	function fill() {
 		const slots = document.querySelectorAll(
-			'.ywa-slot:not([data-ywa-mode="server"]):not(.ywa-slot--loaded)'
+			'.ysa-slot:not([data-ysa-mode="server"]):not(.ysa-slot--loaded)'
 		);
 		if ( ! slots.length || ! endpoint( 'Serve' ) || ! window.fetch ) {
 			return;
@@ -240,17 +241,17 @@
 			const key = 's' + i;
 			let ctx = {};
 			try {
-				ctx = JSON.parse( slot.getAttribute( 'data-ywa-ctx' ) || '{}' );
+				ctx = JSON.parse( slot.getAttribute( 'data-ysa-ctx' ) || '{}' );
 			} catch ( e ) {}
-			slot.classList.add( 'ywa-slot--loaded' );
+			slot.classList.add( 'ysa-slot--loaded' );
 			map[ key ] = slot;
 			payload.push( {
 				key,
 				placement: parseInt(
-					slot.getAttribute( 'data-ywa-placement' ) || '0',
+					slot.getAttribute( 'data-ysa-placement' ) || '0',
 					10
 				),
-				ad: parseInt( slot.getAttribute( 'data-ywa-ad' ) || '0', 10 ),
+				ad: parseInt( slot.getAttribute( 'data-ysa-ad' ) || '0', 10 ),
 				ctx,
 			} );
 		} );
@@ -288,11 +289,11 @@
 					const res = data.slots && data.slots[ key ];
 					if ( res && res.html ) {
 						slot.innerHTML = res.html;
-						slot.classList.add( 'ywa-slot--filled' );
+						slot.classList.add( 'ysa-slot--filled' );
 						runScripts( slot );
 						observe( slot );
 					} else {
-						slot.classList.add( 'ywa-slot--empty' );
+						slot.classList.add( 'ysa-slot--empty' );
 					}
 				} );
 			} )
@@ -301,7 +302,7 @@
 
 	function init() {
 		Array.prototype.forEach.call(
-			document.querySelectorAll( '.ywa-slot[data-ywa-mode="server"]' ),
+			document.querySelectorAll( '.ysa-slot[data-ysa-mode="server"]' ),
 			observe
 		);
 		fill();
@@ -320,5 +321,5 @@
 		init();
 	}
 
-	window.YourWordpressAd = { refresh: fill };
+	window.YourSiteAds = { refresh: fill };
 } )();

@@ -3,7 +3,7 @@
  */
 import { __ } from '@wordpress/i18n';
 
-const locale = () => window.ywaAdmin?.locale || undefined;
+const locale = () => window.yourSiteAdsAdmin?.locale || undefined;
 
 export function num( n ) {
 	return new Intl.NumberFormat( locale() ).format( Number( n ) || 0 );
@@ -83,7 +83,10 @@ export function periodLabel( period ) {
 /* ---- dates (site-local, Y-m-d strings) ---- */
 
 export function today() {
-	return window.ywaAdmin?.today || new Date().toISOString().slice( 0, 10 );
+	return (
+		window.yourSiteAdsAdmin?.today ||
+		new Date().toISOString().slice( 0, 10 )
+	);
 }
 
 export function addDays( ymd, days ) {
@@ -118,14 +121,14 @@ export function presetRange( key ) {
 }
 
 export const PRESETS = [
-	{ value: 'today', label: __( 'Today', 'yourwordpressad' ) },
-	{ value: '7', label: __( 'Last 7 days', 'yourwordpressad' ) },
-	{ value: '30', label: __( 'Last 30 days', 'yourwordpressad' ) },
-	{ value: '90', label: __( 'Last 90 days', 'yourwordpressad' ) },
-	{ value: 'month', label: __( 'This month', 'yourwordpressad' ) },
-	{ value: 'last_month', label: __( 'Last month', 'yourwordpressad' ) },
-	{ value: '365', label: __( 'Last 12 months', 'yourwordpressad' ) },
-	{ value: 'custom', label: __( 'Custom range', 'yourwordpressad' ) },
+	{ value: 'today', label: __( 'Today', 'yoursiteads' ) },
+	{ value: '7', label: __( 'Last 7 days', 'yoursiteads' ) },
+	{ value: '30', label: __( 'Last 30 days', 'yoursiteads' ) },
+	{ value: '90', label: __( 'Last 90 days', 'yoursiteads' ) },
+	{ value: 'month', label: __( 'This month', 'yoursiteads' ) },
+	{ value: 'last_month', label: __( 'Last month', 'yoursiteads' ) },
+	{ value: '365', label: __( 'Last 12 months', 'yoursiteads' ) },
+	{ value: 'custom', label: __( 'Custom range', 'yoursiteads' ) },
 ];
 
 /**
@@ -141,16 +144,16 @@ export function fromInput( v ) {
 }
 
 export const STATUS_LABELS = {
-	draft: __( 'Draft', 'yourwordpressad' ),
-	active: __( 'Active', 'yourwordpressad' ),
-	paused: __( 'Paused', 'yourwordpressad' ),
-	archived: __( 'Archived', 'yourwordpressad' ),
-	inactive: __( 'Inactive', 'yourwordpressad' ),
+	draft: __( 'Draft', 'yoursiteads' ),
+	active: __( 'Active', 'yoursiteads' ),
+	paused: __( 'Paused', 'yoursiteads' ),
+	archived: __( 'Archived', 'yoursiteads' ),
+	inactive: __( 'Inactive', 'yoursiteads' ),
 };
 
 export const DEVICE_LABELS = {
-	desktop: __( 'Desktop', 'yourwordpressad' ),
-	tablet: __( 'Tablet', 'yourwordpressad' ),
-	mobile: __( 'Mobile', 'yourwordpressad' ),
-	unknown: __( 'Unknown', 'yourwordpressad' ),
+	desktop: __( 'Desktop', 'yoursiteads' ),
+	tablet: __( 'Tablet', 'yoursiteads' ),
+	mobile: __( 'Mobile', 'yoursiteads' ),
+	unknown: __( 'Unknown', 'yoursiteads' ),
 };

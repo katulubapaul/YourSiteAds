@@ -22,25 +22,25 @@ import { DownloadButtons, ShareLinks } from './reporting';
 const metricCols = [
 	{
 		key: 'impressions',
-		label: __( 'Impressions', 'yourwordpressad' ),
+		label: __( 'Impressions', 'yoursiteads' ),
 		align: 'right',
 		render: ( r ) => num( r.impressions ),
 	},
 	{
 		key: 'unique_impressions',
-		label: __( 'Unique', 'yourwordpressad' ),
+		label: __( 'Unique', 'yoursiteads' ),
 		align: 'right',
 		render: ( r ) => num( r.unique_impressions ),
 	},
 	{
 		key: 'clicks',
-		label: __( 'Clicks', 'yourwordpressad' ),
+		label: __( 'Clicks', 'yoursiteads' ),
 		align: 'right',
 		render: ( r ) => num( r.clicks ),
 	},
 	{
 		key: 'ctr',
-		label: __( 'CTR', 'yourwordpressad' ),
+		label: __( 'CTR', 'yoursiteads' ),
 		align: 'right',
 		render: ( r ) => pct( r.ctr ),
 	},
@@ -60,15 +60,15 @@ export default function Performance( { scope, id, extra } ) {
 
 	return (
 		<>
-			<div className="ywa-toolbar">
+			<div className="ysa-toolbar">
 				<DateRange value={ range } onChange={ setRange } />
 				{ d && (
-					<span className="ywa-muted">
-						{ __( 'Compared with', 'yourwordpressad' ) }{ ' ' }
+					<span className="ysa-muted">
+						{ __( 'Compared with', 'yoursiteads' ) }{ ' ' }
 						{ date( d.previous.from ) } – { date( d.previous.to ) }
 					</span>
 				) }
-				<span className="ywa-spacer" />
+				<span className="ysa-spacer" />
 				{ d && <DownloadButtons downloads={ d.downloads } /> }
 			</div>
 			{ report.error && (
@@ -78,16 +78,16 @@ export default function Performance( { scope, id, extra } ) {
 			{ d && (
 				<div className={ report.loading ? 'is-refreshing' : '' }>
 					<KpiRow totals={ d.totals } changes={ d.changes } />
-					<div className="ywa-grid ywa-grid--2-1">
+					<div className="ysa-grid ysa-grid--2-1">
 						<Card
 							title={ __(
 								'Impressions and clicks',
-								'yourwordpressad'
+								'yoursiteads'
 							) }
 						>
 							<PerformanceChart data={ d.series } />
 						</Card>
-						<Card title={ __( 'Devices', 'yourwordpressad' ) }>
+						<Card title={ __( 'Devices', 'yoursiteads' ) }>
 							<ShareBars
 								rows={ d.devices }
 								labelKey="device"
@@ -98,7 +98,7 @@ export default function Performance( { scope, id, extra } ) {
 					<Card
 						title={ __(
 							'Click-through rate trend',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 					>
 						<CtrChart data={ d.series } />
@@ -106,7 +106,7 @@ export default function Performance( { scope, id, extra } ) {
 					{ extra }
 					<Card flush>
 						<TabPanel
-							className="ywa-tabs"
+							className="ysa-tabs"
 							tabs={ [
 								...( d.ads && d.ads.length
 									? [
@@ -114,31 +114,25 @@ export default function Performance( { scope, id, extra } ) {
 												name: 'ads',
 												title: __(
 													'Advertisements',
-													'yourwordpressad'
+													'yoursiteads'
 												),
 											},
 									  ]
 									: [] ),
 								{
 									name: 'placements',
-									title: __(
-										'Placements',
-										'yourwordpressad'
-									),
+									title: __( 'Placements', 'yoursiteads' ),
 								},
 								{
 									name: 'daily',
 									title: __(
 										'Daily performance',
-										'yourwordpressad'
+										'yoursiteads'
 									),
 								},
 								{
 									name: 'share',
-									title: __(
-										'Share report',
-										'yourwordpressad'
-									),
+									title: __( 'Share report', 'yoursiteads' ),
 								},
 							] }
 						>
@@ -153,7 +147,7 @@ export default function Performance( { scope, id, extra } ) {
 													key: 'title',
 													label: __(
 														'Advertisement',
-														'yourwordpressad'
+														'yoursiteads'
 													),
 													render: ( r ) => (
 														<a
@@ -184,7 +178,7 @@ export default function Performance( { scope, id, extra } ) {
 													key: 'name',
 													label: __(
 														'Placement',
-														'yourwordpressad'
+														'yoursiteads'
 													),
 												},
 												...metricCols,
@@ -202,7 +196,7 @@ export default function Performance( { scope, id, extra } ) {
 													key: 'period',
 													label: __(
 														'Date',
-														'yourwordpressad'
+														'yoursiteads'
 													),
 													render: ( r ) =>
 														date( r.period ),
@@ -213,7 +207,7 @@ export default function Performance( { scope, id, extra } ) {
 									);
 								}
 								return (
-									<div className="ywa-pad">
+									<div className="ysa-pad">
 										<ShareLinks
 											scope={ scope }
 											scopeId={ id }

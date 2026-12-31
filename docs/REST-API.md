@@ -1,8 +1,8 @@
-# REST API (`/wp-json/ywa/v1`)
+# REST API (`/wp-json/yoursiteads/v1`)
 
 Admin endpoints use standard WordPress authentication. In the browser that means a cookie plus the `X-WP-Nonce` header (`wp_rest` nonce). From other systems, use [Application Passwords](https://make.wordpress.org/core/2020/11/05/application-passwords-integration-guide/).
 
-- **Read** endpoints require `ywa_view_reports`. **Write** endpoints require `ywa_manage_ads`. Administrators have both.
+- **Read** endpoints require `yoursiteads_view_reports`. **Write** endpoints require `yoursiteads_manage_ads`. Administrators have both.
 - Errors use the WordPress format. Validation errors return `400` with `data.fields` mapping each field to its message.
 - Lists accept `page`, `per_page` (0–500, 0 = all), `search`, `orderby`, `order`, and return `X-WP-Total` / `X-WP-TotalPages` headers.
 - Dates are site-local `Y-m-d H:i:s` (schedules) or `Y-m-d` (reports).
@@ -40,7 +40,7 @@ Ad fields: `title`, `type` (`image|text|html|responsive`), `status`, `campaign_i
 Example:
 
 ```bash
-curl -u admin:APP_PASSWORD -X POST https://example.com/wp-json/ywa/v1/ads \
+curl -u admin:APP_PASSWORD -X POST https://example.com/wp-json/yoursiteads/v1/ads \
   -H 'Content-Type: application/json' \
   -d '{"title":"Spring sale","type":"text","headline":"40% off","destination_url":"https://shop.example","status":"active","placement_ids":[3]}'
 ```
@@ -80,7 +80,7 @@ CTR is always `round(clicks / impressions × 100, 2)`. It is `0` when there are 
 | `POST /share-links` | `{ scope, scope_id, expires_days (0 = never), range_days \| date_from+date_to, label }`. Returns `url` **once**. |
 | `POST /share-links/{id}/revoke`, `DELETE /share-links/{id}` | Revoke or delete. |
 
-Public share URL: `https://example.com/?ywa_report=TOKEN` (`&format=pdf` or `&format=csv`).
+Public share URL: `https://example.com/?yoursiteads_report=TOKEN` (`&format=pdf` or `&format=csv`).
 
 ## Optimization
 

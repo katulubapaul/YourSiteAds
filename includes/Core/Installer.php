@@ -2,14 +2,14 @@
 /**
  * Activation, deactivation and upgrades.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Core;
+namespace YourSiteAds\Core;
 
-use YourWordpressAd\Database\Schema;
-use YourWordpressAd\Settings\Settings;
-use YourWordpressAd\Tracking\Token;
+use YourSiteAds\Database\Schema;
+use YourSiteAds\Settings\Settings;
+use YourSiteAds\Tracking\Token;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Installer {
 
-	public const DB_OPTION = 'ywa_db_version';
+	public const DB_OPTION = 'yoursiteads_db_version';
 
 	/**
 	 * Activation hook.
@@ -54,19 +54,19 @@ final class Installer {
 		if ( ! get_option( Token::SECRET_OPTION ) ) {
 			add_option( Token::SECRET_OPTION, bin2hex( random_bytes( 32 ) ), '', false );
 		}
-		update_option( self::DB_OPTION, YWA_DB_VERSION, true );
+		update_option( self::DB_OPTION, YOURSITEADS_DB_VERSION, true );
 		add_filter( 'cron_schedules', array( Cron::class, 'schedules' ) ); // phpcs:ignore WordPress.WP.CronInterval.CronSchedulesInterval
 		Cron::ensure_scheduled();
-		delete_transient( \YourWordpressAd\Delivery\DeliveryIndex::INDEX_KEY );
+		delete_transient( \YourSiteAds\Delivery\DeliveryIndex::INDEX_KEY );
 	}
 
 	/**
 	 * Run upgrades when the stored DB version is older.
 	 */
 	public static function maybe_upgrade(): void {
-		if ( get_option( self::DB_OPTION ) !== YWA_DB_VERSION ) {
+		if ( get_option( self::DB_OPTION ) !== YOURSITEADS_DB_VERSION ) {
 			self::install_site();
-			do_action( 'ywa_upgraded', YWA_DB_VERSION );
+			do_action( 'yoursiteads_upgraded', YOURSITEADS_DB_VERSION );
 		}
 	}
 
@@ -86,7 +86,7 @@ final class Installer {
 		if ( ! function_exists( 'is_plugin_active_for_network' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		}
-		if ( is_plugin_active_for_network( plugin_basename( YWA_FILE ) ) ) {
+		if ( is_plugin_active_for_network( plugin_basename( YOURSITEADS_FILE ) ) ) {
 			switch_to_blog( (int) $site->blog_id );
 			self::install_site();
 			restore_current_blog();

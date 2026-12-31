@@ -2,46 +2,46 @@
 /**
  * Plugin bootstrap and service wiring.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Core;
+namespace YourSiteAds\Core;
 
-use YourWordpressAd\Admin\Menu;
-use YourWordpressAd\Ads\AdRenderer;
-use YourWordpressAd\Ads\AdRepository;
-use YourWordpressAd\Ads\AdService;
-use YourWordpressAd\Advertisers\AdvertiserRepository;
-use YourWordpressAd\Advertisers\AdvertiserService;
-use YourWordpressAd\Analytics\Aggregator;
-use YourWordpressAd\Analytics\Retention;
-use YourWordpressAd\Analytics\StatsQuery;
-use YourWordpressAd\Campaigns\CampaignRepository;
-use YourWordpressAd\Campaigns\CampaignService;
-use YourWordpressAd\Delivery\DeliveryIndex;
-use YourWordpressAd\Delivery\DeliveryService;
-use YourWordpressAd\Delivery\Engine;
-use YourWordpressAd\Delivery\StrategyRegistry;
-use YourWordpressAd\Frontend\Assets;
-use YourWordpressAd\Optimization\OptimizationLog;
-use YourWordpressAd\Optimization\Optimizer;
-use YourWordpressAd\Placements\Block;
-use YourWordpressAd\Placements\Locations;
-use YourWordpressAd\Placements\PlacementRepository;
-use YourWordpressAd\Placements\PlacementService;
-use YourWordpressAd\Placements\Shortcode;
-use YourWordpressAd\Placements\SlotRenderer;
-use YourWordpressAd\Placements\Widget;
-use YourWordpressAd\Reports\CsvExporter;
-use YourWordpressAd\Reports\HtmlReport;
-use YourWordpressAd\Reports\PdfRenderer;
-use YourWordpressAd\Reports\ReportBuilder;
-use YourWordpressAd\Reports\ReportController;
-use YourWordpressAd\Reports\ShareLinks;
-use YourWordpressAd\Rest;
-use YourWordpressAd\Settings\Settings;
-use YourWordpressAd\Tracking\Tracker;
-use YourWordpressAd\Tracking\Visitor;
+use YourSiteAds\Admin\Menu;
+use YourSiteAds\Ads\AdRenderer;
+use YourSiteAds\Ads\AdRepository;
+use YourSiteAds\Ads\AdService;
+use YourSiteAds\Advertisers\AdvertiserRepository;
+use YourSiteAds\Advertisers\AdvertiserService;
+use YourSiteAds\Analytics\Aggregator;
+use YourSiteAds\Analytics\Retention;
+use YourSiteAds\Analytics\StatsQuery;
+use YourSiteAds\Campaigns\CampaignRepository;
+use YourSiteAds\Campaigns\CampaignService;
+use YourSiteAds\Delivery\DeliveryIndex;
+use YourSiteAds\Delivery\DeliveryService;
+use YourSiteAds\Delivery\Engine;
+use YourSiteAds\Delivery\StrategyRegistry;
+use YourSiteAds\Frontend\Assets;
+use YourSiteAds\Optimization\OptimizationLog;
+use YourSiteAds\Optimization\Optimizer;
+use YourSiteAds\Placements\Block;
+use YourSiteAds\Placements\Locations;
+use YourSiteAds\Placements\PlacementRepository;
+use YourSiteAds\Placements\PlacementService;
+use YourSiteAds\Placements\Shortcode;
+use YourSiteAds\Placements\SlotRenderer;
+use YourSiteAds\Placements\Widget;
+use YourSiteAds\Reports\CsvExporter;
+use YourSiteAds\Reports\HtmlReport;
+use YourSiteAds\Reports\PdfRenderer;
+use YourSiteAds\Reports\ReportBuilder;
+use YourSiteAds\Reports\ReportController;
+use YourSiteAds\Reports\ShareLinks;
+use YourSiteAds\Rest;
+use YourSiteAds\Settings\Settings;
+use YourSiteAds\Tracking\Tracker;
+use YourSiteAds\Tracking\Visitor;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -89,11 +89,11 @@ final class Plugin {
 		self::$instance = new self();
 		self::$instance->hooks();
 		/**
-		 * Fires when YourWordpressAd is fully loaded.
+		 * Fires when YourSiteAds is fully loaded.
 		 *
 		 * @param Plugin $plugin Plugin instance.
 		 */
-		do_action( 'ywa_loaded', self::$instance );
+		do_action( 'yoursiteads_loaded', self::$instance );
 	}
 
 	/**
@@ -149,7 +149,7 @@ final class Plugin {
 
 		add_filter( 'user_has_cap', array( Capabilities::class, 'map_caps' ) );
 		add_action( 'wp_initialize_site', array( Installer::class, 'new_site' ), 20 );
-		add_action( 'ywa_settings_updated', array( $this->settings, 'flush' ) );
+		add_action( 'yoursiteads_settings_updated', array( $this->settings, 'flush' ) );
 
 		$this->index->register();
 		( new Privacy() )->register();
@@ -164,15 +164,15 @@ final class Plugin {
 		( new ReportController( $this->reports, new CsvExporter(), new PdfRenderer(), new HtmlReport(), $this->share_links, $this->aggregator ) )->register();
 
 		add_action( 'rest_api_init', array( $this, 'rest' ) );
-		( new \YourWordpressAd\Frontend\AjaxEndpoints( $this->public_controller() ) )->register();
+		( new \YourSiteAds\Frontend\AjaxEndpoints( $this->public_controller() ) )->register();
 
 		if ( is_admin() ) {
 			( new Menu( $this->settings ) )->register();
 		}
-		add_filter( 'plugin_action_links_' . plugin_basename( YWA_FILE ), array( $this, 'action_links' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( YOURSITEADS_FILE ), array( $this, 'action_links' ) );
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
-			\WP_CLI::add_command( 'ywa', new \YourWordpressAd\Cli\Commands( $this ) );
+			\WP_CLI::add_command( 'yoursiteads', new \YourSiteAds\Cli\Commands( $this ) );
 		}
 	}
 
@@ -181,7 +181,7 @@ final class Plugin {
 	 * wp-content/languages are loaded by WordPress automatically and take precedence.
 	 */
 	public function load_textdomain(): void {
-		load_plugin_textdomain( 'yourwordpressad', false, dirname( plugin_basename( YWA_FILE ) ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- needed for installs outside WordPress.org.
+		load_plugin_textdomain( 'yoursiteads', false, dirname( plugin_basename( YOURSITEADS_FILE ) ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- needed for installs outside WordPress.org.
 	}
 
 	/**
@@ -223,8 +223,8 @@ final class Plugin {
 	 */
 	public function action_links( $links ): array {
 		$links   = (array) $links;
-		$links[] = '<a href="' . esc_url( admin_url( 'admin.php?page=ywa-settings' ) ) . '">' . esc_html__( 'Settings', 'yourwordpressad' ) . '</a>';
-		$links[] = '<a href="' . esc_url( admin_url( 'admin.php?page=ywa-docs' ) ) . '">' . esc_html__( 'Docs', 'yourwordpressad' ) . '</a>';
+		$links[] = '<a href="' . esc_url( admin_url( 'admin.php?page=yoursiteads-settings' ) ) . '">' . esc_html__( 'Settings', 'yoursiteads' ) . '</a>';
+		$links[] = '<a href="' . esc_url( admin_url( 'admin.php?page=yoursiteads-docs' ) ) . '">' . esc_html__( 'Docs', 'yoursiteads' ) . '</a>';
 		return $links;
 	}
 

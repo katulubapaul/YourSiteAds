@@ -2,13 +2,13 @@
 /**
  * Admin menu and React app loader.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Admin;
+namespace YourSiteAds\Admin;
 
-use YourWordpressAd\Core\Capabilities;
-use YourWordpressAd\Settings\Settings;
+use YourSiteAds\Core\Capabilities;
+use YourSiteAds\Settings\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Menu {
 
-	public const SLUG = 'ywa';
+	public const SLUG = 'yoursiteads';
 
 	/**
 	 * Page hook suffixes.
@@ -44,16 +44,16 @@ class Menu {
 	 */
 	public static function pages(): array {
 		return array(
-			'overview'     => array( __( 'Overview', 'yourwordpressad' ), Capabilities::REPORTS ),
-			'ads'          => array( __( 'Advertisements', 'yourwordpressad' ), Capabilities::REPORTS ),
-			'campaigns'    => array( __( 'Campaigns', 'yourwordpressad' ), Capabilities::REPORTS ),
-			'advertisers'  => array( __( 'Advertisers', 'yourwordpressad' ), Capabilities::REPORTS ),
-			'placements'   => array( __( 'Placements', 'yourwordpressad' ), Capabilities::REPORTS ),
-			'analytics'    => array( __( 'Analytics', 'yourwordpressad' ), Capabilities::REPORTS ),
-			'reports'      => array( __( 'Reports', 'yourwordpressad' ), Capabilities::REPORTS ),
-			'optimization' => array( __( 'Optimization', 'yourwordpressad' ), Capabilities::REPORTS ),
-			'settings'     => array( __( 'Settings', 'yourwordpressad' ), Capabilities::MANAGE ),
-			'docs'         => array( __( 'Documentation', 'yourwordpressad' ), Capabilities::REPORTS ),
+			'overview'     => array( __( 'Overview', 'yoursiteads' ), Capabilities::REPORTS ),
+			'ads'          => array( __( 'Advertisements', 'yoursiteads' ), Capabilities::REPORTS ),
+			'campaigns'    => array( __( 'Campaigns', 'yoursiteads' ), Capabilities::REPORTS ),
+			'advertisers'  => array( __( 'Advertisers', 'yoursiteads' ), Capabilities::REPORTS ),
+			'placements'   => array( __( 'Placements', 'yoursiteads' ), Capabilities::REPORTS ),
+			'analytics'    => array( __( 'Analytics', 'yoursiteads' ), Capabilities::REPORTS ),
+			'reports'      => array( __( 'Reports', 'yoursiteads' ), Capabilities::REPORTS ),
+			'optimization' => array( __( 'Optimization', 'yoursiteads' ), Capabilities::REPORTS ),
+			'settings'     => array( __( 'Settings', 'yoursiteads' ), Capabilities::MANAGE ),
+			'docs'         => array( __( 'Documentation', 'yoursiteads' ), Capabilities::REPORTS ),
 		);
 	}
 
@@ -70,10 +70,10 @@ class Menu {
 	 * Register menu.
 	 */
 	public function menu(): void {
-		$icon          = 'data:image/svg+xml;base64,' . base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="black" d="M3 3h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-5l-4 3v-3H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2 3v5h2V6H5zm4 2v3h2V8H9zm4-1v4h2V7h-2z"/></svg>' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
-		$this->hooks[] = (string) add_menu_page( 'YourWordpressAd', 'YourWordpressAd', Capabilities::REPORTS, self::SLUG, array( $this, 'render' ), $icon, 58 );
+		$icon          = 'data:image/svg+xml;base64,' . base64_encode( (string) file_get_contents( YOURSITEADS_PATH . 'assets/images/menu-icon.svg' ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file, required format for menu icons.
+		$this->hooks[] = (string) add_menu_page( 'YourSiteAds', 'YourSiteAds', Capabilities::REPORTS, self::SLUG, array( $this, 'render' ), $icon, 58 );
 		foreach ( self::pages() as $key => [ $title, $cap ] ) {
-			$this->hooks[] = (string) add_submenu_page( self::SLUG, $title . ' ‹ YourWordpressAd', $title, $cap, self::slug( $key ), array( $this, 'render' ) );
+			$this->hooks[] = (string) add_submenu_page( self::SLUG, $title . ' ‹ YourSiteAds', $title, $cap, self::slug( $key ), array( $this, 'render' ) );
 		}
 	}
 
@@ -107,7 +107,7 @@ class Menu {
 	public function body_class( $classes ): string {
 		$screen = get_current_screen();
 		if ( $screen && $this->is_plugin_screen( (string) $screen->id ) ) {
-			$classes .= ' ywa-admin-screen';
+			$classes .= ' ysa-admin-screen';
 		}
 		return (string) $classes;
 	}
@@ -121,18 +121,18 @@ class Menu {
 		if ( ! $this->is_plugin_screen( (string) $hook ) ) {
 			return;
 		}
-		$asset_file = YWA_PATH . 'build/admin.asset.php';
+		$asset_file = YOURSITEADS_PATH . 'build/admin.asset.php';
 		$asset      = file_exists( $asset_file ) ? require $asset_file : array(
 			'dependencies' => array( 'wp-element', 'wp-components', 'wp-api-fetch', 'wp-i18n', 'wp-url' ),
-			'version'      => YWA_VERSION,
+			'version'      => YOURSITEADS_VERSION,
 		);
 		wp_enqueue_media();
 		wp_enqueue_style( 'wp-components' );
-		wp_enqueue_style( 'ywa-front-preview', YWA_URL . 'assets/css/front.css', array(), YWA_VERSION );
-		wp_enqueue_style( 'ywa-admin', YWA_URL . 'build/admin.css', array( 'wp-components' ), $asset['version'] );
-		wp_style_add_data( 'ywa-admin', 'rtl', 'replace' ); // Loads build/admin-rtl.css for right-to-left languages.
-		wp_enqueue_script( 'ywa-admin', YWA_URL . 'build/admin.js', $asset['dependencies'], $asset['version'], true );
-		wp_set_script_translations( 'ywa-admin', 'yourwordpressad', YWA_PATH . 'languages' );
+		wp_enqueue_style( 'yoursiteads-front-preview', YOURSITEADS_URL . 'assets/css/front.css', array(), YOURSITEADS_VERSION );
+		wp_enqueue_style( 'yoursiteads-admin', YOURSITEADS_URL . 'build/admin.css', array( 'wp-components' ), $asset['version'] );
+		wp_style_add_data( 'yoursiteads-admin', 'rtl', 'replace' ); // Loads build/admin-rtl.css for right-to-left languages.
+		wp_enqueue_script( 'yoursiteads-admin', YOURSITEADS_URL . 'build/admin.js', $asset['dependencies'], $asset['version'], true );
+		wp_set_script_translations( 'yoursiteads-admin', 'yoursiteads', YOURSITEADS_PATH . 'languages' );
 
 		$pages = array();
 		foreach ( self::pages() as $key => [ $title, $cap ] ) {
@@ -145,19 +145,20 @@ class Menu {
 			}
 		}
 		wp_add_inline_script(
-			'ywa-admin',
-			'window.ywaAdmin=' . wp_json_encode(
+			'yoursiteads-admin',
+			'window.yourSiteAdsAdmin=' . wp_json_encode(
 				array(
 					'page'       => $this->current(),
 					'pages'      => $pages,
 					'adminUrl'   => admin_url( 'admin.php' ),
 					'siteUrl'    => home_url( '/' ),
-					'version'    => YWA_VERSION,
+					'version'    => YOURSITEADS_VERSION,
+					'logo'       => YOURSITEADS_URL . 'assets/images/icon.svg',
 					'canManage'  => current_user_can( Capabilities::MANAGE ),
 					'mode'       => $this->settings->get( 'delivery_mode' ),
 					'dateFormat' => get_option( 'date_format' ),
 					'locale'     => str_replace( '_', '-', get_user_locale() ),
-					'today'      => \YourWordpressAd\Core\Clock::today(),
+					'today'      => \YourSiteAds\Core\Clock::today(),
 				)
 			) . ';',
 			'before'
@@ -169,10 +170,10 @@ class Menu {
 	 */
 	public function render(): void {
 		printf(
-			'<div class="wrap ywa-wrap"><div id="ywa-admin-root" data-page="%s"><div class="ywa-boot"><span class="spinner is-active"></span> %s</div></div><noscript>%s</noscript></div>',
+			'<div class="wrap ysa-wrap"><div id="ysa-admin-root" data-page="%s"><div class="ysa-boot"><span class="spinner is-active"></span> %s</div></div><noscript>%s</noscript></div>',
 			esc_attr( $this->current() ),
-			esc_html__( 'Loading YourWordpressAd…', 'yourwordpressad' ),
-			esc_html__( 'The YourWordpressAd dashboard requires JavaScript.', 'yourwordpressad' )
+			esc_html__( 'Loading YourSiteAds…', 'yoursiteads' ),
+			esc_html__( 'The YourSiteAds dashboard requires JavaScript.', 'yoursiteads' )
 		);
 	}
 }

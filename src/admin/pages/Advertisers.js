@@ -26,7 +26,7 @@ import {
 } from '../components/ui';
 import Performance from '../components/performance';
 
-const canManage = () => window.ywaAdmin?.canManage;
+const canManage = () => window.yourSiteAdsAdmin?.canManage;
 
 function AdvertiserForm( { advertiser, onClose, onSaved } ) {
 	const notify = useToast();
@@ -60,7 +60,7 @@ function AdvertiserForm( { advertiser, onClose, onSaved } ) {
 			: api.post( '/advertisers', payload )
 		)
 			.then( ( saved ) => {
-				notify( __( 'Advertiser saved.', 'yourwordpressad' ) );
+				notify( __( 'Advertiser saved.', 'yoursiteads' ) );
 				onSaved( saved );
 			} )
 			.catch( ( e ) => {
@@ -73,8 +73,8 @@ function AdvertiserForm( { advertiser, onClose, onSaved } ) {
 		<Modal
 			title={
 				a.id
-					? __( 'Edit advertiser', 'yourwordpressad' )
-					: __( 'New advertiser', 'yourwordpressad' )
+					? __( 'Edit advertiser', 'yoursiteads' )
+					: __( 'New advertiser', 'yoursiteads' )
 			}
 			onRequestClose={ onClose }
 			size="medium"
@@ -86,15 +86,15 @@ function AdvertiserForm( { advertiser, onClose, onSaved } ) {
 			) }
 			<Field error={ errors.name }>
 				<TextControl
-					label={ __( 'Company / name', 'yourwordpressad' ) }
+					label={ __( 'Company / name', 'yoursiteads' ) }
 					value={ a.name }
 					onChange={ ( name ) => set( { name } ) }
 					__nextHasNoMarginBottom
 				/>
 			</Field>
-			<div className="ywa-cols">
+			<div className="ysa-cols">
 				<TextControl
-					label={ __( 'Contact person', 'yourwordpressad' ) }
+					label={ __( 'Contact person', 'yoursiteads' ) }
 					value={ a.contact_name }
 					onChange={ ( contact_name ) => set( { contact_name } ) }
 					__nextHasNoMarginBottom
@@ -102,31 +102,31 @@ function AdvertiserForm( { advertiser, onClose, onSaved } ) {
 				<Field error={ errors.email }>
 					<TextControl
 						type="email"
-						label={ __( 'Email', 'yourwordpressad' ) }
+						label={ __( 'Email', 'yoursiteads' ) }
 						value={ a.email }
 						onChange={ ( email ) => set( { email } ) }
 						__nextHasNoMarginBottom
 					/>
 				</Field>
 				<TextControl
-					label={ __( 'Phone', 'yourwordpressad' ) }
+					label={ __( 'Phone', 'yoursiteads' ) }
 					value={ a.phone }
 					onChange={ ( phone ) => set( { phone } ) }
 					__nextHasNoMarginBottom
 				/>
 			</div>
-			<div className="ywa-cols">
+			<div className="ysa-cols">
 				<Field error={ errors.website }>
 					<TextControl
 						type="url"
-						label={ __( 'Website', 'yourwordpressad' ) }
+						label={ __( 'Website', 'yoursiteads' ) }
 						value={ a.website }
 						onChange={ ( website ) => set( { website } ) }
 						__nextHasNoMarginBottom
 					/>
 				</Field>
 				<SelectControl
-					label={ __( 'Status', 'yourwordpressad' ) }
+					label={ __( 'Status', 'yoursiteads' ) }
 					value={ a.status }
 					options={ [ 'active', 'inactive' ].map( ( s ) => ( {
 						value: s,
@@ -137,21 +137,21 @@ function AdvertiserForm( { advertiser, onClose, onSaved } ) {
 				/>
 			</div>
 			<TextareaControl
-				label={ __( 'Notes', 'yourwordpressad' ) }
+				label={ __( 'Notes', 'yoursiteads' ) }
 				value={ a.notes }
 				onChange={ ( notes ) => set( { notes } ) }
 				rows={ 3 }
 				__nextHasNoMarginBottom
 			/>
-			<p className="ywa-muted">
+			<p className="ysa-muted">
 				{ __(
 					'Contact details are stored only in your WordPress database and are never shown publicly.',
-					'yourwordpressad'
+					'yoursiteads'
 				) }
 			</p>
-			<div className="ywa-modal-actions">
+			<div className="ysa-modal-actions">
 				<Button variant="tertiary" onClick={ onClose }>
-					{ __( 'Cancel', 'yourwordpressad' ) }
+					{ __( 'Cancel', 'yoursiteads' ) }
 				</Button>
 				<Button
 					variant="primary"
@@ -159,7 +159,7 @@ function AdvertiserForm( { advertiser, onClose, onSaved } ) {
 					disabled={ busy }
 					onClick={ save }
 				>
-					{ __( 'Save advertiser', 'yourwordpressad' ) }
+					{ __( 'Save advertiser', 'yoursiteads' ) }
 				</Button>
 			</div>
 		</Modal>
@@ -184,12 +184,12 @@ export default function Advertisers() {
 	const remove = async ( a ) => {
 		if (
 			! ( await confirm( {
-				title: __( 'Delete advertiser?', 'yourwordpressad' ),
+				title: __( 'Delete advertiser?', 'yoursiteads' ),
 				message: __(
 					'Campaigns and advertisements are kept and detached from this advertiser.',
-					'yourwordpressad'
+					'yoursiteads'
 				),
-				confirmLabel: __( 'Delete', 'yourwordpressad' ),
+				confirmLabel: __( 'Delete', 'yoursiteads' ),
 				destructive: true,
 			} ) )
 		) {
@@ -197,7 +197,7 @@ export default function Advertisers() {
 		}
 		api.del( `/advertisers/${ a.id }` )
 			.then( () => {
-				notify( __( 'Advertiser deleted.', 'yourwordpressad' ) );
+				notify( __( 'Advertiser deleted.', 'yoursiteads' ) );
 				list.reload();
 				go( {} );
 			} )
@@ -225,7 +225,7 @@ export default function Advertisers() {
 				<Loading />
 			) : (
 				<ErrorNotice
-					error={ __( 'Advertiser not found.', 'yourwordpressad' ) }
+					error={ __( 'Advertiser not found.', 'yoursiteads' ) }
 				/>
 			);
 		}
@@ -233,7 +233,7 @@ export default function Advertisers() {
 			<>
 				<PageHeader
 					back={ {
-						label: __( 'All advertisers', 'yourwordpressad' ),
+						label: __( 'All advertisers', 'yoursiteads' ),
 						onClick: () => go( {} ),
 					} }
 					title={ a.name }
@@ -245,7 +245,7 @@ export default function Advertisers() {
 							{ sprintf(
 								/* translators: 1: campaigns, 2: ads */ __(
 									'%1$d campaigns, %2$d ads',
-									'yourwordpressad'
+									'yoursiteads'
 								),
 								a.campaigns,
 								a.ads
@@ -260,19 +260,19 @@ export default function Advertisers() {
 									isDestructive
 									onClick={ () => remove( a ) }
 								>
-									{ __( 'Delete', 'yourwordpressad' ) }
+									{ __( 'Delete', 'yoursiteads' ) }
 								</Button>
 								<Button
 									variant="secondary"
 									href={ pageUrl( 'ads', { view: 'new' } ) }
 								>
-									{ __( 'New ad', 'yourwordpressad' ) }
+									{ __( 'New ad', 'yoursiteads' ) }
 								</Button>
 								<Button
 									variant="primary"
 									onClick={ () => setEditing( a ) }
 								>
-									{ __( 'Edit', 'yourwordpressad' ) }
+									{ __( 'Edit', 'yoursiteads' ) }
 								</Button>
 							</>
 						)
@@ -288,10 +288,10 @@ export default function Advertisers() {
 	return (
 		<>
 			<PageHeader
-				title={ __( 'Advertisers', 'yourwordpressad' ) }
+				title={ __( 'Advertisers', 'yoursiteads' ) }
 				subtitle={ __(
 					'The businesses and people whose ads you run, with their campaigns and results.',
-					'yourwordpressad'
+					'yoursiteads'
 				) }
 				actions={
 					canManage() && (
@@ -299,7 +299,7 @@ export default function Advertisers() {
 							variant="primary"
 							onClick={ () => setEditing( {} ) }
 						>
-							{ __( 'New advertiser', 'yourwordpressad' ) }
+							{ __( 'New advertiser', 'yoursiteads' ) }
 						</Button>
 					)
 				}
@@ -316,7 +316,7 @@ export default function Advertisers() {
 								icon="🤝"
 								title={ __(
 									'No advertisers yet',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 								action={
 									canManage() && (
@@ -326,7 +326,7 @@ export default function Advertisers() {
 										>
 											{ __(
 												'New advertiser',
-												'yourwordpressad'
+												'yoursiteads'
 											) }
 										</Button>
 									)
@@ -334,16 +334,16 @@ export default function Advertisers() {
 							>
 								{ __(
 									'Register advertisers to organise campaigns and share performance reports with them.',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 							</EmptyState>
 						}
 						columns={ [
 							{
 								key: 'name',
-								label: __( 'Advertiser', 'yourwordpressad' ),
+								label: __( 'Advertiser', 'yoursiteads' ),
 								render: ( a ) => (
-									<div className="ywa-cell-title">
+									<div className="ysa-cell-title">
 										<a
 											href={ pageUrl( 'advertisers', {
 												view: 'view',
@@ -359,13 +359,13 @@ export default function Advertisers() {
 										>
 											<strong>{ a.name }</strong>
 										</a>
-										<span className="ywa-muted">
+										<span className="ysa-muted">
 											{ [ a.contact_name, a.email ]
 												.filter( Boolean )
 												.join( ' · ' ) }
 										</span>
 										{ canManage() && (
-											<span className="ywa-row-actions">
+											<span className="ysa-row-actions">
 												<button
 													type="button"
 													onClick={ () =>
@@ -374,7 +374,7 @@ export default function Advertisers() {
 												>
 													{ __(
 														'Edit',
-														'yourwordpressad'
+														'yoursiteads'
 													) }
 												</button>
 												<button
@@ -386,7 +386,7 @@ export default function Advertisers() {
 												>
 													{ __(
 														'Delete',
-														'yourwordpressad'
+														'yoursiteads'
 													) }
 												</button>
 											</span>
@@ -396,36 +396,36 @@ export default function Advertisers() {
 							},
 							{
 								key: 'status',
-								label: __( 'Status', 'yourwordpressad' ),
+								label: __( 'Status', 'yoursiteads' ),
 								render: ( a ) => <Badge status={ a.status } />,
 							},
 							{
 								key: 'campaigns',
-								label: __( 'Campaigns', 'yourwordpressad' ),
+								label: __( 'Campaigns', 'yoursiteads' ),
 								align: 'right',
 							},
 							{
 								key: 'ads',
-								label: __( 'Ads', 'yourwordpressad' ),
+								label: __( 'Ads', 'yoursiteads' ),
 								align: 'right',
 								render: ( a ) =>
 									`${ a.active_ads } / ${ a.ads }`,
 							},
 							{
 								key: 'impressions',
-								label: __( 'Impressions', 'yourwordpressad' ),
+								label: __( 'Impressions', 'yoursiteads' ),
 								align: 'right',
 								render: ( a ) => num( a.impressions ),
 							},
 							{
 								key: 'clicks',
-								label: __( 'Clicks', 'yourwordpressad' ),
+								label: __( 'Clicks', 'yoursiteads' ),
 								align: 'right',
 								render: ( a ) => num( a.clicks ),
 							},
 							{
 								key: 'ctr',
-								label: __( 'CTR', 'yourwordpressad' ),
+								label: __( 'CTR', 'yoursiteads' ),
 								align: 'right',
 								render: ( a ) => pct( a.ctr ),
 							},

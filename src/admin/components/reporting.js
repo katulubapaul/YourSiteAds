@@ -27,20 +27,20 @@ export function DownloadButtons( { downloads } ) {
 		return null;
 	}
 	return (
-		<div className="ywa-buttons">
+		<div className="ysa-buttons">
 			<Button
 				variant="secondary"
 				href={ downloads.html }
 				target="_blank"
 				rel="noopener"
 			>
-				{ __( 'View / print report', 'yourwordpressad' ) }
+				{ __( 'View / print report', 'yoursiteads' ) }
 			</Button>
 			<Button variant="secondary" href={ downloads.pdf }>
-				{ __( 'Download PDF', 'yourwordpressad' ) }
+				{ __( 'Download PDF', 'yoursiteads' ) }
 			</Button>
 			<Button variant="secondary" href={ downloads.csv }>
-				{ __( 'Download CSV', 'yourwordpressad' ) }
+				{ __( 'Download CSV', 'yoursiteads' ) }
 			</Button>
 		</div>
 	);
@@ -81,7 +81,7 @@ function CreateLinkModal( { scope, scopeId, range, onClose, onCreated } ) {
 
 	return (
 		<Modal
-			title={ __( 'Create a shareable report link', 'yourwordpressad' ) }
+			title={ __( 'Create a shareable report link', 'yoursiteads' ) }
 			onRequestClose={ onClose }
 		>
 			{ created ? (
@@ -89,24 +89,24 @@ function CreateLinkModal( { scope, scopeId, range, onClose, onCreated } ) {
 					<Notice status="success" isDismissible={ false }>
 						{ __(
 							'Copy this link now. For security only a fingerprint is stored, so the full link cannot be shown again.',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 					</Notice>
 					<CopyField
 						value={ created.url }
-						label={ __( 'Share link', 'yourwordpressad' ) }
+						label={ __( 'Share link', 'yoursiteads' ) }
 					/>
-					<div className="ywa-modal-actions">
+					<div className="ysa-modal-actions">
 						<Button
 							variant="secondary"
 							href={ created.url }
 							target="_blank"
 							rel="noopener"
 						>
-							{ __( 'Open', 'yourwordpressad' ) }
+							{ __( 'Open', 'yoursiteads' ) }
 						</Button>
 						<Button variant="primary" onClick={ onClose }>
-							{ __( 'Done', 'yourwordpressad' ) }
+							{ __( 'Done', 'yoursiteads' ) }
 						</Button>
 					</div>
 				</>
@@ -118,44 +118,44 @@ function CreateLinkModal( { scope, scopeId, range, onClose, onCreated } ) {
 						</Notice>
 					) }
 					<TextControl
-						label={ __( 'Label (optional)', 'yourwordpressad' ) }
+						label={ __( 'Label (optional)', 'yoursiteads' ) }
 						help={ __(
 							'For your reference, e.g. the advertiser contact.',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						value={ label }
 						onChange={ setLabel }
 						__nextHasNoMarginBottom
 					/>
 					<SelectControl
-						label={ __( 'Link expires', 'yourwordpressad' ) }
+						label={ __( 'Link expires', 'yoursiteads' ) }
 						value={ expires }
 						options={ [
 							{
 								value: '1',
-								label: __( 'After 1 day', 'yourwordpressad' ),
+								label: __( 'After 1 day', 'yoursiteads' ),
 							},
 							{
 								value: '7',
-								label: __( 'After 7 days', 'yourwordpressad' ),
+								label: __( 'After 7 days', 'yoursiteads' ),
 							},
 							{
 								value: '30',
-								label: __( 'After 30 days', 'yourwordpressad' ),
+								label: __( 'After 30 days', 'yoursiteads' ),
 							},
 							{
 								value: '90',
-								label: __( 'After 90 days', 'yourwordpressad' ),
+								label: __( 'After 90 days', 'yoursiteads' ),
 							},
 							{
 								value: '365',
-								label: __( 'After 1 year', 'yourwordpressad' ),
+								label: __( 'After 1 year', 'yoursiteads' ),
 							},
 							{
 								value: '0',
 								label: __(
 									'Never (until revoked)',
-									'yourwordpressad'
+									'yoursiteads'
 								),
 							},
 						] }
@@ -163,14 +163,14 @@ function CreateLinkModal( { scope, scopeId, range, onClose, onCreated } ) {
 						__nextHasNoMarginBottom
 					/>
 					<SelectControl
-						label={ __( 'Reporting period', 'yourwordpressad' ) }
+						label={ __( 'Reporting period', 'yoursiteads' ) }
 						value={ period }
 						options={ [
 							{
 								value: 'rolling',
 								label: __(
 									'Rolling: always the most recent days',
-									'yourwordpressad'
+									'yoursiteads'
 								),
 							},
 							{
@@ -178,7 +178,7 @@ function CreateLinkModal( { scope, scopeId, range, onClose, onCreated } ) {
 								label: sprintf(
 									/* translators: 1: from, 2: to */ __(
 										'Fixed: %1$s – %2$s',
-										'yourwordpressad'
+										'yoursiteads'
 									),
 									date( range.from ),
 									date( range.to )
@@ -190,7 +190,7 @@ function CreateLinkModal( { scope, scopeId, range, onClose, onCreated } ) {
 					/>
 					{ period === 'rolling' && (
 						<SelectControl
-							label={ __( 'Number of days', 'yourwordpressad' ) }
+							label={ __( 'Number of days', 'yoursiteads' ) }
 							value={ days }
 							options={ [
 								'7',
@@ -205,9 +205,9 @@ function CreateLinkModal( { scope, scopeId, range, onClose, onCreated } ) {
 							__nextHasNoMarginBottom
 						/>
 					) }
-					<div className="ywa-modal-actions">
+					<div className="ysa-modal-actions">
 						<Button variant="tertiary" onClick={ onClose }>
-							{ __( 'Cancel', 'yourwordpressad' ) }
+							{ __( 'Cancel', 'yoursiteads' ) }
 						</Button>
 						<Button
 							variant="primary"
@@ -215,7 +215,7 @@ function CreateLinkModal( { scope, scopeId, range, onClose, onCreated } ) {
 							disabled={ busy }
 							onClick={ submit }
 						>
-							{ __( 'Create link', 'yourwordpressad' ) }
+							{ __( 'Create link', 'yoursiteads' ) }
 						</Button>
 					</div>
 				</>
@@ -236,12 +236,12 @@ export function ShareLinks( { scope, scopeId, range } ) {
 	const revoke = async ( link ) => {
 		if (
 			! ( await confirm( {
-				title: __( 'Revoke link?', 'yourwordpressad' ),
+				title: __( 'Revoke link?', 'yoursiteads' ),
 				message: __(
 					'Anyone using this link will lose access immediately.',
-					'yourwordpressad'
+					'yoursiteads'
 				),
-				confirmLabel: __( 'Revoke', 'yourwordpressad' ),
+				confirmLabel: __( 'Revoke', 'yoursiteads' ),
 				destructive: true,
 			} ) )
 		) {
@@ -249,7 +249,7 @@ export function ShareLinks( { scope, scopeId, range } ) {
 		}
 		api.post( `/share-links/${ link.id }/revoke` )
 			.then( () => {
-				notify( __( 'Link revoked.', 'yourwordpressad' ) );
+				notify( __( 'Link revoked.', 'yoursiteads' ) );
 				links.reload();
 			} )
 			.catch( ( e ) => notify( api.errorMessage( e ), 'error' ) );
@@ -261,16 +261,16 @@ export function ShareLinks( { scope, scopeId, range } ) {
 			.catch( ( e ) => notify( api.errorMessage( e ), 'error' ) );
 
 	return (
-		<div className="ywa-sharelinks">
-			<div className="ywa-row-between">
-				<p className="ywa-muted">
+		<div className="ysa-sharelinks">
+			<div className="ysa-row-between">
+				<p className="ysa-muted">
 					{ __(
 						'Give advertisers read-only access to this report without a WordPress account.',
-						'yourwordpressad'
+						'yoursiteads'
 					) }
 				</p>
 				<Button variant="primary" onClick={ () => setOpen( true ) }>
-					{ __( 'Create share link', 'yourwordpressad' ) }
+					{ __( 'Create share link', 'yoursiteads' ) }
 				</Button>
 			</div>
 			{ links.loading && ! links.data ? (
@@ -279,14 +279,14 @@ export function ShareLinks( { scope, scopeId, range } ) {
 				<Table
 					rows={ links.data || [] }
 					empty={
-						<p className="ywa-muted">
-							{ __( 'No share links yet.', 'yourwordpressad' ) }
+						<p className="ysa-muted">
+							{ __( 'No share links yet.', 'yoursiteads' ) }
 						</p>
 					}
 					columns={ [
 						{
 							key: 'label',
-							label: __( 'Link', 'yourwordpressad' ),
+							label: __( 'Link', 'yoursiteads' ),
 							render: ( l ) => (
 								<span>
 									<code>{ l.token_hint }…</code> { l.label }
@@ -295,7 +295,7 @@ export function ShareLinks( { scope, scopeId, range } ) {
 						},
 						{
 							key: 'state',
-							label: __( 'Status', 'yourwordpressad' ),
+							label: __( 'Status', 'yoursiteads' ),
 							render: ( l ) => (
 								<Badge
 									status={
@@ -310,7 +310,7 @@ export function ShareLinks( { scope, scopeId, range } ) {
 						},
 						{
 							key: 'period',
-							label: __( 'Period', 'yourwordpressad' ),
+							label: __( 'Period', 'yoursiteads' ),
 							render: ( l ) =>
 								l.date_from
 									? `${ date( l.date_from ) } – ${ date(
@@ -319,22 +319,22 @@ export function ShareLinks( { scope, scopeId, range } ) {
 									: sprintf(
 											/* translators: %d: days */ __(
 												'Last %d days',
-												'yourwordpressad'
+												'yoursiteads'
 											),
 											l.range_days
 									  ),
 						},
 						{
 							key: 'expires_at',
-							label: __( 'Expires', 'yourwordpressad' ),
+							label: __( 'Expires', 'yoursiteads' ),
 							render: ( l ) =>
 								l.expires_at
 									? dateTime( l.expires_at )
-									: __( 'Never', 'yourwordpressad' ),
+									: __( 'Never', 'yoursiteads' ),
 						},
 						{
 							key: 'views',
-							label: __( 'Views', 'yourwordpressad' ),
+							label: __( 'Views', 'yoursiteads' ),
 							align: 'right',
 							render: ( l ) => num( l.views ),
 						},
@@ -348,14 +348,14 @@ export function ShareLinks( { scope, scopeId, range } ) {
 										isDestructive
 										onClick={ () => revoke( l ) }
 									>
-										{ __( 'Revoke', 'yourwordpressad' ) }
+										{ __( 'Revoke', 'yoursiteads' ) }
 									</Button>
 								) : (
 									<Button
 										variant="link"
 										onClick={ () => remove( l ) }
 									>
-										{ __( 'Delete', 'yourwordpressad' ) }
+										{ __( 'Delete', 'yoursiteads' ) }
 									</Button>
 								),
 						},

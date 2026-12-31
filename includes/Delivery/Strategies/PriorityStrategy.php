@@ -2,12 +2,12 @@
 /**
  * Highest priority first.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Delivery\Strategies;
+namespace YourSiteAds\Delivery\Strategies;
 
-use YourWordpressAd\Delivery\RandomSource;
+use YourSiteAds\Delivery\RandomSource;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,11 +21,11 @@ class PriorityStrategy extends AbstractStrategy {
 	}
 
 	public function label(): string {
-		return __( 'Highest priority', 'yourwordpressad' );
+		return __( 'Highest priority', 'yoursiteads' );
 	}
 
 	public function description(): string {
-		return __( 'Ads with the highest priority are always shown first. Within the same priority, ads rotate by weight. Lower priorities fill remaining slots or take over when higher ones reach their limits.', 'yourwordpressad' );
+		return __( 'Ads with the highest priority are always shown first. Within the same priority, ads rotate by weight. Lower priorities fill remaining slots or take over when higher ones reach their limits.', 'yoursiteads' );
 	}
 
 	protected function score( array $candidate ): float {

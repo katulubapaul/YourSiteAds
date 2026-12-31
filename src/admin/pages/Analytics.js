@@ -32,28 +32,28 @@ import {
 const metricCols = [
 	{
 		key: 'impressions',
-		label: __( 'Impressions', 'yourwordpressad' ),
+		label: __( 'Impressions', 'yoursiteads' ),
 		align: 'right',
 		sort: 'impressions',
 		render: ( r ) => num( r.impressions ),
 	},
 	{
 		key: 'unique_impressions',
-		label: __( 'Unique', 'yourwordpressad' ),
+		label: __( 'Unique', 'yoursiteads' ),
 		align: 'right',
 		sort: 'unique_impressions',
 		render: ( r ) => num( r.unique_impressions ),
 	},
 	{
 		key: 'clicks',
-		label: __( 'Clicks', 'yourwordpressad' ),
+		label: __( 'Clicks', 'yoursiteads' ),
 		align: 'right',
 		sort: 'clicks',
 		render: ( r ) => num( r.clicks ),
 	},
 	{
 		key: 'ctr',
-		label: __( 'CTR', 'yourwordpressad' ),
+		label: __( 'CTR', 'yoursiteads' ),
 		align: 'right',
 		sort: 'ctr',
 		render: ( r ) => pct( r.ctr ),
@@ -141,14 +141,14 @@ function Compare( { range, ads } ) {
 	}, [ data.data, metric ] );
 
 	return (
-		<div className="ywa-pad">
-			<p className="ywa-muted">
+		<div className="ysa-pad">
+			<p className="ysa-muted">
 				{ __(
 					'Select up to six advertisements to compare their daily performance.',
-					'yourwordpressad'
+					'yoursiteads'
 				) }
 			</p>
-			<div className="ywa-checks ywa-checks--inline ywa-compare-picks">
+			<div className="ysa-checks ysa-checks--inline ysa-compare-picks">
 				{ ads.map( ( a ) => (
 					<CheckboxControl
 						key={ a.ad_id }
@@ -169,17 +169,17 @@ function Compare( { range, ads } ) {
 				) ) }
 			</div>
 			<SelectControl
-				label={ __( 'Metric', 'yourwordpressad' ) }
+				label={ __( 'Metric', 'yoursiteads' ) }
 				value={ metric }
 				options={ [
-					{ value: 'ctr', label: __( 'CTR', 'yourwordpressad' ) },
+					{ value: 'ctr', label: __( 'CTR', 'yoursiteads' ) },
 					{
 						value: 'impressions',
-						label: __( 'Impressions', 'yourwordpressad' ),
+						label: __( 'Impressions', 'yoursiteads' ),
 					},
 					{
 						value: 'clicks',
-						label: __( 'Clicks', 'yourwordpressad' ),
+						label: __( 'Clicks', 'yoursiteads' ),
 					},
 				] }
 				onChange={ setMetric }
@@ -208,7 +208,7 @@ function Compare( { range, ads } ) {
 						columns={ [
 							{
 								key: 'title',
-								label: __( 'Advertisement', 'yourwordpressad' ),
+								label: __( 'Advertisement', 'yoursiteads' ),
 							},
 							...metricCols,
 						] }
@@ -262,7 +262,7 @@ export default function Analytics() {
 	const adCols = [
 		{
 			key: 'title',
-			label: __( 'Advertisement', 'yourwordpressad' ),
+			label: __( 'Advertisement', 'yoursiteads' ),
 			sort: 'title',
 			render: ( r ) => (
 				<a href={ pageUrl( 'ads', { view: 'view', id: r.ad_id } ) }>
@@ -272,7 +272,7 @@ export default function Analytics() {
 		},
 		{
 			key: 'status',
-			label: __( 'Status', 'yourwordpressad' ),
+			label: __( 'Status', 'yoursiteads' ),
 			render: ( r ) => <Badge status={ r.status } />,
 		},
 		...metricCols,
@@ -281,43 +281,43 @@ export default function Analytics() {
 	return (
 		<>
 			<PageHeader
-				title={ __( 'Analytics', 'yourwordpressad' ) }
+				title={ __( 'Analytics', 'yoursiteads' ) }
 				subtitle={ __(
 					'Impressions, clicks and click-through rate across ads, placements, campaigns and devices.',
-					'yourwordpressad'
+					'yoursiteads'
 				) }
 			/>
-			<div className="ywa-toolbar ywa-filters">
+			<div className="ysa-toolbar ysa-filters">
 				<DateRange value={ range } onChange={ setRange } />
 				<SelectControl
-					label={ __( 'Interval', 'yourwordpressad' ) }
+					label={ __( 'Interval', 'yoursiteads' ) }
 					hideLabelFromVision
 					value={ filters.interval }
 					options={ [
 						{
 							value: 'day',
-							label: __( 'Daily', 'yourwordpressad' ),
+							label: __( 'Daily', 'yoursiteads' ),
 						},
 						{
 							value: 'week',
-							label: __( 'Weekly', 'yourwordpressad' ),
+							label: __( 'Weekly', 'yoursiteads' ),
 						},
 						{
 							value: 'month',
-							label: __( 'Monthly', 'yourwordpressad' ),
+							label: __( 'Monthly', 'yoursiteads' ),
 						},
 					] }
 					onChange={ ( interval ) => set( { interval } ) }
 					__nextHasNoMarginBottom
 				/>
 				<SelectControl
-					label={ __( 'Device', 'yourwordpressad' ) }
+					label={ __( 'Device', 'yoursiteads' ) }
 					hideLabelFromVision
 					value={ filters.device }
 					options={ [
 						{
 							value: '',
-							label: __( 'All devices', 'yourwordpressad' ),
+							label: __( 'All devices', 'yoursiteads' ),
 						},
 						{ value: 'desktop', label: DEVICE_LABELS.desktop },
 						{ value: 'tablet', label: DEVICE_LABELS.tablet },
@@ -327,34 +327,34 @@ export default function Analytics() {
 					__nextHasNoMarginBottom
 				/>
 				<SelectControl
-					label={ __( 'Placement', 'yourwordpressad' ) }
+					label={ __( 'Placement', 'yoursiteads' ) }
 					hideLabelFromVision
 					value={ filters.placement_id }
 					options={ opts(
 						placements.data,
-						__( 'All placements', 'yourwordpressad' )
+						__( 'All placements', 'yoursiteads' )
 					) }
 					onChange={ ( placement_id ) => set( { placement_id } ) }
 					__nextHasNoMarginBottom
 				/>
 				<SelectControl
-					label={ __( 'Campaign', 'yourwordpressad' ) }
+					label={ __( 'Campaign', 'yoursiteads' ) }
 					hideLabelFromVision
 					value={ filters.campaign_id }
 					options={ opts(
 						campaigns.data,
-						__( 'All campaigns', 'yourwordpressad' )
+						__( 'All campaigns', 'yoursiteads' )
 					) }
 					onChange={ ( campaign_id ) => set( { campaign_id } ) }
 					__nextHasNoMarginBottom
 				/>
 				<SelectControl
-					label={ __( 'Advertiser', 'yourwordpressad' ) }
+					label={ __( 'Advertiser', 'yoursiteads' ) }
 					hideLabelFromVision
 					value={ filters.advertiser_id }
 					options={ opts(
 						advertisers.data,
-						__( 'All advertisers', 'yourwordpressad' )
+						__( 'All advertisers', 'yoursiteads' )
 					) }
 					onChange={ ( advertiser_id ) => set( { advertiser_id } ) }
 					__nextHasNoMarginBottom
@@ -364,11 +364,11 @@ export default function Analytics() {
 			{ ! d && res.loading && <Loading /> }
 			{ d && (
 				<div className={ res.loading ? 'is-refreshing' : '' }>
-					<p className="ywa-muted">
+					<p className="ysa-muted">
 						{ sprintf(
 							/* translators: 1: from, 2: to, 3: prev from, 4: prev to */ __(
 								'%1$s – %2$s, compared with %3$s – %4$s',
-								'yourwordpressad'
+								'yoursiteads'
 							),
 							date( d.range.from ),
 							date( d.range.to ),
@@ -380,29 +380,29 @@ export default function Analytics() {
 								sprintf(
 									/* translators: %d: count */ __(
 										'%d events waiting for processing',
-										'yourwordpressad'
+										'yoursiteads'
 									),
 									d.pending
 								) }
 					</p>
 					<KpiRow totals={ d.totals } changes={ d.changes } />
-					<div className="ywa-grid ywa-grid--2-1">
+					<div className="ysa-grid ysa-grid--2-1">
 						<Card
 							title={ __(
 								'Impressions and clicks',
-								'yourwordpressad'
+								'yoursiteads'
 							) }
 						>
 							<PerformanceChart data={ d.series } />
 						</Card>
-						<Card title={ __( 'Devices', 'yourwordpressad' ) }>
+						<Card title={ __( 'Devices', 'yoursiteads' ) }>
 							<ShareBars
 								rows={ d.devices }
 								labelKey="device"
 								labels={ DEVICE_LABELS }
 							/>
-							<h3 className="ywa-h3">
-								{ __( 'Clicks by device', 'yourwordpressad' ) }
+							<h3 className="ysa-h3">
+								{ __( 'Clicks by device', 'yoursiteads' ) }
 							</h3>
 							<ShareBars
 								rows={ d.devices }
@@ -412,20 +412,20 @@ export default function Analytics() {
 							/>
 						</Card>
 					</div>
-					<Card title={ __( 'CTR trend', 'yourwordpressad' ) }>
+					<Card title={ __( 'CTR trend', 'yoursiteads' ) }>
 						<CtrChart data={ d.series } />
 					</Card>
-					<div className="ywa-grid ywa-grid--2">
+					<div className="ysa-grid ysa-grid--2">
 						<Card
-							title={ __( 'Top performers', 'yourwordpressad' ) }
+							title={ __( 'Top performers', 'yoursiteads' ) }
 							flush
 							actions={
-								<span className="ywa-muted">
+								<span className="ysa-muted">
 									{ sprintf(
 										/* translators: %s: average CTR */
 										__(
 											'CTR at or above %s',
-											'yourwordpressad'
+											'yoursiteads'
 										),
 										pct( d.ranking.average_ctr )
 									) }
@@ -436,11 +436,11 @@ export default function Analytics() {
 								rowKey="ad_id"
 								rows={ d.ranking.top }
 								empty={
-									<p className="ywa-muted ywa-pad">
+									<p className="ysa-muted ysa-pad">
 										{ sprintf(
 											/* translators: %d: impressions */ __(
 												'Ads need at least %d impressions in this period to be ranked.',
-												'yourwordpressad'
+												'yoursiteads'
 											),
 											d.ranking.min_impressions
 										) }
@@ -455,14 +455,11 @@ export default function Analytics() {
 							/>
 						</Card>
 						<Card
-							title={ __( 'Underperforming', 'yourwordpressad' ) }
+							title={ __( 'Underperforming', 'yoursiteads' ) }
 							flush
 							actions={
 								<a href={ pageUrl( 'optimization' ) }>
-									{ __(
-										'Optimization →',
-										'yourwordpressad'
-									) }
+									{ __( 'Optimization →', 'yoursiteads' ) }
 								</a>
 							}
 						>
@@ -470,12 +467,12 @@ export default function Analytics() {
 								rowKey="ad_id"
 								rows={ d.ranking.under }
 								empty={
-									<p className="ywa-muted ywa-pad">
+									<p className="ysa-muted ysa-pad">
 										{ sprintf(
 											/* translators: %s: average CTR */
 											__(
 												'No ad with enough impressions is below the average CTR of %s.',
-												'yourwordpressad'
+												'yoursiteads'
 											),
 											pct( d.ranking.average_ctr )
 										) }
@@ -492,43 +489,34 @@ export default function Analytics() {
 					</div>
 					<Card flush>
 						<TabPanel
-							className="ywa-tabs"
+							className="ysa-tabs"
 							tabs={ [
 								{
 									name: 'ads',
 									title: __(
 										'Advertisements',
-										'yourwordpressad'
+										'yoursiteads'
 									),
 								},
 								{
 									name: 'placements',
-									title: __(
-										'Placements',
-										'yourwordpressad'
-									),
+									title: __( 'Placements', 'yoursiteads' ),
 								},
 								{
 									name: 'campaigns',
-									title: __( 'Campaigns', 'yourwordpressad' ),
+									title: __( 'Campaigns', 'yoursiteads' ),
 								},
 								{
 									name: 'advertisers',
-									title: __(
-										'Advertisers',
-										'yourwordpressad'
-									),
+									title: __( 'Advertisers', 'yoursiteads' ),
 								},
 								{
 									name: 'periods',
-									title: __( 'By period', 'yourwordpressad' ),
+									title: __( 'By period', 'yoursiteads' ),
 								},
 								{
 									name: 'compare',
-									title: __(
-										'Compare ads',
-										'yourwordpressad'
-									),
+									title: __( 'Compare ads', 'yoursiteads' ),
 								},
 							] }
 						>
@@ -537,12 +525,12 @@ export default function Analytics() {
 									case 'ads':
 										return (
 											<>
-												<div className="ywa-pad ywa-row-between">
-													<span className="ywa-muted">
+												<div className="ysa-pad ysa-row-between">
+													<span className="ysa-muted">
 														{ sprintf(
 															/* translators: %d: count */ __(
 																'%d advertisements with activity',
-																'yourwordpressad'
+																'yoursiteads'
 															),
 															d.ads.length
 														) }
@@ -555,7 +543,7 @@ export default function Analytics() {
 														}
 														onClick={ () =>
 															downloadCsv(
-																`ywa-ads-${ d.range.from }-${ d.range.to }.csv`,
+																`yoursiteads-ads-${ d.range.from }-${ d.range.to }.csv`,
 																d.ads,
 																[
 																	{
@@ -592,7 +580,7 @@ export default function Analytics() {
 													>
 														{ __(
 															'Export CSV',
-															'yourwordpressad'
+															'yoursiteads'
 														) }
 													</Button>
 												</div>
@@ -613,7 +601,7 @@ export default function Analytics() {
 														key: 'name',
 														label: __(
 															'Placement',
-															'yourwordpressad'
+															'yoursiteads'
 														),
 														sort: 'name',
 													},
@@ -631,7 +619,7 @@ export default function Analytics() {
 														key: 'name',
 														label: __(
 															'Campaign',
-															'yourwordpressad'
+															'yoursiteads'
 														),
 														sort: 'name',
 														render: ( r ) =>
@@ -655,7 +643,7 @@ export default function Analytics() {
 														key: 'ads',
 														label: __(
 															'Ads',
-															'yourwordpressad'
+															'yoursiteads'
 														),
 														align: 'right',
 													},
@@ -673,7 +661,7 @@ export default function Analytics() {
 														key: 'name',
 														label: __(
 															'Advertiser',
-															'yourwordpressad'
+															'yoursiteads'
 														),
 														sort: 'name',
 														render: ( r ) =>
@@ -697,7 +685,7 @@ export default function Analytics() {
 														key: 'ads',
 														label: __(
 															'Ads',
-															'yourwordpressad'
+															'yoursiteads'
 														),
 														align: 'right',
 													},
@@ -717,7 +705,7 @@ export default function Analytics() {
 														key: 'period',
 														label: __(
 															'Period',
-															'yourwordpressad'
+															'yoursiteads'
 														),
 														render: ( r ) =>
 															filters.interval ===
@@ -725,7 +713,7 @@ export default function Analytics() {
 																? sprintf(
 																		/* translators: %s: date */ __(
 																			'Week of %s',
-																			'yourwordpressad'
+																			'yoursiteads'
 																		),
 																		date(
 																			r.period

@@ -2,13 +2,13 @@
 /**
  * Placement storage and ad pool assignments.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Placements;
+namespace YourSiteAds\Placements;
 
-use YourWordpressAd\Database\Repository;
-use YourWordpressAd\Database\Tables;
+use YourSiteAds\Database\Repository;
+use YourSiteAds\Database\Tables;
 
 defined( 'ABSPATH' ) || exit;
 

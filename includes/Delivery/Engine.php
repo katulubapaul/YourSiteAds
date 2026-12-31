@@ -2,15 +2,15 @@
 /**
  * The ad delivery engine: eligibility filtering + strategy selection.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Delivery;
+namespace YourSiteAds\Delivery;
 
-use YourWordpressAd\Core\Clock;
-use YourWordpressAd\Settings\Settings;
-use YourWordpressAd\Targeting\Context;
-use YourWordpressAd\Targeting\TargetingRules;
+use YourSiteAds\Core\Clock;
+use YourSiteAds\Settings\Settings;
+use YourSiteAds\Targeting\Context;
+use YourSiteAds\Targeting\TargetingRules;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -56,32 +56,32 @@ class Engine {
 	 */
 	public static function reasons(): array {
 		return array(
-			'placement_inactive'   => __( 'Placement is inactive.', 'yourwordpressad' ),
-			'placement_device'     => __( 'Placement is hidden on this device.', 'yourwordpressad' ),
-			'not_active'           => __( 'Ad is not active.', 'yourwordpressad' ),
-			'campaign_inactive'    => __( 'Campaign is paused or archived.', 'yourwordpressad' ),
-			'not_started'          => __( 'Schedule has not started yet.', 'yourwordpressad' ),
-			'ended'                => __( 'Schedule has ended.', 'yourwordpressad' ),
-			'campaign_not_started' => __( 'Campaign has not started yet.', 'yourwordpressad' ),
-			'campaign_ended'       => __( 'Campaign has ended.', 'yourwordpressad' ),
-			'daily_limit'          => __( 'Daily impression limit reached.', 'yourwordpressad' ),
-			'total_limit'          => __( 'Total impression limit reached.', 'yourwordpressad' ),
-			'campaign_daily_limit' => __( 'Campaign daily impression limit reached.', 'yourwordpressad' ),
-			'campaign_total_limit' => __( 'Campaign total impression limit reached.', 'yourwordpressad' ),
-			'too_wide'             => __( 'Ad is wider than the placement allows.', 'yourwordpressad' ),
-			'too_tall'             => __( 'Ad is taller than the placement allows.', 'yourwordpressad' ),
-			'frequency_cap'        => __( 'Visitor reached the frequency cap.', 'yourwordpressad' ),
-			'already_on_page'      => __( 'Ad is already shown on this page.', 'yourwordpressad' ),
-			'device'               => __( 'Device not targeted.', 'yourwordpressad' ),
-			'visitor_logged_out'   => __( 'Targets logged-in visitors only.', 'yourwordpressad' ),
-			'visitor_logged_in'    => __( 'Targets logged-out visitors only.', 'yourwordpressad' ),
-			'content_excluded'     => __( 'Page is excluded by targeting.', 'yourwordpressad' ),
-			'content_not_included' => __( 'Page is not included in targeting.', 'yourwordpressad' ),
-			'day_of_week'          => __( 'Day of week not targeted.', 'yourwordpressad' ),
-			'hour_of_day'          => __( 'Hour of day not targeted.', 'yourwordpressad' ),
-			'country_unknown'      => __( 'Visitor country unknown (geo-targeted ad).', 'yourwordpressad' ),
-			'country_not_included' => __( 'Country not targeted.', 'yourwordpressad' ),
-			'country_excluded'     => __( 'Country excluded.', 'yourwordpressad' ),
+			'placement_inactive'   => __( 'Placement is inactive.', 'yoursiteads' ),
+			'placement_device'     => __( 'Placement is hidden on this device.', 'yoursiteads' ),
+			'not_active'           => __( 'Ad is not active.', 'yoursiteads' ),
+			'campaign_inactive'    => __( 'Campaign is paused or archived.', 'yoursiteads' ),
+			'not_started'          => __( 'Schedule has not started yet.', 'yoursiteads' ),
+			'ended'                => __( 'Schedule has ended.', 'yoursiteads' ),
+			'campaign_not_started' => __( 'Campaign has not started yet.', 'yoursiteads' ),
+			'campaign_ended'       => __( 'Campaign has ended.', 'yoursiteads' ),
+			'daily_limit'          => __( 'Daily impression limit reached.', 'yoursiteads' ),
+			'total_limit'          => __( 'Total impression limit reached.', 'yoursiteads' ),
+			'campaign_daily_limit' => __( 'Campaign daily impression limit reached.', 'yoursiteads' ),
+			'campaign_total_limit' => __( 'Campaign total impression limit reached.', 'yoursiteads' ),
+			'too_wide'             => __( 'Ad is wider than the placement allows.', 'yoursiteads' ),
+			'too_tall'             => __( 'Ad is taller than the placement allows.', 'yoursiteads' ),
+			'frequency_cap'        => __( 'Visitor reached the frequency cap.', 'yoursiteads' ),
+			'already_on_page'      => __( 'Ad is already shown on this page.', 'yoursiteads' ),
+			'device'               => __( 'Device not targeted.', 'yoursiteads' ),
+			'visitor_logged_out'   => __( 'Targets logged-in visitors only.', 'yoursiteads' ),
+			'visitor_logged_in'    => __( 'Targets logged-out visitors only.', 'yoursiteads' ),
+			'content_excluded'     => __( 'Page is excluded by targeting.', 'yoursiteads' ),
+			'content_not_included' => __( 'Page is not included in targeting.', 'yoursiteads' ),
+			'day_of_week'          => __( 'Day of week not targeted.', 'yoursiteads' ),
+			'hour_of_day'          => __( 'Hour of day not targeted.', 'yoursiteads' ),
+			'country_unknown'      => __( 'Visitor country unknown (geo-targeted ad).', 'yoursiteads' ),
+			'country_not_included' => __( 'Country not targeted.', 'yoursiteads' ),
+			'country_excluded'     => __( 'Country excluded.', 'yoursiteads' ),
 		);
 	}
 
@@ -114,7 +114,7 @@ class Engine {
 		 * @param array   $placement Placement.
 		 * @param Context $context   Context.
 		 */
-		return (array) apply_filters( 'ywa_selected_ads', $selected, $placement, $context );
+		return (array) apply_filters( 'yoursiteads_selected_ads', $selected, $placement, $context );
 	}
 
 	/**
@@ -254,7 +254,7 @@ class Engine {
 			 * @param array   $placement Placement.
 			 * @param Context $context   Context.
 			 */
-			$result['eligible'][ (int) $ad_id ] = (array) apply_filters( 'ywa_candidate_weight', $candidate, $ad, $placement, $context );
+			$result['eligible'][ (int) $ad_id ] = (array) apply_filters( 'yoursiteads_candidate_weight', $candidate, $ad, $placement, $context );
 		}
 
 		/**
@@ -264,7 +264,7 @@ class Engine {
 		 * @param array   $placement Placement.
 		 * @param Context $context   Context.
 		 */
-		$result['eligible'] = (array) apply_filters( 'ywa_eligible_ads', $result['eligible'], $placement, $context );
+		$result['eligible'] = (array) apply_filters( 'yoursiteads_eligible_ads', $result['eligible'], $placement, $context );
 		return $result;
 	}
 
@@ -281,7 +281,7 @@ class Engine {
 		if ( ! $missing ) {
 			return array();
 		}
-		$table        = \YourWordpressAd\Database\Tables::ads();
+		$table        = \YourSiteAds\Database\Tables::ads();
 		$placeholders = implode( ',', array_fill( 0, count( $missing ), '%d' ) );
 		$rows         = $wpdb->get_results( $wpdb->prepare( "SELECT id, title FROM %i WHERE id IN ({$placeholders})", array_merge( array( $table ), $missing ) ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders are generated.
 		$out          = array();

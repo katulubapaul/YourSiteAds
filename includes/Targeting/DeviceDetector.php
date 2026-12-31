@@ -2,10 +2,10 @@
 /**
  * Device classification.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Targeting;
+namespace YourSiteAds\Targeting;
 
 defined( 'ABSPATH' ) || exit;
 

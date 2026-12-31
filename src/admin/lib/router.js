@@ -1,5 +1,5 @@
 /**
- * Minimal query-string router: ?page=ywa-ads&view=edit&id=5
+ * Minimal query-string router: ?page=yoursiteads-ads&view=edit&id=5
  */
 import { useEffect, useState, useCallback } from '@wordpress/element';
 
@@ -54,7 +54,12 @@ export function useRoute() {
 }
 
 export function pageUrl( pageKey, params = {} ) {
-	const slug = pageKey === 'overview' ? 'ywa' : 'ywa-' + pageKey;
+	const slug =
+		pageKey === 'overview' ? 'yoursiteads' : 'yoursiteads-' + pageKey;
 	const q = new URLSearchParams( { page: slug, ...params } );
-	return ( window.ywaAdmin?.adminUrl || 'admin.php' ) + '?' + q.toString();
+	return (
+		( window.yourSiteAdsAdmin?.adminUrl || 'admin.php' ) +
+		'?' +
+		q.toString()
+	);
 }

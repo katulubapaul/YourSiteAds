@@ -2,15 +2,15 @@
 /**
  * Background jobs via WP-Cron.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Core;
+namespace YourSiteAds\Core;
 
-use YourWordpressAd\Analytics\Aggregator;
-use YourWordpressAd\Analytics\Retention;
-use YourWordpressAd\Optimization\OptimizationLog;
-use YourWordpressAd\Settings\Settings;
+use YourSiteAds\Analytics\Aggregator;
+use YourSiteAds\Analytics\Retention;
+use YourSiteAds\Optimization\OptimizationLog;
+use YourSiteAds\Settings\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,9 +19,9 @@ defined( 'ABSPATH' ) || exit;
  */
 class Cron {
 
-	public const AGGREGATE_HOOK   = 'ywa_aggregate_events';
-	public const MAINTENANCE_HOOK = 'ywa_daily_maintenance';
-	public const SCHEDULE         = 'ywa_five_minutes';
+	public const AGGREGATE_HOOK   = 'yoursiteads_aggregate_events';
+	public const MAINTENANCE_HOOK = 'yoursiteads_daily_maintenance';
+	public const SCHEDULE         = 'yoursiteads_five_minutes';
 
 	public function __construct(
 		private Aggregator $aggregator,
@@ -50,7 +50,7 @@ class Cron {
 		$schedules                   = (array) $schedules;
 		$schedules[ self::SCHEDULE ] = array(
 			'interval' => 5 * MINUTE_IN_SECONDS,
-			'display'  => __( 'Every five minutes (YourWordpressAd)', 'yourwordpressad' ),
+			'display'  => __( 'Every five minutes (YourSiteAds)', 'yoursiteads' ),
 		);
 		return $schedules;
 	}

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Build an installable plugin ZIP: dist/yourwordpressad-<version>.zip
+# Build an installable plugin ZIP: dist/yoursiteads-<version>.zip
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-VERSION="$(grep -m1 -E '^\s*\*\s*Version:' yourwordpressad.php | awk '{print $NF}')"
-SLUG=yourwordpressad
+VERSION="$(grep -m1 -E '^\s*\*\s*Version:' yoursiteads.php | awk '{print $NF}')"
+SLUG=yoursiteads
 BUILD_DIR="$ROOT/dist/$SLUG"
 
 if [ "${SKIP_JS_BUILD:-0}" != "1" ]; then

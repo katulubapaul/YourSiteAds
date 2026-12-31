@@ -5,12 +5,12 @@
  * Spreads a fixed impression goal evenly over the flight dates by slowing ads
  * that are ahead of schedule and boosting ads that are behind.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Delivery;
+namespace YourSiteAds\Delivery;
 
-use YourWordpressAd\Core\Clock;
+use YourSiteAds\Core\Clock;
 
 defined( 'ABSPATH' ) || exit;
 

@@ -1,18 +1,18 @@
 <?php
 /**
- * /ywa/v1/optimization
+ * /yoursiteads/v1/optimization
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Rest;
+namespace YourSiteAds\Rest;
 
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
-use YourWordpressAd\Analytics\Aggregator;
-use YourWordpressAd\Optimization\OptimizationLog;
-use YourWordpressAd\Optimization\Optimizer;
+use YourSiteAds\Analytics\Aggregator;
+use YourSiteAds\Optimization\OptimizationLog;
+use YourSiteAds\Optimization\Optimizer;
 
 defined( 'ABSPATH' ) || exit;
 

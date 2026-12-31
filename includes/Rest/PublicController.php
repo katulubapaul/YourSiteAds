@@ -2,18 +2,18 @@
 /**
  * Public endpoints: /serve, /track, /click/{token}.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Rest;
+namespace YourSiteAds\Rest;
 
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
-use YourWordpressAd\Delivery\DeliveryService;
-use YourWordpressAd\Settings\Settings;
-use YourWordpressAd\Targeting\DeviceDetector;
-use YourWordpressAd\Tracking\Tracker;
+use YourSiteAds\Delivery\DeliveryService;
+use YourSiteAds\Settings\Settings;
+use YourSiteAds\Targeting\DeviceDetector;
+use YourSiteAds\Tracking\Tracker;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -80,7 +80,7 @@ class PublicController extends BaseController {
 	private function device( $width ): string {
 		$width = (int) $width;
 		if ( $width <= 0 ) {
-			return DeviceDetector::from_user_agent( \YourWordpressAd\Tracking\Visitor::user_agent() );
+			return DeviceDetector::from_user_agent( \YourSiteAds\Tracking\Visitor::user_agent() );
 		}
 		return DeviceDetector::from_width( $width, $this->settings->int( 'mobile_breakpoint' ), $this->settings->int( 'tablet_breakpoint' ) );
 	}
@@ -105,7 +105,7 @@ class PublicController extends BaseController {
 		}
 		$device  = $this->device( $request['width'] );
 		$context = $this->delivery->visitor_context( array(), $device )
-			->with_excluded( array_slice( \YourWordpressAd\Support\Sanitize::id_list( $request['shown'] ?? array() ), 0, 100 ) );
+			->with_excluded( array_slice( \YourSiteAds\Support\Sanitize::id_list( $request['shown'] ?? array() ), 0, 100 ) );
 		$result  = $this->delivery->fill_many( $slots, $context );
 
 		$response = new WP_REST_Response(
@@ -168,7 +168,7 @@ class PublicController extends BaseController {
 		 * @param string $destination URL.
 		 * @param string $token       Token.
 		 */
-		$destination = (string) apply_filters( 'ywa_click_destination', $destination, $token );
+		$destination = (string) apply_filters( 'yoursiteads_click_destination', $destination, $token );
 		$response    = new WP_REST_Response( null, 302 );
 		$response->header( 'Location', esc_url_raw( $destination ) );
 		$response->header( 'Cache-Control', 'no-store, private' );

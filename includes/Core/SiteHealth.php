@@ -2,13 +2,13 @@
 /**
  * Site Health integration (Tools → Site Health).
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Core;
+namespace YourSiteAds\Core;
 
-use YourWordpressAd\Analytics\Aggregator;
-use YourWordpressAd\Settings\Settings;
+use YourSiteAds\Analytics\Aggregator;
+use YourSiteAds\Settings\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -37,9 +37,9 @@ class SiteHealth {
 	 * @return array<string,mixed>
 	 */
 	public function tests( $tests ): array {
-		$tests                                   = (array) $tests;
-		$tests['direct']['yourwordpressad_cron'] = array(
-			'label' => __( 'YourWordpressAd statistics are up to date', 'yourwordpressad' ),
+		$tests                               = (array) $tests;
+		$tests['direct']['yoursiteads_cron'] = array(
+			'label' => __( 'YourSiteAds statistics are up to date', 'yoursiteads' ),
 			'test'  => array( $this, 'aggregation_test' ),
 		);
 		return $tests;
@@ -56,21 +56,21 @@ class SiteHealth {
 		$pending = $this->aggregator->pending();
 		$ok      = $next && ! $overdue;
 		return array(
-			'label'       => $ok ? __( 'YourWordpressAd statistics are up to date', 'yourwordpressad' ) : __( 'YourWordpressAd statistics are not being processed', 'yourwordpressad' ),
+			'label'       => $ok ? __( 'YourSiteAds statistics are up to date', 'yoursiteads' ) : __( 'YourSiteAds statistics are not being processed', 'yoursiteads' ),
 			'status'      => $ok ? 'good' : 'recommended',
 			'badge'       => array(
-				'label' => 'YourWordpressAd',
+				'label' => 'YourSiteAds',
 				'color' => 'blue',
 			),
 			'description' => '<p>' . esc_html(
 				$ok
 					/* translators: %d: number of events. */
-					? sprintf( __( 'Background aggregation is scheduled. %d events are waiting.', 'yourwordpressad' ), $pending )
+					? sprintf( __( 'Background aggregation is scheduled. %d events are waiting.', 'yoursiteads' ), $pending )
 					/* translators: %d: number of events. */
-					: sprintf( __( 'The scheduled aggregation task is missing or more than an hour late, so dashboards only update when they are opened. %d events are waiting.', 'yourwordpressad' ), $pending )
+					: sprintf( __( 'The scheduled aggregation task is missing or more than an hour late, so dashboards only update when they are opened. %d events are waiting.', 'yoursiteads' ), $pending )
 			) . '</p>',
-			'actions'     => $ok ? '' : '<p>' . esc_html__( 'Make sure WP-Cron runs, or schedule "wp ywa aggregate" with a system cron job every five minutes.', 'yourwordpressad' ) . '</p>',
-			'test'        => 'yourwordpressad_cron',
+			'actions'     => $ok ? '' : '<p>' . esc_html__( 'Make sure WP-Cron runs, or schedule "wp yoursiteads aggregate" with a system cron job every five minutes.', 'yoursiteads' ) . '</p>',
+			'test'        => 'yoursiteads_cron',
 		);
 	}
 
@@ -81,28 +81,28 @@ class SiteHealth {
 	 * @return array<string,mixed>
 	 */
 	public function info( $info ): array {
-		$info                    = (array) $info;
-		$info['yourwordpressad'] = array(
-			'label'  => 'YourWordpressAd',
+		$info                = (array) $info;
+		$info['yoursiteads'] = array(
+			'label'  => 'YourSiteAds',
 			'fields' => array(
 				'version'       => array(
-					'label' => __( 'Version', 'yourwordpressad' ),
-					'value' => YWA_VERSION,
+					'label' => __( 'Version', 'yoursiteads' ),
+					'value' => YOURSITEADS_VERSION,
 				),
 				'db_version'    => array(
-					'label' => __( 'Database version', 'yourwordpressad' ),
+					'label' => __( 'Database version', 'yoursiteads' ),
 					'value' => (string) get_option( Installer::DB_OPTION, '' ),
 				),
 				'delivery_mode' => array(
-					'label' => __( 'Delivery mode', 'yourwordpressad' ),
+					'label' => __( 'Delivery mode', 'yoursiteads' ),
 					'value' => (string) $this->settings->get( 'delivery_mode' ),
 				),
 				'endpoint'      => array(
-					'label' => __( 'Front-end endpoint', 'yourwordpressad' ),
+					'label' => __( 'Front-end endpoint', 'yoursiteads' ),
 					'value' => (string) $this->settings->get( 'endpoint' ),
 				),
 				'pending'       => array(
-					'label' => __( 'Events waiting for aggregation', 'yourwordpressad' ),
+					'label' => __( 'Events waiting for aggregation', 'yoursiteads' ),
 					'value' => $this->aggregator->pending(),
 				),
 			),

@@ -2,10 +2,10 @@
 /**
  * Statistical helpers for optimization.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Optimization;
+namespace YourSiteAds\Optimization;
 
 defined( 'ABSPATH' ) || exit;
 

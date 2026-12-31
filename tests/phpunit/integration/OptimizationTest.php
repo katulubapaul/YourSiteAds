@@ -2,19 +2,19 @@
 /**
  * Optimization recommendations, apply and revert.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Tests\Integration;
+namespace YourSiteAds\Tests\Integration;
 
-use YourWordpressAd\Core\Clock;
-use YourWordpressAd\Optimization\Statistics;
-use YourWordpressAd\Tests\TestCase;
+use YourSiteAds\Core\Clock;
+use YourSiteAds\Optimization\Statistics;
+use YourSiteAds\Tests\TestCase;
 
 /**
- * @covers \YourWordpressAd\Optimization\Optimizer
- * @covers \YourWordpressAd\Optimization\OptimizationLog
- * @covers \YourWordpressAd\Optimization\Statistics
+ * @covers \YourSiteAds\Optimization\Optimizer
+ * @covers \YourSiteAds\Optimization\OptimizationLog
+ * @covers \YourSiteAds\Optimization\Statistics
  */
 class OptimizationTest extends TestCase {
 
@@ -33,7 +33,7 @@ class OptimizationTest extends TestCase {
 	}
 
 	private function find( string $type, int $ad_id = 0 ): ?array {
-		foreach ( ywa()->optimizer->recommendations() as $r ) {
+		foreach ( yoursiteads()->optimizer->recommendations() as $r ) {
 			if ( $r['type'] === $type && ( ! $ad_id || ( $r['evidence']['ad_id'] ?? 0 ) === $ad_id ) ) {
 				return $r;
 			}
@@ -67,36 +67,36 @@ class OptimizationTest extends TestCase {
 
 	public function test_apply_and_revert(): void {
 		$up    = $this->find( 'increase_weight', $this->good['id'] );
-		$entry = ywa()->optimization_log->apply( $up['id'] );
+		$entry = yoursiteads()->optimization_log->apply( $up['id'] );
 		$this->assertIsArray( $entry );
-		$this->assertSame( 25, ywa()->placements->pool( $this->placement['id'] )[ $this->good['id'] ] );
-		$this->assertSame( 20, ywa()->ads->find( $this->good['id'] )['weight'], 'Only the placement override changes.' );
+		$this->assertSame( 25, yoursiteads()->placements->pool( $this->placement['id'] )[ $this->good['id'] ] );
+		$this->assertSame( 20, yoursiteads()->ads->find( $this->good['id'] )['weight'], 'Only the placement override changes.' );
 		$this->assertSame( 'weight_override', $entry['field'] );
 		$this->assertFalse( $entry['is_automatic'] );
 
-		$this->assertWPError( ywa()->optimization_log->apply( 'ffffffffffff' ) );
+		$this->assertWPError( yoursiteads()->optimization_log->apply( 'ffffffffffff' ) );
 
-		$reverted = ywa()->optimization_log->revert( $entry['id'] );
+		$reverted = yoursiteads()->optimization_log->revert( $entry['id'] );
 		$this->assertNotNull( $reverted['reverted_at'] );
-		$this->assertNull( ywa()->placements->pool( $this->placement['id'] )[ $this->good['id'] ] );
-		$this->assertWPError( ywa()->optimization_log->revert( $entry['id'] ), 'Cannot revert twice.' );
+		$this->assertNull( yoursiteads()->placements->pool( $this->placement['id'] )[ $this->good['id'] ] );
+		$this->assertWPError( yoursiteads()->optimization_log->revert( $entry['id'] ), 'Cannot revert twice.' );
 	}
 
 	public function test_revert_refuses_when_value_changed_since(): void {
-		$entry = ywa()->optimization_log->apply( $this->find( 'switch_strategy' )['id'] );
-		$this->assertSame( 'performance', ywa()->placements->find( $this->placement['id'] )['strategy'] );
-		ywa()->placement_service->update( $this->placement['id'], array( 'strategy' => 'random' ) );
-		$result = ywa()->optimization_log->revert( $entry['id'] );
+		$entry = yoursiteads()->optimization_log->apply( $this->find( 'switch_strategy' )['id'] );
+		$this->assertSame( 'performance', yoursiteads()->placements->find( $this->placement['id'] )['strategy'] );
+		yoursiteads()->placement_service->update( $this->placement['id'], array( 'strategy' => 'random' ) );
+		$result = yoursiteads()->optimization_log->revert( $entry['id'] );
 		$this->assertWPError( $result );
-		$this->assertSame( 'ywa_changed_since', $result->get_error_code() );
+		$this->assertSame( 'yoursiteads_changed_since', $result->get_error_code() );
 	}
 
 	public function test_automatic_optimization_is_rate_limited(): void {
-		$changes = ywa()->optimization_log->auto_apply();
+		$changes = yoursiteads()->optimization_log->auto_apply();
 		$this->assertSame( 2, $changes, 'Increase and decrease weights; strategy changes are never automatic.' );
-		$this->assertSame( 'even', ywa()->placements->find( $this->placement['id'] )['strategy'] );
-		$this->assertSame( 0, ywa()->optimization_log->auto_apply(), 'At most one change per ad and placement per week.' );
-		$log = ywa()->optimization_log->recent();
+		$this->assertSame( 'even', yoursiteads()->placements->find( $this->placement['id'] )['strategy'] );
+		$this->assertSame( 0, yoursiteads()->optimization_log->auto_apply(), 'At most one change per ad and placement per week.' );
+		$log = yoursiteads()->optimization_log->recent();
 		$this->assertTrue( $log[0]['is_automatic'] );
 	}
 

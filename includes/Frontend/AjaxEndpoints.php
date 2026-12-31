@@ -7,14 +7,14 @@
  * request fails, and the "Front-end endpoint" setting can force them. They
  * reuse the REST controller, so behaviour and protections are identical.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Frontend;
+namespace YourSiteAds\Frontend;
 
 use WP_REST_Request;
-use YourWordpressAd\Ads\AdRenderer;
-use YourWordpressAd\Rest\PublicController;
+use YourSiteAds\Ads\AdRenderer;
+use YourSiteAds\Rest\PublicController;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -23,9 +23,9 @@ defined( 'ABSPATH' ) || exit;
  */
 class AjaxEndpoints {
 
-	public const SERVE = 'ywa_serve';
-	public const TRACK = 'ywa_track';
-	public const CLICK = 'ywa_click';
+	public const SERVE = 'yoursiteads_serve';
+	public const TRACK = 'yoursiteads_track';
+	public const CLICK = 'yoursiteads_click';
 
 	public function __construct( private PublicController $controller ) {}
 

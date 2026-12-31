@@ -4,7 +4,7 @@
 import apiFetch from '@wordpress/api-fetch';
 import { addQueryArgs } from '@wordpress/url';
 
-const NS = '/ywa/v1';
+const NS = '/yoursiteads/v1';
 
 export function path( route, query = {} ) {
 	const clean = {};

@@ -5,9 +5,9 @@ Every method below outputs a *slot*. In client-side mode (the default) the slot 
 ## Shortcode
 
 ```text
-[yourwordpressad placement="sidebar-banner"]
-[yourwordpressad placement="12" align="left" class="my-ad"]
-[yourwordpressad ad="34"]
+[yoursiteads placement="sidebar-banner"]
+[yoursiteads placement="12" align="left" class="my-ad"]
+[yoursiteads ad="34"]
 ```
 
 | Attribute | Description |
@@ -19,30 +19,30 @@ Every method below outputs a *slot*. In client-side mode (the default) the slot 
 
 ## Gutenberg block
 
-Insert **YourWordpressAd** (category *Widgets*) and choose a placement or a single ad in the sidebar. The block supports left/center/right/wide/full alignment and custom CSS classes. It is rendered on the server.
+Insert **YourSiteAds** (category *Widgets*) and choose a placement or a single ad in the sidebar. The block supports left/center/right/wide/full alignment and custom CSS classes. It is rendered on the server.
 
 ## Classic widget
 
-**Appearance → Widgets → YourWordpressAd Placement.** Choose a placement and an optional title.
+**Appearance → Widgets → YourSiteAds Placement.** Choose a placement and an optional title.
 
 ## Template tags (themes)
 
 ```php
 <?php
 // Echo a placement (by slug or ID).
-if ( function_exists( 'ywa_placement' ) ) {
-	ywa_placement( 'header-banner', array( 'align' => 'center' ) );
+if ( function_exists( 'yoursiteads_placement' ) ) {
+	yoursiteads_placement( 'header-banner', array( 'align' => 'center' ) );
 }
 
 // Get markup instead of echoing it.
-$html = ywa_get_placement( 12 );
+$html = yoursiteads_get_placement( 12 );
 
 // A single ad.
-ywa_ad( 34 );
-$html = ywa_get_ad( 34, array( 'class' => 'my-ad' ) );
+yoursiteads_ad( 34 );
+$html = yoursiteads_get_ad( 34, array( 'class' => 'my-ad' ) );
 
 // CTR helper: (clicks / impressions) × 100.
-echo ywa_ctr( 25, 1000 ); // 2.5
+echo yoursiteads_ctr( 25, 1000 ); // 2.5
 ```
 
 Always wrap calls in `function_exists()` so the theme keeps working if the plugin is deactivated.
@@ -62,17 +62,17 @@ Always wrap calls in `function_exists()` so the theme keeps working if the plugi
 ## Markup and CSS
 
 ```html
-<div class="ywa-slot ywa-slot--after_content ywa-align-center ywa-slot--filled" data-ywa-placement="3">
-  <div class="ywa-label">Advertisement</div>
-  <div class="ywa-ad ywa-ad--image" data-ywa-ad="12" data-ywa-token="…">
-    <a class="ywa-ad__link" href="…/wp-json/ywa/v1/click/…" rel="sponsored noopener noreferrer" target="_blank">
-      <img class="ywa-ad__img" src="…" alt="…" width="728" height="90">
+<div class="ysa-slot ysa-slot--after_content ysa-align-center ysa-slot--filled" data-ysa-placement="3">
+  <div class="ysa-label">Advertisement</div>
+  <div class="ysa-ad ysa-ad--image" data-ysa-ad="12" data-ysa-token="…">
+    <a class="ysa-ad__link" href="…/wp-json/yoursiteads/v1/click/…" rel="sponsored noopener noreferrer" target="_blank">
+      <img class="ysa-ad__img" src="…" alt="…" width="728" height="90">
     </a>
   </div>
 </div>
 ```
 
-Useful classes: `.ywa-slot--empty` (no eligible ad, hidden), `.ywa-ad--text` with `__headline`, `__body`, `__url`, `__cta`, and `.ywa-ad--html`.
+Useful classes: `.ysa-slot--empty` (no eligible ad, hidden), `.ysa-ad--text` with `__headline`, `__body`, `__url`, `__cta`, and `.ysa-ad--html`.
 
 ## HTML ads
 
@@ -87,5 +87,5 @@ Other links inside an HTML ad are tracked with a click beacon. Scripts inside HT
 ## JavaScript API
 
 ```js
-window.YourWordpressAd.refresh(); // fill slots that were added to the DOM after page load (infinite scroll, AJAX)
+window.YourSiteAds.refresh(); // fill slots that were added to the DOM after page load (infinite scroll, AJAX)
 ```

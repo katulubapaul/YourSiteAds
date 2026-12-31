@@ -10,8 +10,8 @@
 ## Setup
 
 ```bash
-git clone https://github.com/katulubapaul/YourWordpressAds.git yourwordpressad
-cd yourwordpressad
+git clone https://github.com/katulubapaul/YourWordpressAds.git yoursiteads
+cd yoursiteads
 composer install
 npm install
 npm run build        # or `npm start` to watch
@@ -26,8 +26,8 @@ npx @wordpress/env start   # uses .wp-env.json → http://localhost:8888 (admin 
 ### Demo data
 
 ```bash
-wp ywa seed --yes     # [Demo] advertisers, campaigns, ads, placements + 45 days of simulated statistics
-wp ywa unseed         # removes all of it
+wp yoursiteads seed --yes     # [Demo] advertisers, campaigns, ads, placements + 45 days of simulated statistics
+wp yoursiteads unseed         # removes all of it
 ```
 
 Demo records are flagged `is_demo` and titled `[Demo] …`. Never run `seed` on a site whose analytics matter.
@@ -35,17 +35,17 @@ Demo records are flagged `is_demo` and titled `[Demo] …`. Never run `seed` on 
 ### Useful commands
 
 ```bash
-wp ywa aggregate      # process pending events now
-wp ywa stats --days=7 # per-ad totals
-wp ywa prune          # apply retention policy
+wp yoursiteads aggregate      # process pending events now
+wp yoursiteads stats --days=7 # per-ad totals
+wp yoursiteads prune          # apply retention policy
 ```
 
 ## Project layout
 
 ```
-yourwordpressad.php   bootstrap
+yoursiteads.php   bootstrap
 uninstall.php         optional data removal
-includes/             PHP (PSR-4, namespace YourWordpressAd\)
+includes/             PHP (PSR-4, namespace YourSiteAds\)
 src/admin/            React admin app (built to build/admin.*)
 src/block/            Gutenberg block (built to build/block/)
 assets/js/front.js    front-end delivery/tracking (no build step, no dependencies)
@@ -82,13 +82,13 @@ npm run lint:js
 ## Packaging
 
 ```bash
-npm run package      # → dist/yourwordpressad-<version>.zip
+npm run package      # → dist/yoursiteads-<version>.zip
 ```
 
-The script runs a production build, copies only runtime files (no `src/`, `tests/`, `node_modules/`, `vendor/`), and zips them into a `yourwordpressad/` folder, ready for **Plugins → Add New → Upload**.
+The script runs a production build, copies only runtime files (no `src/`, `tests/`, `node_modules/`, `vendor/`), and zips them into a `yoursiteads/` folder, ready for **Plugins → Add New → Upload**.
 
 ## Releasing
 
-1. Update the version in `yourwordpressad.php` (header and `YWA_VERSION`), `package.json` and `readme.txt`. Bump `YWA_DB_VERSION` when the schema changes. `dbDelta` runs automatically on upgrade.
+1. Update the version in `yoursiteads.php` (header and `YOURSITEADS_VERSION`), `package.json` and `readme.txt`. Bump `YOURSITEADS_DB_VERSION` when the schema changes. `dbDelta` runs automatically on upgrade.
 2. Move the **Unreleased** changelog entries under the new version.
 3. Tag `vX.Y.Z`. The GitHub workflow runs the tests and attaches the ZIP to the release.

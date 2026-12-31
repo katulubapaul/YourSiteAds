@@ -2,16 +2,16 @@
 /**
  * Advertiser business logic.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Advertisers;
+namespace YourSiteAds\Advertisers;
 
 use WP_Error;
-use YourWordpressAd\Ads\AdRepository;
-use YourWordpressAd\Campaigns\CampaignRepository;
-use YourWordpressAd\Database\Tables;
-use YourWordpressAd\Support\Sanitize;
+use YourSiteAds\Ads\AdRepository;
+use YourSiteAds\Campaigns\CampaignRepository;
+use YourSiteAds\Database\Tables;
+use YourSiteAds\Support\Sanitize;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -39,10 +39,10 @@ class AdvertiserService {
 		}
 		$id = $this->advertisers->insert( $data );
 		if ( ! $id ) {
-			return new WP_Error( 'ywa_db_error', __( 'The advertiser could not be saved.', 'yourwordpressad' ), array( 'status' => 500 ) );
+			return new WP_Error( 'yoursiteads_db_error', __( 'The advertiser could not be saved.', 'yoursiteads' ), array( 'status' => 500 ) );
 		}
 		$advertiser = $this->advertisers->find( $id );
-		do_action( 'ywa_advertiser_saved', $advertiser, true );
+		do_action( 'yoursiteads_advertiser_saved', $advertiser, true );
 		return $advertiser;
 	}
 
@@ -56,7 +56,7 @@ class AdvertiserService {
 	public function update( int $id, array $input ) {
 		$existing = $this->advertisers->find( $id );
 		if ( ! $existing ) {
-			return new WP_Error( 'ywa_not_found', __( 'Advertiser not found.', 'yourwordpressad' ), array( 'status' => 404 ) );
+			return new WP_Error( 'yoursiteads_not_found', __( 'Advertiser not found.', 'yoursiteads' ), array( 'status' => 404 ) );
 		}
 		$data = $this->validate( $input, $existing );
 		if ( is_wp_error( $data ) ) {
@@ -64,7 +64,7 @@ class AdvertiserService {
 		}
 		$this->advertisers->update( $id, $data );
 		$advertiser = $this->advertisers->find( $id );
-		do_action( 'ywa_advertiser_saved', $advertiser, false );
+		do_action( 'yoursiteads_advertiser_saved', $advertiser, false );
 		return $advertiser;
 	}
 
@@ -81,7 +81,7 @@ class AdvertiserService {
 		$this->ads->detach( 'advertiser_id', $id );
 		$wpdb->update( Tables::campaigns(), array( 'advertiser_id' => 0 ), array( 'advertiser_id' => $id ), array( '%d' ), array( '%d' ) );
 		$this->advertisers->delete( $id );
-		do_action( 'ywa_advertiser_deleted', $id );
+		do_action( 'yoursiteads_advertiser_deleted', $id );
 		return true;
 	}
 
@@ -121,13 +121,13 @@ class AdvertiserService {
 					$email         = sanitize_email( (string) $value );
 					$data['email'] = $email;
 					if ( '' !== trim( (string) $value ) && ! is_email( $email ) ) {
-						$errors->add( 'email', __( 'Please enter a valid email address.', 'yourwordpressad' ) );
+						$errors->add( 'email', __( 'Please enter a valid email address.', 'yoursiteads' ) );
 					}
 					break;
 				case 'website':
 					$data['website'] = Sanitize::url( $value );
 					if ( '' !== trim( (string) $value ) && '' === $data['website'] ) {
-						$errors->add( 'website', __( 'Please enter a valid http(s) URL.', 'yourwordpressad' ) );
+						$errors->add( 'website', __( 'Please enter a valid http(s) URL.', 'yoursiteads' ) );
 					}
 					break;
 				case 'status':
@@ -139,7 +139,7 @@ class AdvertiserService {
 				case 'user_id':
 					$data['user_id'] = max( 0, (int) $value );
 					if ( $data['user_id'] && ! get_userdata( $data['user_id'] ) ) {
-						$errors->add( 'user_id', __( 'The linked user does not exist.', 'yourwordpressad' ) );
+						$errors->add( 'user_id', __( 'The linked user does not exist.', 'yoursiteads' ) );
 					}
 					break;
 				case 'is_demo':
@@ -152,7 +152,7 @@ class AdvertiserService {
 		}
 		$merged = array_merge( $existing ?? $defaults, $data );
 		if ( '' === $merged['name'] ) {
-			$errors->add( 'name', __( 'An advertiser name is required.', 'yourwordpressad' ) );
+			$errors->add( 'name', __( 'An advertiser name is required.', 'yoursiteads' ) );
 		}
 		if ( $errors->has_errors() ) {
 			$errors->add_data( array( 'status' => 400 ) );

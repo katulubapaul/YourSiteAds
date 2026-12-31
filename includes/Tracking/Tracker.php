@@ -2,17 +2,17 @@
 /**
  * Records impressions and clicks with fraud and duplicate protection.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Tracking;
+namespace YourSiteAds\Tracking;
 
-use YourWordpressAd\Ads\AdRepository;
-use YourWordpressAd\Core\Capabilities;
-use YourWordpressAd\Core\Clock;
-use YourWordpressAd\Database\Tables;
-use YourWordpressAd\Settings\Settings;
-use YourWordpressAd\Targeting\DeviceDetector;
+use YourSiteAds\Ads\AdRepository;
+use YourSiteAds\Core\Capabilities;
+use YourSiteAds\Core\Clock;
+use YourSiteAds\Database\Tables;
+use YourSiteAds\Settings\Settings;
+use YourSiteAds\Targeting\DeviceDetector;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -135,7 +135,7 @@ class Tracker {
 		 * @param array $data Token data (ad_id, placement_id).
 		 * @param array $ad   Ad row.
 		 */
-		do_action( 'ywa_event_recorded', $type, $data, $ad );
+		do_action( 'yoursiteads_event_recorded', $type, $data, $ad );
 		return self::RECORDED;
 	}
 

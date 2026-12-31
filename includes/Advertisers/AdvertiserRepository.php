@@ -2,13 +2,13 @@
 /**
  * Advertiser storage.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Advertisers;
+namespace YourSiteAds\Advertisers;
 
-use YourWordpressAd\Database\Repository;
-use YourWordpressAd\Database\Tables;
+use YourSiteAds\Database\Repository;
+use YourSiteAds\Database\Tables;
 
 defined( 'ABSPATH' ) || exit;
 

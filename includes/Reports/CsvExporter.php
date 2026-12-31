@@ -2,10 +2,10 @@
 /**
  * CSV export.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Reports;
+namespace YourSiteAds\Reports;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -38,7 +38,7 @@ class CsvExporter {
 			fputcsv( $fh, array_map( array( self::class, 'cell' ), $row ), ',', '"', '\\' );
 		};
 
-		$w( array( 'YourWordpressAd performance report' ) );
+		$w( array( 'YourSiteAds performance report' ) );
 		$w( array( 'Subject', $data['title'] ) );
 		$w( array( 'Scope', $data['scope'] ) );
 		$w( array( 'Site', $data['site'] ) );

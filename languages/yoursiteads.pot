@@ -1,4 +1,4 @@
-# Copyright (C) 2026 YourWordpressAd Contributors
+# Copyright (C) 2026 Katuluba Paul
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
@@ -8,30 +8,35 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-31T16:30:12+00:00\n"
-"Project-Id-Version: YourWordpressAd 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yourwordpressad\n"
-"X-Domain: yourwordpressad\n"
+"POT-Creation-Date: 2026-12-31T16:43:26+00:00\n"
+"Project-Id-Version: YourSiteAds 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/katulubapaul/YourWordpressAds/issues\n"
+"X-Domain: yoursiteads\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: yourwordpressad.php:3
-msgid "YourWordpressAd"
+#: yoursiteads.php:3
+msgid "YourSiteAds"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: yourwordpressad.php:4
+#: yoursiteads.php:4
 msgid "https://github.com/katulubapaul/YourWordpressAds"
 msgstr ""
 
 #. Description of the plugin
-#: yourwordpressad.php:5
-msgid "Your Website. Your Advertisements. Your Analytics. Create, deliver, target, track and optimize your own advertisements without third-party ad networks."
+#: yoursiteads.php:5
+msgid "Sell and run your own advertisements: banners, text and HTML ads with smart rotation, targeting, privacy-friendly analytics, PDF/CSV reports and secure share links for advertisers. No ad network required."
 msgstr ""
 
 #. Author of the plugin
-#: yourwordpressad.php:9
-msgid "YourWordpressAd Contributors"
+#: yoursiteads.php:9
+msgid "Katuluba Paul"
+msgstr ""
+
+#. Author URI of the plugin
+#: yoursiteads.php:10
+msgid "https://github.com/katulubapaul"
 msgstr ""
 
 #: includes/Admin/Menu.php:47
@@ -40,12 +45,12 @@ msgid "Overview"
 msgstr ""
 
 #: includes/Admin/Menu.php:48
-#: includes/Reports/HtmlReport.php:154
+#: includes/Reports/HtmlReport.php:162
 #: includes/Reports/PdfRenderer.php:49
 #: includes/Reports/ReportBuilder.php:98
 #: includes/Reports/ReportBuilder.php:110
 #: src/admin/components/performance.js:115
-#: src/admin/pages/Ads.js:252
+#: src/admin/pages/Ads.js:249
 #: src/admin/pages/Analytics.js:496
 msgid "Advertisements"
 msgstr ""
@@ -53,20 +58,20 @@ msgstr ""
 #: includes/Admin/Menu.php:49
 #: includes/Reports/ReportBuilder.php:109
 #: src/admin/pages/Advertisers.js:404
-#: src/admin/pages/Analytics.js:510
+#: src/admin/pages/Analytics.js:507
 #: src/admin/pages/Campaigns.js:378
 msgid "Campaigns"
 msgstr ""
 
 #: includes/Admin/Menu.php:50
 #: src/admin/pages/Advertisers.js:291
-#: src/admin/pages/Analytics.js:514
+#: src/admin/pages/Analytics.js:511
 msgid "Advertisers"
 msgstr ""
 
 #: includes/Admin/Menu.php:51
-#: includes/Reports/HtmlReport.php:151
-#: includes/Reports/PdfRenderer.php:335
+#: includes/Reports/HtmlReport.php:159
+#: includes/Reports/PdfRenderer.php:350
 #: src/admin/components/performance.js:124
 #: src/admin/pages/Analytics.js:503
 #: src/admin/pages/Placements.js:92
@@ -84,8 +89,8 @@ msgid "Reports"
 msgstr ""
 
 #: includes/Admin/Menu.php:54
-#: src/admin/pages/Optimization.js:141
-#: src/admin/pages/Settings.js:431
+#: src/admin/pages/Optimization.js:142
+#: src/admin/pages/Settings.js:417
 msgid "Optimization"
 msgstr ""
 
@@ -100,12 +105,12 @@ msgstr ""
 msgid "Documentation"
 msgstr ""
 
-#: includes/Admin/Menu.php:174
-msgid "Loading YourWordpressAd…"
+#: includes/Admin/Menu.php:175
+msgid "Loading YourSiteAds…"
 msgstr ""
 
-#: includes/Admin/Menu.php:175
-msgid "The YourWordpressAd dashboard requires JavaScript."
+#: includes/Admin/Menu.php:176
+msgid "The YourSiteAds dashboard requires JavaScript."
 msgstr ""
 
 #: includes/Ads/AdService.php:60
@@ -113,7 +118,7 @@ msgid "Image / banner"
 msgstr ""
 
 #: includes/Ads/AdService.php:61
-#: src/admin/pages/Ads.js:320
+#: src/admin/pages/Ads.js:317
 msgid "Text"
 msgstr ""
 
@@ -252,7 +257,7 @@ msgid "A campaign name is required."
 msgstr ""
 
 #: includes/Core/Cron.php:53
-msgid "Every five minutes (YourWordpressAd)"
+msgid "Every five minutes (YourSiteAds)"
 msgstr ""
 
 #: includes/Core/Plugin.php:227
@@ -260,7 +265,7 @@ msgid "Docs"
 msgstr ""
 
 #: includes/Core/Privacy.php:40
-msgid "YourWordpressAd does not store IP addresses, user agents or other personal data about visitors. Adjust the text below if you enabled \"Respect Do Not Track\" or geographic targeting."
+msgid "YourSiteAds does not store IP addresses, user agents or other personal data about visitors. Adjust the text below if you enabled \"Respect Do Not Track\" or geographic targeting."
 msgstr ""
 
 #: includes/Core/Privacy.php:41
@@ -268,23 +273,23 @@ msgid "Suggested text:"
 msgstr ""
 
 #: includes/Core/Privacy.php:42
-msgid "This site shows its own advertisements. To count how often ads are seen and clicked, and to filter automated traffic, a temporary anonymous code is calculated from your IP address and browser. The code changes every day and cannot be used to identify you. Your IP address is not stored. A cookie named ywa_fc may record how many times you have seen each ad today so that the same ad is not shown too often; it expires at midnight and contains no identifier."
+msgid "This site shows its own advertisements. To count how often ads are seen and clicked, and to filter automated traffic, a temporary anonymous code is calculated from your IP address and browser. The code changes every day and cannot be used to identify you. Your IP address is not stored. A cookie named yoursiteads_fc may record how many times you have seen each ad today so that the same ad is not shown too often; it expires at midnight and contains no identifier."
 msgstr ""
 
 #: includes/Core/Privacy.php:55
 #: includes/Core/Privacy.php:70
-msgid "YourWordpressAd advertiser records"
+msgid "YourSiteAds advertiser records"
 msgstr ""
 
 #: includes/Core/Privacy.php:102
-#: includes/Reports/HtmlReport.php:87
-#: includes/Reports/PdfRenderer.php:141
+#: includes/Reports/HtmlReport.php:95
+#: includes/Reports/PdfRenderer.php:130
 #: includes/Reports/ReportBuilder.php:80
 #: includes/Reports/ReportBuilder.php:96
-#: src/admin/pages/Ads.js:1155
+#: src/admin/pages/Ads.js:1145
 #: src/admin/pages/Advertisers.js:344
 #: src/admin/pages/Analytics.js:352
-#: src/admin/pages/Analytics.js:671
+#: src/admin/pages/Analytics.js:662
 #: src/admin/pages/Campaigns.js:116
 #: src/admin/pages/Reports.js:106
 msgid "Advertiser"
@@ -327,11 +332,11 @@ msgstr ""
 
 #: includes/Core/SiteHealth.php:42
 #: includes/Core/SiteHealth.php:59
-msgid "YourWordpressAd statistics are up to date"
+msgid "YourSiteAds statistics are up to date"
 msgstr ""
 
 #: includes/Core/SiteHealth.php:59
-msgid "YourWordpressAd statistics are not being processed"
+msgid "YourSiteAds statistics are not being processed"
 msgstr ""
 
 #: includes/Core/SiteHealth.php:68
@@ -345,11 +350,11 @@ msgid "The scheduled aggregation task is missing or more than an hour late, so d
 msgstr ""
 
 #: includes/Core/SiteHealth.php:72
-msgid "Make sure WP-Cron runs, or schedule \"wp ywa aggregate\" with a system cron job every five minutes."
+msgid "Make sure WP-Cron runs, or schedule \"wp yoursiteads aggregate\" with a system cron job every five minutes."
 msgstr ""
 
 #: includes/Core/SiteHealth.php:89
-#: src/admin/pages/Settings.js:494
+#: src/admin/pages/Settings.js:478
 msgid "Version"
 msgstr ""
 
@@ -368,7 +373,7 @@ msgid "Front-end endpoint"
 msgstr ""
 
 #: includes/Core/SiteHealth.php:105
-#: src/admin/pages/Settings.js:497
+#: src/admin/pages/Settings.js:481
 msgid "Events waiting for aggregation"
 msgstr ""
 
@@ -477,7 +482,7 @@ msgid "Country excluded."
 msgstr ""
 
 #: includes/Delivery/Strategies/EvenStrategy.php:24
-#: src/admin/pages/Docs.js:109
+#: src/admin/pages/Docs.js:106
 msgid "Even distribution"
 msgstr ""
 
@@ -486,7 +491,7 @@ msgid "Always shows the ad with the fewest impressions in this placement today, 
 msgstr ""
 
 #: includes/Delivery/Strategies/PerformanceStrategy.php:35
-#: src/admin/pages/Docs.js:125
+#: src/admin/pages/Docs.js:117
 msgid "Performance optimized"
 msgstr ""
 
@@ -495,7 +500,7 @@ msgid "Ranks ads by weight × expected click-through rate × priority, similar t
 msgstr ""
 
 #: includes/Delivery/Strategies/PriorityStrategy.php:24
-#: src/admin/pages/Docs.js:89
+#: src/admin/pages/Docs.js:86
 msgid "Highest priority"
 msgstr ""
 
@@ -512,7 +517,7 @@ msgid "Every eligible ad has the same chance of being shown. Weights and priorit
 msgstr ""
 
 #: includes/Delivery/Strategies/WeightedStrategy.php:22
-#: src/admin/pages/Docs.js:99
+#: src/admin/pages/Docs.js:96
 msgid "Weighted rotation"
 msgstr ""
 
@@ -663,7 +668,7 @@ msgid "After content"
 msgstr ""
 
 #: includes/Placements/PlacementService.php:41
-#: src/admin/pages/Placements.js:497
+#: src/admin/pages/Placements.js:494
 msgid "Sidebar"
 msgstr ""
 
@@ -699,11 +704,11 @@ msgid "A placement name is required."
 msgstr ""
 
 #: includes/Placements/Widget.php:22
-msgid "YourWordpressAd Placement"
+msgid "YourSiteAds Placement"
 msgstr ""
 
 #: includes/Placements/Widget.php:24
-msgid "Displays advertisements from a YourWordpressAd placement."
+msgid "Displays advertisements from a YourSiteAds placement."
 msgstr ""
 
 #: includes/Placements/Widget.php:70
@@ -719,32 +724,32 @@ msgid "— Select —"
 msgstr ""
 
 #: includes/Placements/Widget.php:83
-msgid "No placements yet. Create one under YourWordpressAd → Placements (choose the \"Manual\" location)."
+msgid "No placements yet. Create one under YourSiteAds → Placements (choose the \"Manual\" location)."
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:29
-#: includes/Reports/PdfRenderer.php:220
+#: includes/Reports/HtmlReport.php:37
+#: includes/Reports/PdfRenderer.php:235
 msgid "No previous data"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:31
+#: includes/Reports/HtmlReport.php:39
 msgid "vs previous period"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:47
-#: includes/Reports/PdfRenderer.php:428
+#: includes/Reports/HtmlReport.php:55
+#: includes/Reports/PdfRenderer.php:443
 msgid "No data in this period."
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:49
-#: includes/Reports/HtmlReport.php:140
+#: includes/Reports/HtmlReport.php:57
+#: includes/Reports/HtmlReport.php:148
 #: includes/Reports/PdfRenderer.php:50
 #: includes/Reports/PdfRenderer.php:56
-#: includes/Reports/PdfRenderer.php:197
+#: includes/Reports/PdfRenderer.php:212
 #: src/admin/components/charts.js:261
 #: src/admin/components/performance.js:25
 #: src/admin/components/ui.js:235
-#: src/admin/pages/Ads.js:648
+#: src/admin/pages/Ads.js:642
 #: src/admin/pages/Advertisers.js:416
 #: src/admin/pages/Analytics.js:35
 #: src/admin/pages/Analytics.js:178
@@ -752,7 +757,7 @@ msgstr ""
 msgid "Impressions"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:49
+#: includes/Reports/HtmlReport.php:57
 #: includes/Reports/PdfRenderer.php:50
 #: includes/Reports/PdfRenderer.php:56
 #: src/admin/components/performance.js:31
@@ -760,93 +765,93 @@ msgstr ""
 msgid "Unique"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:49
-#: includes/Reports/HtmlReport.php:142
+#: includes/Reports/HtmlReport.php:57
+#: includes/Reports/HtmlReport.php:150
 #: includes/Reports/PdfRenderer.php:50
 #: includes/Reports/PdfRenderer.php:56
-#: includes/Reports/PdfRenderer.php:199
+#: includes/Reports/PdfRenderer.php:214
 #: src/admin/components/charts.js:268
 #: src/admin/components/performance.js:37
 #: src/admin/components/ui.js:245
-#: src/admin/pages/Ads.js:659
+#: src/admin/pages/Ads.js:650
 #: src/admin/pages/Advertisers.js:422
 #: src/admin/pages/Analytics.js:49
 #: src/admin/pages/Analytics.js:182
 #: src/admin/pages/Campaigns.js:522
-#: src/admin/pages/Overview.js:264
+#: src/admin/pages/Overview.js:255
 msgid "Clicks"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:49
-#: includes/Reports/HtmlReport.php:143
+#: includes/Reports/HtmlReport.php:57
+#: includes/Reports/HtmlReport.php:151
 #: includes/Reports/PdfRenderer.php:50
 #: includes/Reports/PdfRenderer.php:56
-#: includes/Reports/PdfRenderer.php:200
+#: includes/Reports/PdfRenderer.php:215
 #: src/admin/components/performance.js:43
 #: src/admin/components/ui.js:251
-#: src/admin/pages/Ads.js:666
+#: src/admin/pages/Ads.js:657
 #: src/admin/pages/Advertisers.js:428
 #: src/admin/pages/Analytics.js:56
 #: src/admin/pages/Analytics.js:175
 #: src/admin/pages/Campaigns.js:528
-#: src/admin/pages/Overview.js:270
+#: src/admin/pages/Overview.js:261
 msgid "CTR"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:64
-#: includes/Reports/PdfRenderer.php:173
+#: includes/Reports/HtmlReport.php:72
+#: includes/Reports/PdfRenderer.php:188
 #: src/admin/components/reporting.js:166
 msgid "Reporting period"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:64
-#: includes/Reports/PdfRenderer.php:173
+#: includes/Reports/HtmlReport.php:72
+#: includes/Reports/PdfRenderer.php:188
 msgid "days"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:65
-#: includes/Reports/PdfRenderer.php:174
+#: includes/Reports/HtmlReport.php:73
+#: includes/Reports/PdfRenderer.php:189
 #: src/admin/components/performance.js:67
 msgid "Compared with"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:77
+#: includes/Reports/HtmlReport.php:85
 #: src/admin/components/reporting.js:40
 msgid "Download PDF"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:80
+#: includes/Reports/HtmlReport.php:88
 #: src/admin/components/reporting.js:43
 msgid "Download CSV"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:82
+#: includes/Reports/HtmlReport.php:90
 msgid "Print"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:85
-#: includes/Reports/HtmlReport.php:155
+#: includes/Reports/HtmlReport.php:93
+#: includes/Reports/HtmlReport.php:163
 #: includes/Reports/PdfRenderer.php:50
-#: includes/Reports/PdfRenderer.php:139
+#: includes/Reports/PdfRenderer.php:128
 #: includes/Settings/Settings.php:38
-#: src/admin/components/performance.js:154
-#: src/admin/pages/Ads.js:445
+#: src/admin/components/performance.js:148
+#: src/admin/pages/Ads.js:442
 #: src/admin/pages/Analytics.js:211
 #: src/admin/pages/Analytics.js:265
-#: src/admin/pages/Overview.js:239
-#: src/admin/pages/Placements.js:610
+#: src/admin/pages/Overview.js:230
+#: src/admin/pages/Placements.js:598
 #: src/admin/pages/Reports.js:98
-#: src/block/index.js:98
+#: src/block/index.js:111
 msgid "Advertisement"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:86
-#: includes/Reports/PdfRenderer.php:140
+#: includes/Reports/HtmlReport.php:94
+#: includes/Reports/PdfRenderer.php:129
 #: includes/Reports/ReportBuilder.php:81
-#: src/admin/pages/Ads.js:332
-#: src/admin/pages/Ads.js:1179
+#: src/admin/pages/Ads.js:329
+#: src/admin/pages/Ads.js:1166
 #: src/admin/pages/Analytics.js:341
-#: src/admin/pages/Analytics.js:629
+#: src/admin/pages/Analytics.js:620
 #: src/admin/pages/Campaigns.js:431
 #: src/admin/pages/Reports.js:102
 msgid "Campaign"
@@ -854,139 +859,139 @@ msgstr ""
 
 #. translators: %s: subject
 #. translators: %s: report subject.
-#: includes/Reports/HtmlReport.php:99
+#: includes/Reports/HtmlReport.php:107
 #: includes/Reports/PdfRenderer.php:40
 #, php-format
 msgid "Performance report: %s"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:125
-#: includes/Reports/PdfRenderer.php:105
-#: src/admin/index.js:46
+#: includes/Reports/HtmlReport.php:133
+#: includes/Reports/PdfRenderer.php:94
+#: src/admin/index.js:50
 msgid "Your Website. Your Advertisements. Your Analytics."
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:126
-#: includes/Reports/PdfRenderer.php:109
+#: includes/Reports/HtmlReport.php:134
+#: includes/Reports/PdfRenderer.php:98
 msgid "Performance report"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:141
-#: includes/Reports/PdfRenderer.php:198
+#: includes/Reports/HtmlReport.php:149
+#: includes/Reports/PdfRenderer.php:213
 #: src/admin/components/ui.js:240
 msgid "Unique impressions"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:147
-#: includes/Reports/PdfRenderer.php:237
+#: includes/Reports/HtmlReport.php:155
+#: includes/Reports/PdfRenderer.php:252
 #: src/admin/components/performance.js:83
 #: src/admin/pages/Analytics.js:391
-#: src/admin/pages/Overview.js:191
+#: src/admin/pages/Overview.js:185
 msgid "Impressions and clicks"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:150
-#: includes/Reports/PdfRenderer.php:325
+#: includes/Reports/HtmlReport.php:158
+#: includes/Reports/PdfRenderer.php:340
 #: src/admin/components/performance.js:90
-#: src/admin/pages/Ads.js:1634
+#: src/admin/pages/Ads.js:1591
 #: src/admin/pages/Analytics.js:398
-#: src/admin/pages/Overview.js:211
+#: src/admin/pages/Overview.js:205
 #: src/admin/pages/Placements.js:183
 msgid "Devices"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:150
+#: includes/Reports/HtmlReport.php:158
 #: src/admin/pages/Analytics.js:314
-#: src/admin/pages/Placements.js:1013
+#: src/admin/pages/Placements.js:983
 msgid "Device"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:151
-#: src/admin/components/performance.js:185
+#: includes/Reports/HtmlReport.php:159
+#: src/admin/components/performance.js:179
 #: src/admin/pages/Analytics.js:330
-#: src/admin/pages/Analytics.js:611
-#: src/block/index.js:88
+#: src/admin/pages/Analytics.js:602
+#: src/block/index.js:101
 msgid "Placement"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:157
+#: includes/Reports/HtmlReport.php:165
 #: includes/Reports/PdfRenderer.php:55
-#: src/admin/components/performance.js:131
+#: src/admin/components/performance.js:128
 msgid "Daily performance"
 msgstr ""
 
-#: includes/Reports/HtmlReport.php:158
+#: includes/Reports/HtmlReport.php:166
 #: includes/Reports/PdfRenderer.php:56
-#: src/admin/components/performance.js:203
+#: src/admin/components/performance.js:197
 msgid "Date"
 msgstr ""
 
 #. translators: 1: site, 2: date
 #. translators: 1: site name, 2: date.
-#: includes/Reports/HtmlReport.php:160
-#: includes/Reports/PdfRenderer.php:493
+#: includes/Reports/HtmlReport.php:168
+#: includes/Reports/PdfRenderer.php:508
 #, php-format
-msgid "Generated by YourWordpressAd for %1$s on %2$s"
+msgid "Generated by YourSiteAds for %1$s on %2$s"
 msgstr ""
 
 #. translators: 1: site, 2: date
-#: includes/Reports/HtmlReport.php:160
+#: includes/Reports/HtmlReport.php:168
 msgid "CTR = clicks ÷ impressions × 100"
 msgstr ""
 
-#: includes/Reports/PdfRenderer.php:223
+#: includes/Reports/PdfRenderer.php:238
 #: src/admin/components/ui.js:197
 msgid "vs previous"
 msgstr ""
 
-#: includes/Reports/PdfRenderer.php:304
+#: includes/Reports/PdfRenderer.php:319
 #: includes/Reports/SvgChart.php:61
 msgid "Impressions (left axis)"
 msgstr ""
 
-#: includes/Reports/PdfRenderer.php:306
+#: includes/Reports/PdfRenderer.php:321
 #: includes/Reports/SvgChart.php:62
 msgid "Clicks (right axis)"
 msgstr ""
 
-#: includes/Reports/PdfRenderer.php:346
-#: src/admin/lib/format.js:152
-#: src/admin/pages/Ads.js:832
-#: src/admin/pages/Ads.js:1647
-#: src/admin/pages/Placements.js:889
-#: src/admin/pages/Placements.js:1018
+#: includes/Reports/PdfRenderer.php:361
+#: src/admin/lib/format.js:155
+#: src/admin/pages/Ads.js:823
+#: src/admin/pages/Ads.js:1604
+#: src/admin/pages/Placements.js:865
+#: src/admin/pages/Placements.js:988
 msgid "Desktop"
 msgstr ""
 
-#: includes/Reports/PdfRenderer.php:347
-#: src/admin/lib/format.js:153
-#: src/admin/pages/Ads.js:833
-#: src/admin/pages/Ads.js:1651
-#: src/admin/pages/Placements.js:893
-#: src/admin/pages/Placements.js:1022
+#: includes/Reports/PdfRenderer.php:362
+#: src/admin/lib/format.js:156
+#: src/admin/pages/Ads.js:824
+#: src/admin/pages/Ads.js:1608
+#: src/admin/pages/Placements.js:869
+#: src/admin/pages/Placements.js:992
 msgid "Tablet"
 msgstr ""
 
-#: includes/Reports/PdfRenderer.php:348
-#: src/admin/lib/format.js:154
-#: src/admin/pages/Ads.js:834
-#: src/admin/pages/Ads.js:1655
-#: src/admin/pages/Placements.js:897
-#: src/admin/pages/Placements.js:1026
+#: includes/Reports/PdfRenderer.php:363
+#: src/admin/lib/format.js:157
+#: src/admin/pages/Ads.js:825
+#: src/admin/pages/Ads.js:1612
+#: src/admin/pages/Placements.js:873
+#: src/admin/pages/Placements.js:996
 msgid "Mobile"
 msgstr ""
 
-#: includes/Reports/PdfRenderer.php:349
-#: src/admin/lib/format.js:155
+#: includes/Reports/PdfRenderer.php:364
+#: src/admin/lib/format.js:158
 msgid "Unknown"
 msgstr ""
 
-#: includes/Reports/PdfRenderer.php:374
+#: includes/Reports/PdfRenderer.php:389
 msgid "No placement data in this period."
 msgstr ""
 
 #. translators: 1: page number, 2: page count.
-#: includes/Reports/PdfRenderer.php:498
+#: includes/Reports/PdfRenderer.php:513
 #, php-format
 msgid "Page %1$d of %2$d"
 msgstr ""
@@ -997,24 +1002,24 @@ msgid "Invalid report scope."
 msgstr ""
 
 #: includes/Reports/ReportBuilder.php:78
-#: src/admin/pages/Ads.js:306
-#: src/admin/pages/Ads.js:1109
+#: src/admin/pages/Ads.js:303
+#: src/admin/pages/Ads.js:1099
 msgid "Type"
 msgstr ""
 
 #: includes/Reports/ReportBuilder.php:79
 #: includes/Reports/ReportBuilder.php:94
 #: src/admin/components/reporting.js:298
-#: src/admin/pages/Ads.js:606
-#: src/admin/pages/Ads.js:1138
+#: src/admin/pages/Ads.js:600
+#: src/admin/pages/Ads.js:1128
 #: src/admin/pages/Advertisers.js:129
 #: src/admin/pages/Advertisers.js:399
 #: src/admin/pages/Analytics.js:275
 #: src/admin/pages/Campaigns.js:134
 #: src/admin/pages/Campaigns.js:488
-#: src/admin/pages/Overview.js:253
-#: src/admin/pages/Placements.js:617
-#: src/admin/pages/Reports.js:239
+#: src/admin/pages/Overview.js:244
+#: src/admin/pages/Placements.js:602
+#: src/admin/pages/Reports.js:237
 msgid "Status"
 msgstr ""
 
@@ -1032,7 +1037,7 @@ msgid "Size"
 msgstr ""
 
 #: includes/Reports/ReportBuilder.php:84
-#: src/admin/pages/Ads.js:325
+#: src/admin/pages/Ads.js:322
 msgid "Responsive"
 msgstr ""
 
@@ -1054,7 +1059,7 @@ msgid "Always on"
 msgstr ""
 
 #: includes/Reports/ReportBuilder.php:180
-#: src/admin/pages/Ads.js:1531
+#: src/admin/pages/Ads.js:1491
 #: src/admin/pages/Campaigns.js:160
 msgid "Start"
 msgstr ""
@@ -1140,9 +1145,9 @@ msgid "Delivery cache cleared."
 msgstr ""
 
 #. translators: %s: required PHP version.
-#: yourwordpressad.php:34
+#: yoursiteads.php:43
 #, php-format
-msgid "YourWordpressAd requires PHP %s or newer."
+msgid "YourSiteAds requires PHP %s or newer."
 msgstr ""
 
 #: src/admin/components/charts.js:77
@@ -1153,7 +1158,7 @@ msgstr ""
 msgid "CTR %"
 msgstr ""
 
-#: src/admin/components/charts.js:320
+#: src/admin/components/charts.js:319
 #: src/admin/components/ui.js:379
 msgid "No data yet."
 msgstr ""
@@ -1162,7 +1167,7 @@ msgstr ""
 msgid "Click-through rate trend"
 msgstr ""
 
-#: src/admin/components/performance.js:138
+#: src/admin/components/performance.js:135
 msgid "Share report"
 msgstr ""
 
@@ -1187,7 +1192,7 @@ msgid "Upload or choose image"
 msgstr ""
 
 #: src/admin/components/pickers.js:53
-#: src/admin/pages/Placements.js:690
+#: src/admin/pages/Placements.js:672
 msgid "Remove"
 msgstr ""
 
@@ -1322,7 +1327,7 @@ msgid "Link"
 msgstr ""
 
 #: src/admin/components/reporting.js:313
-#: src/admin/pages/Analytics.js:715
+#: src/admin/pages/Analytics.js:706
 #: src/admin/pages/Reports.js:130
 msgid "Period"
 msgstr ""
@@ -1334,24 +1339,24 @@ msgid "Last %d days"
 msgstr ""
 
 #: src/admin/components/reporting.js:329
-#: src/admin/pages/Reports.js:254
+#: src/admin/pages/Reports.js:252
 msgid "Expires"
 msgstr ""
 
 #: src/admin/components/reporting.js:333
-#: src/admin/pages/Reports.js:258
+#: src/admin/pages/Reports.js:256
 msgid "Never"
 msgstr ""
 
 #: src/admin/components/reporting.js:337
-#: src/admin/pages/Reports.js:262
+#: src/admin/pages/Reports.js:260
 msgid "Views"
 msgstr ""
 
 #: src/admin/components/reporting.js:358
-#: src/admin/pages/Ads.js:387
-#: src/admin/pages/Ads.js:594
-#: src/admin/pages/Ads.js:2095
+#: src/admin/pages/Ads.js:384
+#: src/admin/pages/Ads.js:588
+#: src/admin/pages/Ads.js:2040
 #: src/admin/pages/Advertisers.js:192
 #: src/admin/pages/Advertisers.js:263
 #: src/admin/pages/Advertisers.js:387
@@ -1384,7 +1389,7 @@ msgid "no previous data"
 msgstr ""
 
 #: src/admin/components/ui.js:254
-#: src/admin/pages/Overview.js:165
+#: src/admin/pages/Overview.js:159
 msgid "pts"
 msgstr ""
 
@@ -1397,12 +1402,12 @@ msgid "Date range"
 msgstr ""
 
 #: src/admin/components/ui.js:331
-#: src/admin/pages/Ads.js:1763
+#: src/admin/pages/Ads.js:1717
 msgid "From"
 msgstr ""
 
 #: src/admin/components/ui.js:343
-#: src/admin/pages/Ads.js:1803
+#: src/admin/pages/Ads.js:1754
 msgid "To"
 msgstr ""
 
@@ -1443,58 +1448,58 @@ msgid "Copy"
 msgstr ""
 
 #: src/admin/index.js:37
-msgid "YourWordpressAd sections"
-msgstr ""
-
-#: src/admin/lib/format.js:121
-msgid "Today"
-msgstr ""
-
-#: src/admin/lib/format.js:122
-msgid "Last 7 days"
-msgstr ""
-
-#: src/admin/lib/format.js:123
-msgid "Last 30 days"
+msgid "YourSiteAds sections"
 msgstr ""
 
 #: src/admin/lib/format.js:124
-msgid "Last 90 days"
+msgid "Today"
 msgstr ""
 
 #: src/admin/lib/format.js:125
-msgid "This month"
+msgid "Last 7 days"
 msgstr ""
 
 #: src/admin/lib/format.js:126
-msgid "Last month"
+msgid "Last 30 days"
 msgstr ""
 
 #: src/admin/lib/format.js:127
-msgid "Last 12 months"
+msgid "Last 90 days"
 msgstr ""
 
 #: src/admin/lib/format.js:128
+msgid "This month"
+msgstr ""
+
+#: src/admin/lib/format.js:129
+msgid "Last month"
+msgstr ""
+
+#: src/admin/lib/format.js:130
+msgid "Last 12 months"
+msgstr ""
+
+#: src/admin/lib/format.js:131
 msgid "Custom range"
 msgstr ""
 
-#: src/admin/lib/format.js:144
+#: src/admin/lib/format.js:147
 msgid "Draft"
 msgstr ""
 
-#: src/admin/lib/format.js:145
+#: src/admin/lib/format.js:148
 msgid "Active"
 msgstr ""
 
-#: src/admin/lib/format.js:146
+#: src/admin/lib/format.js:149
 msgid "Paused"
 msgstr ""
 
-#: src/admin/lib/format.js:147
+#: src/admin/lib/format.js:150
 msgid "Archived"
 msgstr ""
 
-#: src/admin/lib/format.js:148
+#: src/admin/lib/format.js:151
 msgid "Inactive"
 msgstr ""
 
@@ -1508,119 +1513,119 @@ msgstr ""
 msgid "Advertisement duplicated as a draft."
 msgstr ""
 
-#: src/admin/pages/Ads.js:101
+#: src/admin/pages/Ads.js:98
 msgid "Delete advertisement permanently?"
 msgstr ""
 
 #. translators: %s: title
-#: src/admin/pages/Ads.js:103
+#: src/admin/pages/Ads.js:100
 #, js-format
 msgid "\"%s\" and all of its statistics will be deleted. Archive it instead if you want to keep its reports."
 msgstr ""
 
-#: src/admin/pages/Ads.js:109
-#: src/admin/pages/Ads.js:237
+#: src/admin/pages/Ads.js:106
+#: src/admin/pages/Ads.js:234
 msgid "Delete permanently"
 msgstr ""
 
-#: src/admin/pages/Ads.js:117
+#: src/admin/pages/Ads.js:114
 msgid "Advertisement deleted."
 msgstr ""
 
-#: src/admin/pages/Ads.js:175
+#: src/admin/pages/Ads.js:172
 msgid "Current"
 msgstr ""
 
 #. translators: 1: updated count, 2: failed count, 3: error messages
-#: src/admin/pages/Ads.js:208
+#: src/admin/pages/Ads.js:205
 #, js-format
 msgid "%1$d updated, %2$d failed: %3$s"
 msgstr ""
 
-#: src/admin/pages/Ads.js:216
+#: src/admin/pages/Ads.js:213
 msgid "Bulk action completed."
 msgstr ""
 
-#: src/admin/pages/Ads.js:229
+#: src/admin/pages/Ads.js:226
 msgid "Delete selected advertisements?"
 msgstr ""
 
-#: src/admin/pages/Ads.js:233
+#: src/admin/pages/Ads.js:230
 msgid "They will be permanently deleted together with their statistics."
 msgstr ""
 
-#: src/admin/pages/Ads.js:253
+#: src/admin/pages/Ads.js:250
 msgid "Create, schedule and manage every advertisement on your site."
 msgstr ""
 
-#: src/admin/pages/Ads.js:263
-#: src/admin/pages/Ads.js:428
-#: src/admin/pages/Ads.js:1050
+#: src/admin/pages/Ads.js:260
+#: src/admin/pages/Ads.js:425
+#: src/admin/pages/Ads.js:1040
 #: src/admin/pages/Overview.js:64
 msgid "Create advertisement"
 msgstr ""
 
-#: src/admin/pages/Ads.js:294
+#: src/admin/pages/Ads.js:291
 msgid "Search advertisements"
 msgstr ""
 
-#: src/admin/pages/Ads.js:299
+#: src/admin/pages/Ads.js:296
 msgid "Search…"
 msgstr ""
 
-#: src/admin/pages/Ads.js:312
+#: src/admin/pages/Ads.js:309
 msgid "All types"
 msgstr ""
 
-#: src/admin/pages/Ads.js:316
-#: src/admin/pages/Ads.js:1259
+#: src/admin/pages/Ads.js:313
+#: src/admin/pages/Ads.js:1237
 msgid "Image"
 msgstr ""
 
-#: src/admin/pages/Ads.js:338
+#: src/admin/pages/Ads.js:335
 #: src/admin/pages/Analytics.js:346
 #: src/admin/pages/Campaigns.js:314
 msgid "All campaigns"
 msgstr ""
 
 #. translators: %d: count
-#: src/admin/pages/Ads.js:353
+#: src/admin/pages/Ads.js:350
 #, js-format
 msgid "%d selected"
 msgstr ""
 
-#: src/admin/pages/Ads.js:365
-#: src/admin/pages/Ads.js:535
-#: src/admin/pages/Ads.js:2079
+#: src/admin/pages/Ads.js:362
+#: src/admin/pages/Ads.js:529
+#: src/admin/pages/Ads.js:2024
 #: src/admin/pages/Placements.js:222
 msgid "Activate"
 msgstr ""
 
-#: src/admin/pages/Ads.js:372
-#: src/admin/pages/Ads.js:518
-#: src/admin/pages/Ads.js:2070
+#: src/admin/pages/Ads.js:369
+#: src/admin/pages/Ads.js:512
+#: src/admin/pages/Ads.js:2015
 msgid "Pause"
 msgstr ""
 
-#: src/admin/pages/Ads.js:379
-#: src/admin/pages/Ads.js:566
+#: src/admin/pages/Ads.js:376
+#: src/admin/pages/Ads.js:560
 msgid "Archive"
 msgstr ""
 
-#: src/admin/pages/Ads.js:411
+#: src/admin/pages/Ads.js:408
 msgid "No advertisements match these filters"
 msgstr ""
 
-#: src/admin/pages/Ads.js:415
+#: src/admin/pages/Ads.js:412
 msgid "No advertisements yet"
 msgstr ""
 
-#: src/admin/pages/Ads.js:436
+#: src/admin/pages/Ads.js:433
 msgid "Image banners, text ads, HTML snippets and responsive creatives are supported."
 msgstr ""
 
-#: src/admin/pages/Ads.js:489
-#: src/admin/pages/Ads.js:2101
+#: src/admin/pages/Ads.js:483
+#: src/admin/pages/Ads.js:2046
 #: src/admin/pages/Advertisers.js:275
 #: src/admin/pages/Advertisers.js:375
 #: src/admin/pages/Campaigns.js:362
@@ -1629,467 +1634,467 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: src/admin/pages/Ads.js:503
+#: src/admin/pages/Ads.js:497
 msgid "Performance"
 msgstr ""
 
-#: src/admin/pages/Ads.js:550
-#: src/admin/pages/Ads.js:2086
+#: src/admin/pages/Ads.js:544
+#: src/admin/pages/Ads.js:2031
 msgid "Duplicate"
 msgstr ""
 
-#: src/admin/pages/Ads.js:581
+#: src/admin/pages/Ads.js:575
 msgid "Restore"
 msgstr ""
 
-#: src/admin/pages/Ads.js:614
+#: src/admin/pages/Ads.js:608
 #: src/admin/pages/Campaigns.js:493
 msgid "Schedule"
 msgstr ""
 
-#: src/admin/pages/Ads.js:629
+#: src/admin/pages/Ads.js:623
 msgid "Always"
 msgstr ""
 
-#: src/admin/pages/Ads.js:638
+#: src/admin/pages/Ads.js:632
 msgid "Priority / weight"
 msgstr ""
 
-#: src/admin/pages/Ads.js:744
+#: src/admin/pages/Ads.js:735
 msgid "Custom size"
 msgstr ""
 
-#: src/admin/pages/Ads.js:745
+#: src/admin/pages/Ads.js:736
 msgid "Leaderboard 728×90"
 msgstr ""
 
-#: src/admin/pages/Ads.js:746
+#: src/admin/pages/Ads.js:737
 msgid "Billboard 970×250"
 msgstr ""
 
-#: src/admin/pages/Ads.js:749
+#: src/admin/pages/Ads.js:740
 msgid "Medium rectangle 300×250"
 msgstr ""
 
-#: src/admin/pages/Ads.js:753
+#: src/admin/pages/Ads.js:744
 msgid "Large rectangle 336×280"
 msgstr ""
 
-#: src/admin/pages/Ads.js:755
+#: src/admin/pages/Ads.js:746
 msgid "Half page 300×600"
 msgstr ""
 
-#: src/admin/pages/Ads.js:758
+#: src/admin/pages/Ads.js:749
 msgid "Wide skyscraper 160×600"
 msgstr ""
 
-#: src/admin/pages/Ads.js:762
+#: src/admin/pages/Ads.js:753
 msgid "Large mobile banner 320×100"
 msgstr ""
 
-#: src/admin/pages/Ads.js:764
+#: src/admin/pages/Ads.js:755
 msgid "Mobile banner 320×50"
 msgstr ""
 
-#: src/admin/pages/Ads.js:768
+#: src/admin/pages/Ads.js:759
 msgid "Sun"
 msgstr ""
 
-#: src/admin/pages/Ads.js:769
+#: src/admin/pages/Ads.js:760
 msgid "Mon"
 msgstr ""
 
-#: src/admin/pages/Ads.js:770
+#: src/admin/pages/Ads.js:761
 msgid "Tue"
 msgstr ""
 
-#: src/admin/pages/Ads.js:771
+#: src/admin/pages/Ads.js:762
 msgid "Wed"
 msgstr ""
 
-#: src/admin/pages/Ads.js:772
+#: src/admin/pages/Ads.js:763
 msgid "Thu"
 msgstr ""
 
-#: src/admin/pages/Ads.js:773
+#: src/admin/pages/Ads.js:764
 msgid "Fri"
 msgstr ""
 
-#: src/admin/pages/Ads.js:774
+#: src/admin/pages/Ads.js:765
 msgid "Sat"
 msgstr ""
 
-#: src/admin/pages/Ads.js:815
+#: src/admin/pages/Ads.js:806
 msgid "Live preview"
 msgstr ""
 
-#: src/admin/pages/Ads.js:821
+#: src/admin/pages/Ads.js:812
 msgid "Preview device"
 msgstr ""
 
-#: src/admin/pages/Ads.js:856
+#: src/admin/pages/Ads.js:847
 msgid "Clicks in the preview are not tracked. Device-specific images switch at your configured breakpoints on the live site."
 msgstr ""
 
-#: src/admin/pages/Ads.js:958
+#: src/admin/pages/Ads.js:949
 msgid "Advertisement saved."
 msgstr ""
 
-#: src/admin/pages/Ads.js:959
+#: src/admin/pages/Ads.js:950
 msgid "Advertisement created."
 msgstr ""
 
-#: src/admin/pages/Ads.js:986
-#: src/admin/pages/Placements.js:1050
+#: src/admin/pages/Ads.js:977
+#: src/admin/pages/Placements.js:1020
 msgid "Home page"
 msgstr ""
 
-#: src/admin/pages/Ads.js:991
+#: src/admin/pages/Ads.js:982
 #: src/admin/pages/Placements.js:448
 msgid "Post types"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1015
+#: src/admin/pages/Ads.js:1006
 msgid "Categories"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1021
+#: src/admin/pages/Ads.js:1012
 msgid "Tags"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1026
+#: src/admin/pages/Ads.js:1017
 msgid "Specific posts and pages"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1037
-#: src/admin/pages/Ads.js:2028
+#: src/admin/pages/Ads.js:1028
+#: src/admin/pages/Ads.js:1973
 msgid "All advertisements"
 msgstr ""
 
 #. translators: %s: title
-#: src/admin/pages/Ads.js:1043
+#: src/admin/pages/Ads.js:1034
 #, js-format
 msgid "Edit: %s"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1048
+#: src/admin/pages/Ads.js:1038
 msgid "(untitled)"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1059
+#: src/admin/pages/Ads.js:1049
 msgid "View performance"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1069
+#: src/admin/pages/Ads.js:1059
 msgid "Save"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1070
+#: src/admin/pages/Ads.js:1060
 msgid "Save draft"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1079
+#: src/admin/pages/Ads.js:1069
 msgid "Save & activate"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1087
+#: src/admin/pages/Ads.js:1077
 msgid "Please fix the highlighted fields."
 msgstr ""
 
-#: src/admin/pages/Ads.js:1095
+#: src/admin/pages/Ads.js:1085
 msgid "1. Basics"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1098
+#: src/admin/pages/Ads.js:1088
 msgid "Title"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1099
+#: src/admin/pages/Ads.js:1089
 msgid "Internal name, also used as image alt text if none is set."
 msgstr ""
 
-#: src/admin/pages/Ads.js:1160
-#: src/admin/pages/Ads.js:1184
+#: src/admin/pages/Ads.js:1150
+#: src/admin/pages/Ads.js:1171
 #: src/admin/pages/Campaigns.js:121
 msgid "— None —"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1201
+#: src/admin/pages/Ads.js:1185
 msgid "Campaign schedules and limits also apply."
 msgstr ""
 
-#: src/admin/pages/Ads.js:1212
+#: src/admin/pages/Ads.js:1196
 msgid "Destination URL"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1225
+#: src/admin/pages/Ads.js:1206
 msgid "Open in a new tab"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1236
+#: src/admin/pages/Ads.js:1214
 msgid "Description (internal)"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1249
+#: src/admin/pages/Ads.js:1227
 msgid "2. Creative"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1255
+#: src/admin/pages/Ads.js:1233
 msgid "Desktop image"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1283
+#: src/admin/pages/Ads.js:1261
 msgid "or image URL"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1297
+#: src/admin/pages/Ads.js:1275
 msgid "Tablet image (optional)"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1313
+#: src/admin/pages/Ads.js:1291
 msgid "Mobile image (optional)"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1331
+#: src/admin/pages/Ads.js:1309
 msgid "Alternative text"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1335
+#: src/admin/pages/Ads.js:1313
 msgid "Describes the image for screen readers."
 msgstr ""
 
-#: src/admin/pages/Ads.js:1351
+#: src/admin/pages/Ads.js:1329
 msgid "Headline"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1363
+#: src/admin/pages/Ads.js:1341
 msgid "Body text"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1374
+#: src/admin/pages/Ads.js:1349
 msgid "Display URL"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1378
+#: src/admin/pages/Ads.js:1353
 msgid "Defaults to the destination domain."
 msgstr ""
 
-#: src/admin/pages/Ads.js:1389
+#: src/admin/pages/Ads.js:1364
 msgid "Call to action"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1393
+#: src/admin/pages/Ads.js:1368
 msgid "Learn more"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1409
+#: src/admin/pages/Ads.js:1384
 msgid "Use {{click_url}} in links to route clicks through tracking. Other links inside the ad are tracked automatically."
 msgstr ""
 
-#: src/admin/pages/Ads.js:1419
+#: src/admin/pages/Ads.js:1394
 msgid "Your account cannot save unfiltered HTML, so scripts and unsafe markup will be removed."
 msgstr ""
 
-#: src/admin/pages/Ads.js:1427
+#: src/admin/pages/Ads.js:1402
 msgid "HTML code"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1441
+#: src/admin/pages/Ads.js:1413
 msgid "Size preset"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1466
+#: src/admin/pages/Ads.js:1435
 msgid "Width (px)"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1479
+#: src/admin/pages/Ads.js:1445
 msgid "Height (px)"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1496
+#: src/admin/pages/Ads.js:1459
 msgid "3. Delivery & schedule"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1503
-#: src/admin/pages/Placements.js:624
+#: src/admin/pages/Ads.js:1463
+#: src/admin/pages/Placements.js:609
 msgid "Priority"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1504
+#: src/admin/pages/Ads.js:1464
 msgid "10 = most important. Used by the \"Highest priority\" and \"Performance\" strategies."
 msgstr ""
 
-#: src/admin/pages/Ads.js:1515
+#: src/admin/pages/Ads.js:1475
 msgid "Weight"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1516
+#: src/admin/pages/Ads.js:1476
 msgid "Relative share in weighted rotation. Weight 20 is shown twice as often as 10."
 msgstr ""
 
-#: src/admin/pages/Ads.js:1532
+#: src/admin/pages/Ads.js:1492
 msgid "Leave empty to start immediately."
 msgstr ""
 
-#: src/admin/pages/Ads.js:1546
+#: src/admin/pages/Ads.js:1506
 #: src/admin/pages/Campaigns.js:168
 msgid "End"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1547
+#: src/admin/pages/Ads.js:1507
 msgid "Leave empty to run until paused."
 msgstr ""
 
-#: src/admin/pages/Ads.js:1564
+#: src/admin/pages/Ads.js:1524
 msgid "Daily impression limit"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1568
-#: src/admin/pages/Ads.js:1591
+#: src/admin/pages/Ads.js:1528
+#: src/admin/pages/Ads.js:1551
 #: src/admin/pages/Campaigns.js:183
 #: src/admin/pages/Campaigns.js:199
 msgid "0 = unlimited"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1587
+#: src/admin/pages/Ads.js:1547
 msgid "Total impression limit"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1609
+#: src/admin/pages/Ads.js:1566
 msgid "Frequency cap (per visitor per day)"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1613
+#: src/admin/pages/Ads.js:1570
 msgid "0 = no cap"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1625
+#: src/admin/pages/Ads.js:1582
 msgid "4. Targeting"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1627
+#: src/admin/pages/Ads.js:1584
 msgid "All rules must match. Leave a rule empty to target everyone. Inside \"Show only on\", matching any one item is enough."
 msgstr ""
 
-#: src/admin/pages/Ads.js:1635
-#: src/admin/pages/Placements.js:877
+#: src/admin/pages/Ads.js:1592
+#: src/admin/pages/Placements.js:853
 msgid "None selected = all devices."
 msgstr ""
 
-#: src/admin/pages/Ads.js:1680
+#: src/admin/pages/Ads.js:1637
 msgid "Visitors"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1685
+#: src/admin/pages/Ads.js:1642
 msgid "Everyone"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1692
+#: src/admin/pages/Ads.js:1646
 msgid "Logged-out visitors only"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1699
+#: src/admin/pages/Ads.js:1653
 msgid "Logged-in users only"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1712
+#: src/admin/pages/Ads.js:1666
 msgid "Show only on"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1716
+#: src/admin/pages/Ads.js:1670
 msgid "Never show on"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1721
+#: src/admin/pages/Ads.js:1675
 msgid "Days of the week"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1725
+#: src/admin/pages/Ads.js:1679
 msgid "None selected = every day."
 msgstr ""
 
-#: src/admin/pages/Ads.js:1752
+#: src/admin/pages/Ads.js:1706
 msgid "Hours of the day (site time)"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1756
+#: src/admin/pages/Ads.js:1710
 msgid "For example 22 → 6 for night-time only."
 msgstr ""
 
-#: src/admin/pages/Ads.js:1771
-#: src/admin/pages/Ads.js:1808
+#: src/admin/pages/Ads.js:1722
+#: src/admin/pages/Ads.js:1759
 msgid "Any"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1843
+#: src/admin/pages/Ads.js:1794
 msgid "Countries"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1844
+#: src/admin/pages/Ads.js:1795
 msgid "Requires \"Geographic targeting\" in Settings and a host or CDN that sends a country header (e.g. Cloudflare). No IP lookups are performed."
 msgstr ""
 
-#: src/admin/pages/Ads.js:1851
+#: src/admin/pages/Ads.js:1802
 msgid "Mode"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1857
+#: src/admin/pages/Ads.js:1808
 msgid "All countries"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1864
+#: src/admin/pages/Ads.js:1815
 msgid "Only these countries"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1871
+#: src/admin/pages/Ads.js:1822
 msgid "All except these"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1889
+#: src/admin/pages/Ads.js:1840
 msgid "Country codes"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1916
+#: src/admin/pages/Ads.js:1867
 msgid "5. Placements"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1919
+#: src/admin/pages/Ads.js:1870
 msgid "No placements yet."
 msgstr ""
 
-#: src/admin/pages/Ads.js:1928
+#: src/admin/pages/Ads.js:1876
 msgid "Create a placement"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1964
+#: src/admin/pages/Ads.js:1912
 msgid "Embed this ad directly with a shortcode"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1971
+#: src/admin/pages/Ads.js:1919
 msgid "or in a theme template"
 msgstr ""
 
-#: src/admin/pages/Ads.js:1980
+#: src/admin/pages/Ads.js:1928
 msgid "Notes (internal)"
 msgstr ""
 
 #. translators: 1: priority, 2: weight
-#: src/admin/pages/Ads.js:2036
+#: src/admin/pages/Ads.js:1981
 #, js-format
 msgid "priority %1$d, weight %2$d"
 msgstr ""
 
-#: src/admin/pages/Ads.js:2048
+#: src/admin/pages/Ads.js:1993
 msgid "always on"
 msgstr ""
 
 #. translators: 1: impressions, 2: clicks
-#: src/admin/pages/Ads.js:2051
+#: src/admin/pages/Ads.js:1996
 #, js-format
 msgid "lifetime %1$s impressions, %2$s clicks"
 msgstr ""
 
-#: src/admin/pages/Ads.js:2112
+#: src/admin/pages/Ads.js:2057
 msgid "Creative"
 msgstr ""
 
@@ -2159,8 +2164,8 @@ msgid "Register advertisers to organise campaigns and share performance reports 
 msgstr ""
 
 #: src/admin/pages/Advertisers.js:409
-#: src/admin/pages/Analytics.js:653
-#: src/admin/pages/Analytics.js:695
+#: src/admin/pages/Analytics.js:644
+#: src/admin/pages/Analytics.js:686
 #: src/admin/pages/Campaigns.js:509
 #: src/admin/pages/Placements.js:161
 msgid "Ads"
@@ -2234,16 +2239,16 @@ msgid "CTR at or above %s"
 msgstr ""
 
 #. translators: %d: impressions
-#: src/admin/pages/Analytics.js:438
+#: src/admin/pages/Analytics.js:441
 #, js-format
 msgid "Ads need at least %d impressions in this period to be ranked."
 msgstr ""
 
-#: src/admin/pages/Analytics.js:455
+#: src/admin/pages/Analytics.js:458
 msgid "Underperforming"
 msgstr ""
 
-#: src/admin/pages/Analytics.js:459
+#: src/admin/pages/Analytics.js:462
 msgid "Optimization →"
 msgstr ""
 
@@ -2253,26 +2258,26 @@ msgstr ""
 msgid "No ad with enough impressions is below the average CTR of %s."
 msgstr ""
 
-#: src/admin/pages/Analytics.js:521
+#: src/admin/pages/Analytics.js:515
 msgid "By period"
 msgstr ""
 
-#: src/admin/pages/Analytics.js:525
+#: src/admin/pages/Analytics.js:519
 msgid "Compare ads"
 msgstr ""
 
 #. translators: %d: count
-#: src/admin/pages/Analytics.js:540
+#: src/admin/pages/Analytics.js:531
 #, js-format
 msgid "%d advertisements with activity"
 msgstr ""
 
-#: src/admin/pages/Analytics.js:590
+#: src/admin/pages/Analytics.js:581
 msgid "Export CSV"
 msgstr ""
 
 #. translators: %s: date
-#: src/admin/pages/Analytics.js:723
+#: src/admin/pages/Analytics.js:714
 #, js-format
 msgid "Week of %s"
 msgstr ""
@@ -2406,225 +2411,225 @@ msgstr ""
 msgid "Shortcode (single ad)"
 msgstr ""
 
-#: src/admin/pages/Docs.js:67
-#: src/admin/pages/Placements.js:574
+#: src/admin/pages/Docs.js:64
+#: src/admin/pages/Placements.js:565
 msgid "PHP template tag"
 msgstr ""
 
-#: src/admin/pages/Docs.js:73
-msgid "In the block editor, insert the \"YourWordpressAd\" block. In classic widget areas, add the \"YourWordpressAd Placement\" widget."
+#: src/admin/pages/Docs.js:70
+msgid "In the block editor, insert the \"YourSiteAds\" block. In classic widget areas, add the \"YourSiteAds Placement\" widget."
 msgstr ""
 
-#: src/admin/pages/Docs.js:79
+#: src/admin/pages/Docs.js:76
 msgid "How ads are chosen"
 msgstr ""
 
-#: src/admin/pages/Docs.js:81
+#: src/admin/pages/Docs.js:78
 msgid "For each view, ads in the placement are filtered by status, campaign, schedule, impression limits, size, device, targeting and frequency cap. The placement's strategy then picks from the eligible ads:"
 msgstr ""
 
-#: src/admin/pages/Docs.js:92
+#: src/admin/pages/Docs.js:89
 msgid "top-priority ads first; weight breaks ties."
 msgstr ""
 
-#: src/admin/pages/Docs.js:102
+#: src/admin/pages/Docs.js:99
 msgid "chance proportional to weight."
 msgstr ""
 
-#: src/admin/pages/Docs.js:112
+#: src/admin/pages/Docs.js:109
 msgid "the least-shown ad today."
 msgstr ""
 
-#: src/admin/pages/Docs.js:119
+#: src/admin/pages/Docs.js:112
 msgid "Random"
 msgstr ""
 
-#: src/admin/pages/Docs.js:121
+#: src/admin/pages/Docs.js:113
 msgid "equal chance."
 msgstr ""
 
-#: src/admin/pages/Docs.js:131
+#: src/admin/pages/Docs.js:120
 msgid "score = weight × expected CTR ÷ placement CTR × priority ÷ 5, with a share of exploration."
 msgstr ""
 
-#: src/admin/pages/Docs.js:138
+#: src/admin/pages/Docs.js:127
 msgid "Use the Delivery simulator on any placement to see the exact probabilities and rejection reasons."
 msgstr ""
 
-#: src/admin/pages/Docs.js:144
+#: src/admin/pages/Docs.js:133
 msgid "Metrics"
 msgstr ""
 
-#: src/admin/pages/Docs.js:148
+#: src/admin/pages/Docs.js:137
 msgid "Impression"
 msgstr ""
 
-#: src/admin/pages/Docs.js:151
+#: src/admin/pages/Docs.js:140
 msgid "an ad was at least 50% visible in the browser (configurable). Bots, duplicate requests and rapid refreshes are ignored."
 msgstr ""
 
-#: src/admin/pages/Docs.js:158
+#: src/admin/pages/Docs.js:147
 msgid "Unique impression"
 msgstr ""
 
-#: src/admin/pages/Docs.js:161
+#: src/admin/pages/Docs.js:150
 msgid "the first impression of an ad by a visitor on a given day."
 msgstr ""
 
-#: src/admin/pages/Docs.js:168
+#: src/admin/pages/Docs.js:156
 msgid "Click"
 msgstr ""
 
-#: src/admin/pages/Docs.js:171
+#: src/admin/pages/Docs.js:157
 msgid "one per displayed ad per visitor; clicks without a matching impression are discarded as invalid."
 msgstr ""
 
-#: src/admin/pages/Docs.js:178
+#: src/admin/pages/Docs.js:164
 msgid "(clicks ÷ impressions) × 100."
 msgstr ""
 
-#: src/admin/pages/Docs.js:185
+#: src/admin/pages/Docs.js:171
 msgid "Statistics are aggregated in the background every five minutes. Dashboards trigger an update when opened."
 msgstr ""
 
-#: src/admin/pages/Docs.js:192
+#: src/admin/pages/Docs.js:177
 msgid "Developer documentation"
 msgstr ""
 
-#: src/admin/pages/Docs.js:201
+#: src/admin/pages/Docs.js:185
 msgid "Configuration guide"
 msgstr ""
 
-#: src/admin/pages/Docs.js:213
+#: src/admin/pages/Docs.js:194
 msgid "Shortcodes, block, widget and template tags"
 msgstr ""
 
-#: src/admin/pages/Docs.js:225
+#: src/admin/pages/Docs.js:206
 msgid "Hooks and filters"
 msgstr ""
 
-#: src/admin/pages/Docs.js:234
+#: src/admin/pages/Docs.js:215
 msgid "REST API"
 msgstr ""
 
-#: src/admin/pages/Docs.js:243
+#: src/admin/pages/Docs.js:224
 msgid "Architecture, database schema and delivery algorithm"
 msgstr ""
 
-#: src/admin/pages/Docs.js:255
+#: src/admin/pages/Docs.js:236
 msgid "Local development, testing and packaging"
 msgstr ""
 
-#: src/admin/pages/Docs.js:264
+#: src/admin/pages/Docs.js:244
 msgid "Caching & performance"
 msgstr ""
 
-#: src/admin/pages/Docs.js:267
+#: src/admin/pages/Docs.js:246
 msgid "In client-side mode (default) the cached HTML contains only an empty slot with the page context. A ~4 KB script fills all slots on the page with one request and reports impressions with sendBeacon. No exclusions are needed in WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache or CDN page caching."
 msgstr ""
 
-#: src/admin/pages/Docs.js:273
+#: src/admin/pages/Docs.js:252
 msgid "If you minify or delay JavaScript, exclude assets/js/front.js from \"delay until interaction\" so ads load promptly."
 msgstr ""
 
 #. translators: 1: impressions, 2: clicks, 3: z-score, 4: days
-#: src/admin/pages/Optimization.js:36
+#: src/admin/pages/Optimization.js:37
 #, js-format
 msgid "Evidence: %1$s impressions, %2$s clicks, z = %3$s over the last %4$d days."
 msgstr ""
 
-#: src/admin/pages/Optimization.js:57
+#: src/admin/pages/Optimization.js:58
 msgid "Apply"
 msgstr ""
 
-#: src/admin/pages/Optimization.js:69
+#: src/admin/pages/Optimization.js:70
 msgid "View ad"
 msgstr ""
 
-#: src/admin/pages/Optimization.js:81
+#: src/admin/pages/Optimization.js:82
 msgid "View placement"
 msgstr ""
 
-#: src/admin/pages/Optimization.js:103
+#: src/admin/pages/Optimization.js:104
 msgid "Change applied. You can revert it from the history below."
 msgstr ""
 
-#: src/admin/pages/Optimization.js:120
+#: src/admin/pages/Optimization.js:121
 msgid "Change reverted."
 msgstr ""
 
-#: src/admin/pages/Optimization.js:142
+#: src/admin/pages/Optimization.js:143
 msgid "Transparent, statistically tested suggestions. Nothing changes unless you apply it, or enable automatic optimization in Settings."
 msgstr ""
 
-#: src/admin/pages/Optimization.js:152
+#: src/admin/pages/Optimization.js:153
 msgid "Re-analyse"
 msgstr ""
 
-#: src/admin/pages/Optimization.js:157
+#: src/admin/pages/Optimization.js:158
 msgid "How it works: within each placement every ad's CTR is compared with the other ads using a two-proportion z-test over the last 30 days. Only differences with at least 95 percent confidence produce a weight recommendation. Weight changes apply to that placement only and can be reverted."
 msgstr ""
 
-#: src/admin/pages/Optimization.js:162
-#: src/admin/pages/Overview.js:279
+#: src/admin/pages/Optimization.js:163
+#: src/admin/pages/Overview.js:270
 msgid "Recommendations"
 msgstr ""
 
-#: src/admin/pages/Optimization.js:175
+#: src/admin/pages/Optimization.js:176
 msgid "No changes recommended"
 msgstr ""
 
-#: src/admin/pages/Optimization.js:180
+#: src/admin/pages/Optimization.js:178
 msgid "Your ads are performing within the expected range, or there is not yet enough data to tell them apart."
 msgstr ""
 
-#: src/admin/pages/Optimization.js:193
+#: src/admin/pages/Optimization.js:191
 msgid "Hide informational notes"
 msgstr ""
 
 #. translators: %d: count
-#: src/admin/pages/Optimization.js:198
+#: src/admin/pages/Optimization.js:196
 #, js-format
 msgid "Show %d informational notes"
 msgstr ""
 
-#: src/admin/pages/Optimization.js:216
+#: src/admin/pages/Optimization.js:214
 msgid "History"
 msgstr ""
 
-#: src/admin/pages/Optimization.js:221
+#: src/admin/pages/Optimization.js:219
 msgid "No optimization changes have been made yet."
 msgstr ""
 
-#: src/admin/pages/Optimization.js:230
+#: src/admin/pages/Optimization.js:228
 msgid "When"
 msgstr ""
 
-#: src/admin/pages/Optimization.js:235
+#: src/admin/pages/Optimization.js:233
 msgid "Change"
 msgstr ""
 
-#: src/admin/pages/Optimization.js:254
+#: src/admin/pages/Optimization.js:252
 msgid "By"
 msgstr ""
 
-#: src/admin/pages/Optimization.js:258
+#: src/admin/pages/Optimization.js:256
 msgid "Automatic"
 msgstr ""
 
-#: src/admin/pages/Optimization.js:266
+#: src/admin/pages/Optimization.js:264
 msgid "State"
 msgstr ""
 
-#: src/admin/pages/Optimization.js:270
+#: src/admin/pages/Optimization.js:268
 msgid "Reverted"
 msgstr ""
 
-#: src/admin/pages/Optimization.js:274
+#: src/admin/pages/Optimization.js:272
 msgid "Applied"
 msgstr ""
 
-#: src/admin/pages/Optimization.js:288
+#: src/admin/pages/Optimization.js:286
 msgid "Revert"
 msgstr ""
 
@@ -2639,84 +2644,84 @@ msgstr ""
 msgid "New placement"
 msgstr ""
 
-#: src/admin/pages/Overview.js:78
-msgid "Welcome to YourWordpressAd"
+#: src/admin/pages/Overview.js:75
+msgid "Welcome to YourSiteAds"
 msgstr ""
 
-#: src/admin/pages/Overview.js:91
+#: src/admin/pages/Overview.js:85
 msgid "1. Create your first advertisement"
 msgstr ""
 
-#: src/admin/pages/Overview.js:102
+#: src/admin/pages/Overview.js:96
 msgid "2. Choose where it appears"
 msgstr ""
 
-#: src/admin/pages/Overview.js:111
+#: src/admin/pages/Overview.js:105
 msgid "Read the quick start guide"
 msgstr ""
 
-#: src/admin/pages/Overview.js:120
-msgid "Create an advertisement, add it to a placement such as \"After content\", and YourWordpressAd will start delivering and measuring it."
+#: src/admin/pages/Overview.js:114
+msgid "Create an advertisement, add it to a placement such as \"After content\", and YourSiteAds will start delivering and measuring it."
 msgstr ""
 
-#: src/admin/pages/Overview.js:130
+#: src/admin/pages/Overview.js:124
 msgid "Impressions (30 days)"
 msgstr ""
 
 #. translators: %s: number
 #. translators: %s: percent
-#: src/admin/pages/Overview.js:137
-#: src/admin/pages/Overview.js:149
-#: src/admin/pages/Overview.js:168
+#: src/admin/pages/Overview.js:131
+#: src/admin/pages/Overview.js:143
+#: src/admin/pages/Overview.js:162
 #, js-format
 msgid "Today: %s"
 msgstr ""
 
-#: src/admin/pages/Overview.js:145
+#: src/admin/pages/Overview.js:139
 msgid "Clicks (30 days)"
 msgstr ""
 
-#: src/admin/pages/Overview.js:158
+#: src/admin/pages/Overview.js:152
 msgid "CTR (30 days)"
 msgstr ""
 
-#: src/admin/pages/Overview.js:176
+#: src/admin/pages/Overview.js:170
 msgid "Active advertisements"
 msgstr ""
 
 #. translators: 1: total ads, 2: placements
-#: src/admin/pages/Overview.js:179
+#: src/admin/pages/Overview.js:173
 #, js-format
 msgid "%1$s total · %2$s placements"
 msgstr ""
 
-#: src/admin/pages/Overview.js:194
+#: src/admin/pages/Overview.js:188
 msgid "Open analytics →"
 msgstr ""
 
 #. translators: %d: events
-#: src/admin/pages/Overview.js:202
+#: src/admin/pages/Overview.js:196
 #, js-format
 msgid "%d recent events are still being processed."
 msgstr ""
 
-#: src/admin/pages/Overview.js:222
+#: src/admin/pages/Overview.js:215
 msgid "Top advertisements"
 msgstr ""
 
-#: src/admin/pages/Overview.js:230
+#: src/admin/pages/Overview.js:221
 msgid "No impressions recorded in the last 30 days."
 msgstr ""
 
-#: src/admin/pages/Overview.js:258
+#: src/admin/pages/Overview.js:249
 msgid "Impr."
 msgstr ""
 
-#: src/admin/pages/Overview.js:282
+#: src/admin/pages/Overview.js:273
 msgid "All recommendations →"
 msgstr ""
 
-#: src/admin/pages/Overview.js:292
+#: src/admin/pages/Overview.js:283
 msgid "Nothing to act on right now. Recommendations appear once ads have collected enough impressions."
 msgstr ""
 
@@ -2756,7 +2761,7 @@ msgid "after paragraph %d"
 msgstr ""
 
 #: src/admin/pages/Placements.js:159
-#: src/admin/pages/Placements.js:759
+#: src/admin/pages/Placements.js:738
 msgid "Strategy"
 msgstr ""
 
@@ -2812,206 +2817,206 @@ msgstr ""
 msgid "Posts with fewer paragraphs will not show this placement."
 msgstr ""
 
-#: src/admin/pages/Placements.js:452
+#: src/admin/pages/Placements.js:449
 msgid "None selected = posts and pages (see Settings)."
 msgstr ""
 
-#: src/admin/pages/Placements.js:482
+#: src/admin/pages/Placements.js:479
 msgid "Only on single posts/pages (not in archive lists)"
 msgstr ""
 
-#: src/admin/pages/Placements.js:502
+#: src/admin/pages/Placements.js:499
 msgid "First sidebar on the page"
 msgstr ""
 
-#: src/admin/pages/Placements.js:519
-msgid "Your theme has no classic sidebars. Use the YourWordpressAd block instead."
+#: src/admin/pages/Placements.js:516
+msgid "Your theme has no classic sidebars. Use the YourSiteAds block instead."
 msgstr ""
 
-#: src/admin/pages/Placements.js:528
+#: src/admin/pages/Placements.js:525
 msgid "Position"
 msgstr ""
 
-#: src/admin/pages/Placements.js:536
+#: src/admin/pages/Placements.js:530
 msgid "Top of sidebar"
 msgstr ""
 
-#: src/admin/pages/Placements.js:543
+#: src/admin/pages/Placements.js:537
 msgid "Bottom of sidebar"
 msgstr ""
 
-#: src/admin/pages/Placements.js:558
+#: src/admin/pages/Placements.js:552
 msgid "Shown right after the opening <body> tag. Requires a theme that calls wp_body_open() (all modern themes do)."
 msgstr ""
 
-#: src/admin/pages/Placements.js:567
+#: src/admin/pages/Placements.js:561
 msgid "Shortcode"
 msgstr ""
 
-#: src/admin/pages/Placements.js:581
-msgid "You can also insert the \"YourWordpressAd\" block in the editor or the \"YourWordpressAd Placement\" widget."
+#: src/admin/pages/Placements.js:572
+msgid "You can also insert the \"YourSiteAds\" block in the editor or the \"YourSiteAds Placement\" widget."
 msgstr ""
 
-#: src/admin/pages/Placements.js:591
+#: src/admin/pages/Placements.js:582
 msgid "Ads in this placement"
 msgstr ""
 
-#: src/admin/pages/Placements.js:601
+#: src/admin/pages/Placements.js:589
 msgid "No ads assigned yet. Add ads below."
 msgstr ""
 
-#: src/admin/pages/Placements.js:629
+#: src/admin/pages/Placements.js:614
 msgid "Weight here"
 msgstr ""
 
-#: src/admin/pages/Placements.js:638
+#: src/admin/pages/Placements.js:620
 msgid "Weight override"
 msgstr ""
 
-#: src/admin/pages/Placements.js:701
+#: src/admin/pages/Placements.js:680
 msgid "Add advertisement"
 msgstr ""
 
-#: src/admin/pages/Placements.js:709
+#: src/admin/pages/Placements.js:688
 msgid "— Choose an ad —"
 msgstr ""
 
-#: src/admin/pages/Placements.js:747
+#: src/admin/pages/Placements.js:726
 msgid "Add"
 msgstr ""
 
-#: src/admin/pages/Placements.js:751
+#: src/admin/pages/Placements.js:730
 msgid "\"Weight here\" overrides the ad's own weight in this placement only. Leave empty to use the ad's weight."
 msgstr ""
 
-#: src/admin/pages/Placements.js:758
+#: src/admin/pages/Placements.js:737
 #: src/admin/pages/Settings.js:92
 msgid "Delivery"
 msgstr ""
 
-#: src/admin/pages/Placements.js:790
+#: src/admin/pages/Placements.js:769
 msgid "Exploration share and minimum data are configured in Settings → Optimization."
 msgstr ""
 
-#: src/admin/pages/Placements.js:798
+#: src/admin/pages/Placements.js:777
 msgid "Ads shown at once"
 msgstr ""
 
-#: src/admin/pages/Placements.js:811
+#: src/admin/pages/Placements.js:790
 msgid "Alignment"
 msgstr ""
 
-#: src/admin/pages/Placements.js:816
+#: src/admin/pages/Placements.js:795
 msgid "Center"
 msgstr ""
 
-#: src/admin/pages/Placements.js:823
+#: src/admin/pages/Placements.js:799
 msgid "Left"
 msgstr ""
 
-#: src/admin/pages/Placements.js:827
+#: src/admin/pages/Placements.js:803
 msgid "Right"
 msgstr ""
 
-#: src/admin/pages/Placements.js:831
+#: src/admin/pages/Placements.js:807
 msgid "None"
 msgstr ""
 
-#: src/admin/pages/Placements.js:844
+#: src/admin/pages/Placements.js:820
 msgid "Maximum ad width (px)"
 msgstr ""
 
-#: src/admin/pages/Placements.js:848
+#: src/admin/pages/Placements.js:824
 msgid "0 = any. Wider fixed-size ads are skipped here."
 msgstr ""
 
-#: src/admin/pages/Placements.js:861
+#: src/admin/pages/Placements.js:837
 msgid "Maximum ad height (px)"
 msgstr ""
 
-#: src/admin/pages/Placements.js:865
+#: src/admin/pages/Placements.js:841
 msgid "0 = any."
 msgstr ""
 
-#: src/admin/pages/Placements.js:876
+#: src/admin/pages/Placements.js:852
 msgid "Show on devices"
 msgstr ""
 
-#: src/admin/pages/Placements.js:920
+#: src/admin/pages/Placements.js:896
 msgid "Extra CSS class"
 msgstr ""
 
-#: src/admin/pages/Placements.js:931
+#: src/admin/pages/Placements.js:904
 msgid "Placement active"
 msgstr ""
 
-#: src/admin/pages/Placements.js:954
-#: src/admin/pages/Placements.js:1002
+#: src/admin/pages/Placements.js:927
+#: src/admin/pages/Placements.js:972
 msgid "Delivery simulator"
 msgstr ""
 
-#: src/admin/pages/Placements.js:960
+#: src/admin/pages/Placements.js:930
 msgid "Save the placement to simulate which ads would be shown."
 msgstr ""
 
-#: src/admin/pages/Placements.js:1006
+#: src/admin/pages/Placements.js:976
 msgid "See exactly which saved ads are eligible for a visitor and how likely each one is to be shown."
 msgstr ""
 
-#: src/admin/pages/Placements.js:1033
+#: src/admin/pages/Placements.js:1003
 msgid "Country code"
 msgstr ""
 
-#: src/admin/pages/Placements.js:1044
+#: src/admin/pages/Placements.js:1014
 msgid "Logged-in visitor"
 msgstr ""
 
-#: src/admin/pages/Placements.js:1056
+#: src/admin/pages/Placements.js:1026
 msgid "Viewing post/page"
 msgstr ""
 
-#: src/admin/pages/Placements.js:1064
+#: src/admin/pages/Placements.js:1034
 msgid "Date and time (site time)"
 msgstr ""
 
-#: src/admin/pages/Placements.js:1065
+#: src/admin/pages/Placements.js:1035
 msgid "Empty = now"
 msgstr ""
 
-#: src/admin/pages/Placements.js:1071
+#: src/admin/pages/Placements.js:1041
 msgid "Run simulation"
 msgstr ""
 
 #. translators: %d: count
-#: src/admin/pages/Placements.js:1079
+#: src/admin/pages/Placements.js:1049
 #, js-format
 msgid "%d ad(s) per view"
 msgstr ""
 
-#: src/admin/pages/Placements.js:1094
+#: src/admin/pages/Placements.js:1064
 msgid "No ads in this placement."
 msgstr ""
 
 #. translators: 1: weight, 2: priority
-#: src/admin/pages/Placements.js:1123
+#: src/admin/pages/Placements.js:1093
 #, js-format
 msgid "weight %1$s, priority %2$d"
 msgstr ""
 
 #. translators: %s: factor
-#: src/admin/pages/Placements.js:1132
+#: src/admin/pages/Placements.js:1102
 #, js-format
 msgid "pacing ×%s"
 msgstr ""
 
 #. translators: %s: CTR
-#: src/admin/pages/Placements.js:1141
+#: src/admin/pages/Placements.js:1111
 #, js-format
 msgid "expected CTR %s"
 msgstr ""
 
 #. translators: %s: number
-#: src/admin/pages/Placements.js:1149
+#: src/admin/pages/Placements.js:1119
 #, js-format
 msgid "%s today"
 msgstr ""
@@ -3029,7 +3034,7 @@ msgid "Report on"
 msgstr ""
 
 #: src/admin/pages/Reports.js:116
-#: src/admin/pages/Reports.js:221
+#: src/admin/pages/Reports.js:219
 msgid "Subject"
 msgstr ""
 
@@ -3049,31 +3054,31 @@ msgstr ""
 msgid "compared with"
 msgstr ""
 
-#: src/admin/pages/Reports.js:181
+#: src/admin/pages/Reports.js:180
 msgid "Share this report"
 msgstr ""
 
-#: src/admin/pages/Reports.js:193
+#: src/admin/pages/Reports.js:191
 msgid "All share links"
 msgstr ""
 
-#: src/admin/pages/Reports.js:201
+#: src/admin/pages/Reports.js:199
 msgid "Refresh"
 msgstr ""
 
-#: src/admin/pages/Reports.js:212
+#: src/admin/pages/Reports.js:210
 msgid "No share links have been created."
 msgstr ""
 
-#: src/admin/pages/Reports.js:233
+#: src/admin/pages/Reports.js:231
 msgid "Label"
 msgstr ""
 
-#: src/admin/pages/Reports.js:268
+#: src/admin/pages/Reports.js:266
 msgid "Last viewed"
 msgstr ""
 
-#: src/admin/pages/Reports.js:283
+#: src/admin/pages/Reports.js:281
 msgid "CTR = clicks ÷ impressions × 100."
 msgstr ""
 
@@ -3082,7 +3087,7 @@ msgid "Settings saved."
 msgstr ""
 
 #: src/admin/pages/Settings.js:87
-#: src/admin/pages/Settings.js:592
+#: src/admin/pages/Settings.js:573
 msgid "Save settings"
 msgstr ""
 
@@ -3134,220 +3139,220 @@ msgstr ""
 msgid "Mobile below (px)"
 msgstr ""
 
-#: src/admin/pages/Settings.js:211
+#: src/admin/pages/Settings.js:208
 msgid "Tablet below (px)"
 msgstr ""
 
-#: src/admin/pages/Settings.js:221
+#: src/admin/pages/Settings.js:215
 msgid "Default post types for content placements"
 msgstr ""
 
-#: src/admin/pages/Settings.js:243
+#: src/admin/pages/Settings.js:237
 msgid "Tracking & fraud protection"
 msgstr ""
 
-#: src/admin/pages/Settings.js:249
+#: src/admin/pages/Settings.js:240
 msgid "Count only viewable impressions (at least 50% visible)"
 msgstr ""
 
-#: src/admin/pages/Settings.js:260
+#: src/admin/pages/Settings.js:251
 msgid "Filter bots, crawlers and automated browsers"
 msgstr ""
 
-#: src/admin/pages/Settings.js:271
+#: src/admin/pages/Settings.js:262
 msgid "Exclude logged-in ad managers from statistics"
 msgstr ""
 
-#: src/admin/pages/Settings.js:283
+#: src/admin/pages/Settings.js:274
 msgid "Ignore repeat impressions of the same ad by the same visitor within (seconds)"
 msgstr ""
 
-#: src/admin/pages/Settings.js:287
+#: src/admin/pages/Settings.js:278
 msgid "Prevents inflated counts from rapid page refreshes. 0 = off."
 msgstr ""
 
-#: src/admin/pages/Settings.js:298
+#: src/admin/pages/Settings.js:289
 msgid "Max impressions per visitor per minute"
 msgstr ""
 
-#: src/admin/pages/Settings.js:308
+#: src/admin/pages/Settings.js:299
 msgid "Max clicks per visitor per hour"
 msgstr ""
 
-#: src/admin/pages/Settings.js:318
+#: src/admin/pages/Settings.js:309
 msgid "Visitor IP source"
 msgstr ""
 
-#: src/admin/pages/Settings.js:319
+#: src/admin/pages/Settings.js:310
 msgid "Only change this if your site is behind a proxy or CDN. The IP is never stored. It only feeds a daily-rotating anonymous hash."
 msgstr ""
 
-#: src/admin/pages/Settings.js:327
+#: src/admin/pages/Settings.js:318
 msgid "Direct connection (REMOTE_ADDR)"
 msgstr ""
 
-#: src/admin/pages/Settings.js:352
+#: src/admin/pages/Settings.js:342
 msgid "Privacy & data retention"
 msgstr ""
 
-#: src/admin/pages/Settings.js:358
-msgid "YourWordpressAd never stores IP addresses, user agents, precise locations or personal data about visitors. Unique visitors are counted with a salted hash that rotates daily."
+#: src/admin/pages/Settings.js:344
+msgid "YourSiteAds never stores IP addresses, user agents, precise locations or personal data about visitors. Unique visitors are counted with a salted hash that rotates daily."
 msgstr ""
 
-#: src/admin/pages/Settings.js:364
+#: src/admin/pages/Settings.js:350
 msgid "Do not track visitors who send Do Not Track or Global Privacy Control"
 msgstr ""
 
-#: src/admin/pages/Settings.js:373
+#: src/admin/pages/Settings.js:359
 msgid "Geographic targeting (uses country headers from your host or CDN; no IP lookups)"
 msgstr ""
 
-#: src/admin/pages/Settings.js:385
+#: src/admin/pages/Settings.js:371
 msgid "Keep raw events for (days)"
 msgstr ""
 
-#: src/admin/pages/Settings.js:389
+#: src/admin/pages/Settings.js:375
 msgid "Raw events are only needed for duplicate protection and re-aggregation. Daily statistics are kept separately."
 msgstr ""
 
-#: src/admin/pages/Settings.js:399
+#: src/admin/pages/Settings.js:385
 msgid "Keep daily statistics for (days)"
 msgstr ""
 
-#: src/admin/pages/Settings.js:403
+#: src/admin/pages/Settings.js:389
 msgid "0 = keep forever."
 msgstr ""
 
-#: src/admin/pages/Settings.js:410
+#: src/admin/pages/Settings.js:396
 msgid "Default share link lifetime (days)"
 msgstr ""
 
-#: src/admin/pages/Settings.js:419
-msgid "Delete all YourWordpressAd data when the plugin is uninstalled"
+#: src/admin/pages/Settings.js:405
+msgid "Delete all YourSiteAds data when the plugin is uninstalled"
 msgstr ""
 
-#: src/admin/pages/Settings.js:433
+#: src/admin/pages/Settings.js:419
 msgid "Automatic optimization: apply weight recommendations once a day"
 msgstr ""
 
-#: src/admin/pages/Settings.js:437
+#: src/admin/pages/Settings.js:423
 msgid "Every automatic change is logged on the Optimization page and can be reverted. Pausing ads and changing strategies are never automatic."
 msgstr ""
 
-#: src/admin/pages/Settings.js:449
+#: src/admin/pages/Settings.js:435
 msgid "Minimum impressions before judging an ad"
 msgstr ""
 
-#: src/admin/pages/Settings.js:458
+#: src/admin/pages/Settings.js:444
 msgid "Weight adjustment step (%)"
 msgstr ""
 
-#: src/admin/pages/Settings.js:471
+#: src/admin/pages/Settings.js:457
 msgid "Exploration share for the performance strategy (%)"
 msgstr ""
 
-#: src/admin/pages/Settings.js:475
+#: src/admin/pages/Settings.js:461
 msgid "Share of views spread evenly so new and weaker ads keep being tested."
 msgstr ""
 
-#: src/admin/pages/Settings.js:490
+#: src/admin/pages/Settings.js:475
 msgid "System status & tools"
 msgstr ""
 
-#: src/admin/pages/Settings.js:504
+#: src/admin/pages/Settings.js:488
 msgid "Next background aggregation"
 msgstr ""
 
-#: src/admin/pages/Settings.js:519
+#: src/admin/pages/Settings.js:503
 msgid "Not scheduled"
 msgstr ""
 
-#: src/admin/pages/Settings.js:522
+#: src/admin/pages/Settings.js:506
 msgid "Persistent object cache"
 msgstr ""
 
-#: src/admin/pages/Settings.js:529
+#: src/admin/pages/Settings.js:513
 msgid "Yes"
 msgstr ""
 
-#: src/admin/pages/Settings.js:530
+#: src/admin/pages/Settings.js:514
 msgid "No (transients are used)"
 msgstr ""
 
-#: src/admin/pages/Settings.js:539
-msgid "WP-Cron is disabled. Make sure a system cron runs wp-cron.php, or run \"wp ywa aggregate\" every few minutes."
+#: src/admin/pages/Settings.js:523
+msgid "WP-Cron is disabled. Make sure a system cron runs wp-cron.php, or run \"wp yoursiteads aggregate\" every few minutes."
 msgstr ""
 
-#: src/admin/pages/Settings.js:551
+#: src/admin/pages/Settings.js:535
 msgid "Aggregate statistics now"
 msgstr ""
 
-#: src/admin/pages/Settings.js:561
+#: src/admin/pages/Settings.js:542
 msgid "Apply retention policy now"
 msgstr ""
 
-#: src/admin/pages/Settings.js:571
+#: src/admin/pages/Settings.js:552
 msgid "Clear delivery cache"
 msgstr ""
 
 #. translators: %s: plugin name
-#: src/admin/pages/Settings.js:576
+#: src/admin/pages/Settings.js:557
 #, js-format
 msgid "If you use a page cache, %s works without exclusions in client-side mode."
 msgstr ""
 
-#: src/block/index.js:39
+#: src/block/index.js:55
 msgid "— Select a placement —"
 msgstr ""
 
-#: src/block/index.js:46
+#: src/block/index.js:62
 msgid "— Select an advertisement —"
 msgstr ""
 
-#: src/block/index.js:59
+#: src/block/index.js:75
 msgid "Show"
 msgstr ""
 
-#: src/block/index.js:64
+#: src/block/index.js:80
 msgid "A placement (rotating ads)"
 msgstr ""
 
-#: src/block/index.js:71
+#: src/block/index.js:87
 msgid "A single advertisement"
 msgstr ""
 
-#: src/block/index.js:110
+#: src/block/index.js:123
 msgid "Choose what to display."
 msgstr ""
 
 #. translators: %s: placement name
-#: src/block/index.js:114
+#: src/block/index.js:127
 #, js-format
 msgid "Placement: %s"
 msgstr ""
 
 #. translators: %s: ad title
-#: src/block/index.js:120
+#: src/block/index.js:133
 #, js-format
 msgid "Advertisement: %s"
 msgstr ""
 
-#: src/block/index.js:129
+#: src/block/index.js:142
 msgid "Advertisement settings"
 msgstr ""
 
-#: src/block/index.js:146
+#: src/block/index.js:159
 msgid "Ads are selected live for each visitor on the published page."
 msgstr ""
 
 #: src/block/block.json
 msgctxt "block title"
-msgid "YourWordpressAd"
+msgid "YourSiteAds"
 msgstr ""
 
 #: src/block/block.json
 msgctxt "block description"
-msgid "Display advertisements from a YourWordpressAd placement, or a single advertisement."
+msgid "Display advertisements from a YourSiteAds placement, or a single advertisement."
 msgstr ""
 
 #: src/block/block.json

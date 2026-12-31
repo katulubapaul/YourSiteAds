@@ -2,10 +2,10 @@
 /**
  * Uniform random rotation.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Delivery\Strategies;
+namespace YourSiteAds\Delivery\Strategies;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,11 +19,11 @@ class RandomStrategy extends AbstractStrategy {
 	}
 
 	public function label(): string {
-		return __( 'Random rotation', 'yourwordpressad' );
+		return __( 'Random rotation', 'yoursiteads' );
 	}
 
 	public function description(): string {
-		return __( 'Every eligible ad has the same chance of being shown. Weights and priorities are ignored.', 'yourwordpressad' );
+		return __( 'Every eligible ad has the same chance of being shown. Weights and priorities are ignored.', 'yoursiteads' );
 	}
 
 	protected function score( array $candidate ): float {

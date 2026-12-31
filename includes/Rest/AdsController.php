@@ -1,19 +1,19 @@
 <?php
 /**
- * /ywa/v1/ads
+ * /yoursiteads/v1/ads
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Rest;
+namespace YourSiteAds\Rest;
 
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
-use YourWordpressAd\Ads\AdRenderer;
-use YourWordpressAd\Ads\AdRepository;
-use YourWordpressAd\Ads\AdService;
+use YourSiteAds\Ads\AdRenderer;
+use YourSiteAds\Ads\AdRepository;
+use YourSiteAds\Ads\AdService;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -167,7 +167,7 @@ class AdsController extends BaseController {
 		);
 		$result = $this->repo->query( $args );
 		foreach ( $result['items'] as &$ad ) {
-			$ad['ctr'] = \YourWordpressAd\Analytics\Metrics::ctr( $ad['total_clicks'], $ad['total_impressions'] );
+			$ad['ctr'] = \YourSiteAds\Analytics\Metrics::ctr( $ad['total_clicks'], $ad['total_impressions'] );
 			unset( $ad['html'] );
 		}
 		unset( $ad );
@@ -182,9 +182,9 @@ class AdsController extends BaseController {
 	public function show( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$ad = $this->service->get( (int) $request['id'] );
 		if ( ! $ad ) {
-			return new WP_Error( 'ywa_not_found', __( 'Advertisement not found.', 'yourwordpressad' ), array( 'status' => 404 ) );
+			return new WP_Error( 'yoursiteads_not_found', __( 'Advertisement not found.', 'yoursiteads' ), array( 'status' => 404 ) );
 		}
-		$ad['ctr'] = \YourWordpressAd\Analytics\Metrics::ctr( $ad['total_clicks'], $ad['total_impressions'] );
+		$ad['ctr'] = \YourSiteAds\Analytics\Metrics::ctr( $ad['total_clicks'], $ad['total_impressions'] );
 		return new WP_REST_Response( $ad );
 	}
 
@@ -215,7 +215,7 @@ class AdsController extends BaseController {
 	 */
 	public function destroy( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		if ( ! $this->service->delete( (int) $request['id'] ) ) {
-			return new WP_Error( 'ywa_not_found', __( 'Advertisement not found.', 'yourwordpressad' ), array( 'status' => 404 ) );
+			return new WP_Error( 'yoursiteads_not_found', __( 'Advertisement not found.', 'yoursiteads' ), array( 'status' => 404 ) );
 		}
 		return new WP_REST_Response(
 			array(
@@ -283,7 +283,7 @@ class AdsController extends BaseController {
 	public function preview( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$body           = $this->body( $request );
 		$body['status'] = 'draft';
-		$body['title']  = '' !== trim( (string) ( $body['title'] ?? '' ) ) ? $body['title'] : __( 'Preview', 'yourwordpressad' );
+		$body['title']  = '' !== trim( (string) ( $body['title'] ?? '' ) ) ? $body['title'] : __( 'Preview', 'yoursiteads' );
 		unset( $body['campaign_id'], $body['advertiser_id'], $body['placement_ids'] );
 		$data = $this->service->validate( $body, null );
 		if ( is_wp_error( $data ) ) {

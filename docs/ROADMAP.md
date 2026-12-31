@@ -16,15 +16,15 @@
 
 ## Next
 
-- Advertiser portal: read-only dashboard for WordPress users linked through `ywa_advertisers.user_id`.
+- Advertiser portal: read-only dashboard for WordPress users linked through `yoursiteads_advertisers.user_id`.
 - Image A/B variants inside one ad.
 - Click heatmap per placement.
 - Import/export of ads and placements (JSON).
 
 ## Later (architecture is ready, not implemented)
 
-- Budgets and CPC/CPM billing, built on the `ywa_event_recorded` action and the campaign `meta` column.
+- Budgets and CPC/CPM billing, built on the `yoursiteads_event_recorded` action and the campaign `meta` column.
 - Self-service ad submission with moderation.
 - Multi-site dashboards that aggregate per-site statistics tables.
 - External ad network fallback, as a custom ad type.
-- AI-assisted recommendations, through the `ywa_optimization_rules` filter.
+- AI-assisted recommendations, through the `yoursiteads_optimization_rules` filter.

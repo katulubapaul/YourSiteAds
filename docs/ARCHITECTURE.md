@@ -3,7 +3,7 @@
 ## 1. Module map
 
 ```
-yourwordpressad.php         bootstrap: constants, autoloader, activation hooks
+yoursiteads.php         bootstrap: constants, autoloader, activation hooks
 includes/
   Core/          Plugin (service wiring), Installer (activation + upgrades), Capabilities, Cron, Clock, Autoloader
   Database/      Schema (dbDelta), Tables (names), Repository (whitelisted CRUD base)
@@ -26,29 +26,29 @@ includes/
   Rest/          one controller per resource + PublicController (serve/track/click)
   Admin/         Menu and asset loading for the React admin app
   Frontend/      Assets (lazy front-end script)
-  Cli/           `wp ywa` commands (aggregate, seed demo data, stats)
+  Cli/           `wp yoursiteads` commands (aggregate, seed demo data, stats)
 src/             React admin app, Gutenberg block, front-end script (built to build/)
 ```
 
 Every class is constructed once in `Core\Plugin` and receives its dependencies through the
-constructor. There is no global service locator except `ywa()` (returns the Plugin instance),
+constructor. There is no global service locator except `yoursiteads()` (returns the Plugin instance),
 which exists for template functions and third-party code.
 
 ## 2. Request flows
 
 ### 2.1 Page render (client mode, default, cache-safe)
 1. A placement location, shortcode, block, widget or template function asks `SlotRenderer` for a slot.
-2. `SlotRenderer` prints `<div class="ywa-slot" data-ywa-placement="12" data-ywa-ctx="…">`.
+2. `SlotRenderer` prints `<div class="ysa-slot" data-ysa-placement="12" data-ysa-ctx="…">`.
    `ctx` holds only **page** context: post ID, post type, term IDs and home flag. These values are the
    same for every visitor, so a cached copy of the page stays correct.
-3. `ywa-front.js` collects all slots and sends **one** `POST /ywa/v1/serve` with the slots, the
+3. `ysa-front.js` collects all slots and sends **one** `POST /yoursiteads/v1/serve` with the slots, the
    viewport-derived device and the already-shown ad IDs.
 4. The server adds **visitor** context (logged-in state from the auth cookie, country header,
    frequency-cap cookie), runs the engine per slot without repeating ads across slots, and returns HTML
    plus a signed token per ad.
 5. When an ad is at least 50% visible (IntersectionObserver), the script batches impression events
-   to `POST /ywa/v1/track` with `navigator.sendBeacon`.
-6. Ad links point to `GET /ywa/v1/click/{token}`. That endpoint validates the token, records the click
+   to `POST /yoursiteads/v1/track` with `navigator.sendBeacon`.
+6. Ad links point to `GET /yoursiteads/v1/click/{token}`. That endpoint validates the token, records the click
    and issues a 302 to the ad's **stored** destination, so it cannot be used as an open redirect.
 
 ### 2.2 Server mode
@@ -57,19 +57,19 @@ user-agent. Use this mode only on sites without full-page caching.
 
 ## 3. Database schema
 
-All tables use the `{$wpdb->prefix}ywa_` prefix, `utf8mb4` and InnoDB.
+All tables use the `{$wpdb->prefix}yoursiteads_` prefix, `utf8mb4` and InnoDB.
 
 | Table | Purpose | Key indexes |
 |---|---|---|
-| `ywa_ads` | advertisements | `status`, `campaign_id`, `advertiser_id` |
-| `ywa_campaigns` | campaigns | `status`, `advertiser_id` |
-| `ywa_advertisers` | advertisers | `status`, `user_id` |
-| `ywa_placements` | placements | unique `slug`, `location` |
-| `ywa_placement_ads` | placement ↔ ad pool | PK (`placement_id`,`ad_id`), `ad_id` |
-| `ywa_events` | raw impressions and clicks (append-only, pruned) | unique `dedupe_key`, (`visitor_hash`,`ad_id`,`created_at`), `created_at` |
-| `ywa_stats_daily` | aggregated metrics | PK (`stat_date`,`ad_id`,`placement_id`,`device`), (`ad_id`,`stat_date`), (`placement_id`,`stat_date`) |
-| `ywa_share_links` | report share links (hash only) | unique `token_hash` |
-| `ywa_optimization_log` | audited optimization changes | `ad_id`, `created_at` |
+| `yoursiteads_ads` | advertisements | `status`, `campaign_id`, `advertiser_id` |
+| `yoursiteads_campaigns` | campaigns | `status`, `advertiser_id` |
+| `yoursiteads_advertisers` | advertisers | `status`, `user_id` |
+| `yoursiteads_placements` | placements | unique `slug`, `location` |
+| `yoursiteads_placement_ads` | placement ↔ ad pool | PK (`placement_id`,`ad_id`), `ad_id` |
+| `yoursiteads_events` | raw impressions and clicks (append-only, pruned) | unique `dedupe_key`, (`visitor_hash`,`ad_id`,`created_at`), `created_at` |
+| `yoursiteads_stats_daily` | aggregated metrics | PK (`stat_date`,`ad_id`,`placement_id`,`device`), (`ad_id`,`stat_date`), (`placement_id`,`stat_date`) |
+| `yoursiteads_share_links` | report share links (hash only) | unique `token_hash` |
+| `yoursiteads_optimization_log` | audited optimization changes | `ad_id`, `created_at` |
 
 Columns are defined in `includes/Database/Schema.php`. Each entity table has a `meta` JSON column
 so extensions can store data without schema changes.
@@ -82,16 +82,16 @@ day and the previous salt is discarded, so a hash cannot be linked across days o
 a no-op at the database level (`INSERT IGNORE`).
 
 ### Aggregation
-Every 5 minutes (WP-Cron, or `wp ywa aggregate`), `Aggregator` runs, holding a lock:
+Every 5 minutes (WP-Cron, or `wp yoursiteads aggregate`), `Aggregator` runs, holding a lock:
 ```sql
-INSERT INTO ywa_stats_daily (stat_date, ad_id, placement_id, device, impressions, unique_impressions, clicks)
+INSERT INTO yoursiteads_stats_daily (stat_date, ad_id, placement_id, device, impressions, unique_impressions, clicks)
 SELECT DATE(created_at), ad_id, placement_id, device, SUM(type=1), SUM(type=1 AND is_unique), SUM(type=2)
-FROM ywa_events WHERE id > :last AND id <= :max GROUP BY 1,2,3,4
+FROM yoursiteads_events WHERE id > :last AND id <= :max GROUP BY 1,2,3,4
 ON DUPLICATE KEY UPDATE impressions = impressions + VALUES(impressions), …
 ```
-The high-water mark (`ywa_last_aggregated_event`) advances in the same transaction, so each event is counted exactly once. Only events at least 10 seconds old are picked up, so rows with lower auto-increment IDs that are still being committed are never skipped. Type 3 (invalid clicks) is kept for auditing but never aggregated.
-Ad lifetime counters (`ywa_ads.total_impressions/total_clicks`) and the delivery counter cache are
-refreshed in the same run. Dashboards read only `ywa_stats_daily`. Before reading, they trigger an
+The high-water mark (`yoursiteads_last_aggregated_event`) advances in the same transaction, so each event is counted exactly once. Only events at least 10 seconds old are picked up, so rows with lower auto-increment IDs that are still being committed are never skipped. Type 3 (invalid clicks) is kept for auditing but never aggregated.
+Ad lifetime counters (`yoursiteads_ads.total_impressions/total_clicks`) and the delivery counter cache are
+refreshed in the same run. Dashboards read only `yoursiteads_stats_daily`. Before reading, they trigger an
 incremental aggregation, which is cheap because it only touches new rows.
 
 ## 4. Delivery algorithm
@@ -127,8 +127,8 @@ Smoothed CTR uses a Bayesian prior: `(clicks + m·p) / (impressions + m)`, where
 over 30 days and `m = 100`. New ads therefore start at the average instead of 0 or 100%.
 
 Every decision can be explained: `Engine::explain()` returns each candidate with its rejection reason or
-its score and probability. The admin *Delivery simulator* uses it. The `ywa_candidate_weight`,
-`ywa_eligible_ads` and `ywa_selected_ads` filters allow customisation.
+its score and probability. The admin *Delivery simulator* uses it. The `yoursiteads_candidate_weight`,
+`yoursiteads_eligible_ads` and `yoursiteads_selected_ads` filters allow customisation.
 
 This is an original, documented algorithm. It does not reproduce any proprietary ad-network system.
 
@@ -143,7 +143,7 @@ This is an original, documented algorithm. It does not reproduce any proprietary
 - Users who can manage ads are excluded by default.
 
 ## 6. Security
-- Custom capabilities `ywa_manage_ads` and `ywa_view_reports` are granted to administrators on activation.
+- Custom capabilities `yoursiteads_manage_ads` and `yoursiteads_view_reports` are granted to administrators on activation.
 - All admin REST routes require them in `permission_callback`. WordPress REST nonces handle CSRF for cookie auth.
 - Input is validated in the services (`sanitize_*`, `esc_url_raw`, enums, ranges). HTML creatives require
   `unfiltered_html`, otherwise they are filtered with `wp_kses_post`.
@@ -159,18 +159,18 @@ This is an original, documented algorithm. It does not reproduce any proprietary
 - Admin bundles load only on plugin screens.
 
 ## 8. Extensibility (hooks)
-See `docs/HOOKS.md`. Key extension points are strategies (`ywa_delivery_strategies`), targeting
-dimensions (`ywa_targeting_match`), ad types (`ywa_ad_types`, `ywa_render_ad`), report sections
-(`ywa_report_data`) and event listeners (`ywa_event_recorded`).
+See `docs/HOOKS.md`. Key extension points are strategies (`yoursiteads_delivery_strategies`), targeting
+dimensions (`yoursiteads_targeting_match`), ad types (`yoursiteads_ad_types`, `yoursiteads_render_ad`), report sections
+(`yoursiteads_report_data`) and event listeners (`yoursiteads_event_recorded`).
 
 ## 8b. Optimization
-`Optimizer` compares each ad's CTR with the rest of its placement (two-proportion z-test, last 30 days, minimum impressions configurable). At |z| ≥ 1.96 it proposes a **placement-scoped** weight override (± step %). It also proposes pausing ads with zero clicks after 4× the minimum, and switching strategy when a placement has a clear winner but ignores weights. Applying a recommendation recomputes it on the server, changes the value and writes `ywa_optimization_log` (old/new value, reason, user). Reverting restores the old value, but only if nobody changed it since.
+`Optimizer` compares each ad's CTR with the rest of its placement (two-proportion z-test, last 30 days, minimum impressions configurable). At |z| ≥ 1.96 it proposes a **placement-scoped** weight override (± step %). It also proposes pausing ads with zero clicks after 4× the minimum, and switching strategy when a placement has a clear winner but ignores weights. Applying a recommendation recomputes it on the server, changes the value and writes `yoursiteads_optimization_log` (old/new value, reason, user). Reverting restores the old value, but only if nobody changed it since.
 
 ## 9. Future roadmap fit
 | Future feature | Where it plugs in |
 |---|---|
-| Advertiser self-service | `ywa_advertisers.user_id` plus a new permission callback in `Rest\BaseController` that scopes reads to the linked advertiser. |
-| CPC/CPM billing and budgets | `ywa_event_recorded` listener + `meta` JSON on campaigns + a pricing table. |
-| AI recommendations | A new provider registered via `ywa_optimization_rules`. |
-| Cloud analytics / multi-site | Mirror `ywa_event_recorded` to a remote sink. Stats tables are already per-site. |
-| External integrations | Register an ad type via `ywa_ad_types` with its own renderer. |
+| Advertiser self-service | `yoursiteads_advertisers.user_id` plus a new permission callback in `Rest\BaseController` that scopes reads to the linked advertiser. |
+| CPC/CPM billing and budgets | `yoursiteads_event_recorded` listener + `meta` JSON on campaigns + a pricing table. |
+| AI recommendations | A new provider registered via `yoursiteads_optimization_rules`. |
+| Cloud analytics / multi-site | Mirror `yoursiteads_event_recorded` to a remote sink. Stats tables are already per-site. |
+| External integrations | Register an ad type via `yoursiteads_ad_types` with its own renderer. |

@@ -2,16 +2,16 @@
 /**
  * Placement business logic.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Placements;
+namespace YourSiteAds\Placements;
 
 use WP_Error;
-use YourWordpressAd\Ads\AdRepository;
-use YourWordpressAd\Delivery\StrategyRegistry;
-use YourWordpressAd\Support\Sanitize;
-use YourWordpressAd\Targeting\DeviceDetector;
+use YourSiteAds\Ads\AdRepository;
+use YourSiteAds\Delivery\StrategyRegistry;
+use YourSiteAds\Support\Sanitize;
+use YourSiteAds\Targeting\DeviceDetector;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,7 +24,7 @@ class PlacementService {
 		private PlacementRepository $placements,
 		private AdRepository $ads,
 		private StrategyRegistry $strategies,
-		private ?\YourWordpressAd\Settings\Settings $settings = null
+		private ?\YourSiteAds\Settings\Settings $settings = null
 	) {}
 
 	/**
@@ -34,13 +34,13 @@ class PlacementService {
 	 */
 	public static function locations(): array {
 		return array(
-			'header'          => __( 'Header (top of page)', 'yourwordpressad' ),
-			'before_content'  => __( 'Before content', 'yourwordpressad' ),
-			'between_content' => __( 'Between content (after paragraph N)', 'yourwordpressad' ),
-			'after_content'   => __( 'After content', 'yourwordpressad' ),
-			'sidebar'         => __( 'Sidebar', 'yourwordpressad' ),
-			'footer'          => __( 'Footer', 'yourwordpressad' ),
-			'manual'          => __( 'Manual (shortcode, block, widget or PHP)', 'yourwordpressad' ),
+			'header'          => __( 'Header (top of page)', 'yoursiteads' ),
+			'before_content'  => __( 'Before content', 'yoursiteads' ),
+			'between_content' => __( 'Between content (after paragraph N)', 'yoursiteads' ),
+			'after_content'   => __( 'After content', 'yoursiteads' ),
+			'sidebar'         => __( 'Sidebar', 'yoursiteads' ),
+			'footer'          => __( 'Footer', 'yoursiteads' ),
+			'manual'          => __( 'Manual (shortcode, block, widget or PHP)', 'yoursiteads' ),
 		);
 	}
 
@@ -81,8 +81,8 @@ class PlacementService {
 				);
 			}
 		}
-		$placement['shortcode'] = sprintf( '[yourwordpressad placement="%s"]', $placement['slug'] );
-		$placement['php']       = sprintf( "<?php ywa_placement( '%s' ); ?>", $placement['slug'] );
+		$placement['shortcode'] = sprintf( '[yoursiteads placement="%s"]', $placement['slug'] );
+		$placement['php']       = sprintf( "<?php yoursiteads_placement( '%s' ); ?>", $placement['slug'] );
 		return $placement;
 	}
 
@@ -101,13 +101,13 @@ class PlacementService {
 		unset( $data['pool'] );
 		$id = $this->placements->insert( $data );
 		if ( ! $id ) {
-			return new WP_Error( 'ywa_db_error', __( 'The placement could not be saved.', 'yourwordpressad' ), array( 'status' => 500 ) );
+			return new WP_Error( 'yoursiteads_db_error', __( 'The placement could not be saved.', 'yoursiteads' ), array( 'status' => 500 ) );
 		}
 		if ( is_array( $pool ) ) {
 			$this->placements->set_pool( $id, $pool );
 		}
 		$placement = $this->get( $id );
-		do_action( 'ywa_placement_saved', $placement, true );
+		do_action( 'yoursiteads_placement_saved', $placement, true );
 		return $placement;
 	}
 
@@ -121,7 +121,7 @@ class PlacementService {
 	public function update( int $id, array $input ) {
 		$existing = $this->placements->find( $id );
 		if ( ! $existing ) {
-			return new WP_Error( 'ywa_not_found', __( 'Placement not found.', 'yourwordpressad' ), array( 'status' => 404 ) );
+			return new WP_Error( 'yoursiteads_not_found', __( 'Placement not found.', 'yoursiteads' ), array( 'status' => 404 ) );
 		}
 		$data = $this->validate( $input, $existing );
 		if ( is_wp_error( $data ) ) {
@@ -134,7 +134,7 @@ class PlacementService {
 			$this->placements->set_pool( $id, $pool );
 		}
 		$placement = $this->get( $id );
-		do_action( 'ywa_placement_saved', $placement, false );
+		do_action( 'yoursiteads_placement_saved', $placement, false );
 		return $placement;
 	}
 
@@ -148,7 +148,7 @@ class PlacementService {
 			return false;
 		}
 		$this->placements->delete( $id );
-		do_action( 'ywa_placement_deleted', $id );
+		do_action( 'yoursiteads_placement_deleted', $id );
 		return true;
 	}
 
@@ -210,7 +210,7 @@ class PlacementService {
 				case 'location':
 					$data['location'] = (string) $value;
 					if ( ! array_key_exists( $data['location'], self::locations() ) ) {
-						$errors->add( 'location', __( 'Invalid location.', 'yourwordpressad' ) );
+						$errors->add( 'location', __( 'Invalid location.', 'yoursiteads' ) );
 					}
 					break;
 				case 'status':
@@ -219,7 +219,7 @@ class PlacementService {
 				case 'strategy':
 					$data['strategy'] = (string) $value;
 					if ( ! $this->strategies->has( $data['strategy'] ) ) {
-						$errors->add( 'strategy', __( 'Unknown delivery strategy.', 'yourwordpressad' ) );
+						$errors->add( 'strategy', __( 'Unknown delivery strategy.', 'yoursiteads' ) );
 					}
 					break;
 				case 'ads_per_slot':
@@ -268,7 +268,7 @@ class PlacementService {
 
 		$merged = array_merge( $existing ?? $defaults, $data );
 		if ( '' === $merged['name'] ) {
-			$errors->add( 'name', __( 'A placement name is required.', 'yourwordpressad' ) );
+			$errors->add( 'name', __( 'A placement name is required.', 'yoursiteads' ) );
 		}
 		if ( $errors->has_errors() ) {
 			$errors->add_data( array( 'status' => 400 ) );

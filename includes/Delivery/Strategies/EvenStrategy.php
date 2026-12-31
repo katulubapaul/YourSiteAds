@@ -2,12 +2,12 @@
 /**
  * Even distribution.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Delivery\Strategies;
+namespace YourSiteAds\Delivery\Strategies;
 
-use YourWordpressAd\Delivery\RandomSource;
+use YourSiteAds\Delivery\RandomSource;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,11 +21,11 @@ class EvenStrategy extends AbstractStrategy {
 	}
 
 	public function label(): string {
-		return __( 'Even distribution', 'yourwordpressad' );
+		return __( 'Even distribution', 'yoursiteads' );
 	}
 
 	public function description(): string {
-		return __( 'Always shows the ad with the fewest impressions in this placement today, so every ad receives a similar share.', 'yourwordpressad' );
+		return __( 'Always shows the ad with the fewest impressions in this placement today, so every ad receives a similar share.', 'yoursiteads' );
 	}
 
 	protected function score( array $candidate ): float {

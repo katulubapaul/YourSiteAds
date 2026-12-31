@@ -6,10 +6,10 @@
  * placement. Tracking requests without a valid token are rejected, so
  * impressions and clicks cannot be forged for arbitrary ads.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Tracking;
+namespace YourSiteAds\Tracking;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Token {
 
-	public const SECRET_OPTION = 'ywa_secret';
+	public const SECRET_OPTION = 'yoursiteads_secret';
 
 	/**
 	 * Signing key.

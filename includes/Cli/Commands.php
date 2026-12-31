@@ -1,21 +1,21 @@
 <?php
 /**
- * WP-CLI commands: `wp ywa <command>`.
+ * WP-CLI commands: `wp yoursiteads <command>`.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Cli;
+namespace YourSiteAds\Cli;
 
 use WP_CLI;
-use YourWordpressAd\Core\Clock;
-use YourWordpressAd\Core\Plugin;
-use YourWordpressAd\Database\Tables;
+use YourSiteAds\Core\Clock;
+use YourSiteAds\Core\Plugin;
+use YourSiteAds\Database\Tables;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Manage YourWordpressAd from the command line.
+ * Manage YourSiteAds from the command line.
  */
 class Commands {
 
@@ -26,13 +26,13 @@ class Commands {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp ywa aggregate
+	 *     wp yoursiteads aggregate
 	 *
 	 * @param array<int,string>    $args  Args.
 	 * @param array<string,string> $assoc Assoc args.
 	 */
 	public function aggregate( $args, $assoc ): void {
-		add_filter( 'ywa_aggregation_settle_seconds', '__return_zero' );
+		add_filter( 'yoursiteads_aggregation_settle_seconds', '__return_zero' );
 		$n = $this->plugin->aggregator->run( 1000 );
 		WP_CLI::success( sprintf( '%d events aggregated.', $n ) );
 	}
@@ -73,7 +73,7 @@ class Commands {
 	 *
 	 * Demo ads, campaigns, advertisers and placements are flagged `is_demo` and
 	 * titled "[Demo] …". Their simulated statistics belong only to those demo
-	 * records and are deleted with `wp ywa unseed`. Never run this on a
+	 * records and are deleted with `wp yoursiteads unseed`. Never run this on a
 	 * production site whose analytics you rely on.
 	 *
 	 * ## OPTIONS
@@ -92,7 +92,7 @@ class Commands {
 		WP_CLI::confirm( 'This creates [Demo] records with simulated statistics. Continue?', $assoc );
 		$days = max( 1, min( 365, (int) ( $assoc['days'] ?? 45 ) ) );
 		$p    = $this->plugin;
-		$img  = YWA_URL . 'assets/images/';
+		$img  = YOURSITEADS_URL . 'assets/images/';
 
 		$adv   = $p->advertiser_service->create(
 			array(
@@ -144,7 +144,7 @@ class Commands {
 					'type'             => $type,
 					'status'           => 'active',
 					'campaign_id'      => $cid,
-					'destination_url'  => 'https://example.com/?utm_source=ywa-demo',
+					'destination_url'  => 'https://example.com/?utm_source=yoursiteads-demo',
 					'image_url'        => $file ? $img . $file : '',
 					'image_mobile_url' => 'responsive' === $type ? $img . 'demo-mobile.svg' : '',
 					'width'            => $w,
@@ -242,7 +242,7 @@ class Commands {
 	}
 
 	/**
-	 * Delete all demo data created by `wp ywa seed`.
+	 * Delete all demo data created by `wp yoursiteads seed`.
 	 *
 	 * @param array<int,string>    $args  Args.
 	 * @param array<string,string> $assoc Assoc args.

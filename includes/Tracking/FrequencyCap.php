@@ -2,16 +2,16 @@
 /**
  * Frequency-cap cookie codec.
  *
- * The cookie `ywa_fc` stores "YYYYMMDD~adId:count,adId:count" for the current
+ * The cookie `yoursiteads_fc` stores "YYYYMMDD~adId:count,adId:count" for the current
  * day only. It contains no identifier and is maintained by the front-end
  * script after each recorded impression.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Tracking;
+namespace YourSiteAds\Tracking;
 
-use YourWordpressAd\Core\Clock;
+use YourSiteAds\Core\Clock;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class FrequencyCap {
 
-	public const COOKIE = 'ywa_fc';
+	public const COOKIE = 'yoursiteads_fc';
 
 	/**
 	 * Parse the cookie value into ad_id => count for today.

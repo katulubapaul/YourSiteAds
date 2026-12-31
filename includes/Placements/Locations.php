@@ -2,13 +2,13 @@
 /**
  * Automatic placement locations (header, content, sidebar, footer).
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Placements;
+namespace YourSiteAds\Placements;
 
-use YourWordpressAd\Delivery\DeliveryIndex;
-use YourWordpressAd\Settings\Settings;
+use YourSiteAds\Delivery\DeliveryIndex;
+use YourSiteAds\Settings\Settings;
 
 defined( 'ABSPATH' ) || exit;
 

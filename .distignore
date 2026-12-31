@@ -24,3 +24,5 @@ webpack.config.js
 .DS_Store
 .eslintrc.json
 phpunit-multisite.xml.dist
+.wordpress-org
+CREDITS.md

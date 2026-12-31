@@ -2,27 +2,27 @@
 /**
  * Reports: data, CSV, PDF, HTML and share links.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Tests\Integration;
+namespace YourSiteAds\Tests\Integration;
 
-use YourWordpressAd\Core\Clock;
-use YourWordpressAd\Database\Tables;
-use YourWordpressAd\Reports\CsvExporter;
-use YourWordpressAd\Reports\HtmlReport;
-use YourWordpressAd\Reports\PdfRenderer;
-use YourWordpressAd\Reports\ReportBuilder;
-use YourWordpressAd\Reports\ShareLinks;
-use YourWordpressAd\Tests\TestCase;
+use YourSiteAds\Core\Clock;
+use YourSiteAds\Database\Tables;
+use YourSiteAds\Reports\CsvExporter;
+use YourSiteAds\Reports\HtmlReport;
+use YourSiteAds\Reports\PdfRenderer;
+use YourSiteAds\Reports\ReportBuilder;
+use YourSiteAds\Reports\ShareLinks;
+use YourSiteAds\Tests\TestCase;
 
 /**
- * @covers \YourWordpressAd\Reports\ReportBuilder
- * @covers \YourWordpressAd\Reports\CsvExporter
- * @covers \YourWordpressAd\Reports\PdfRenderer
- * @covers \YourWordpressAd\Reports\Pdf\PdfDocument
- * @covers \YourWordpressAd\Reports\HtmlReport
- * @covers \YourWordpressAd\Reports\ShareLinks
+ * @covers \YourSiteAds\Reports\ReportBuilder
+ * @covers \YourSiteAds\Reports\CsvExporter
+ * @covers \YourSiteAds\Reports\PdfRenderer
+ * @covers \YourSiteAds\Reports\Pdf\PdfDocument
+ * @covers \YourSiteAds\Reports\HtmlReport
+ * @covers \YourSiteAds\Reports\ShareLinks
  */
 class ReportsTest extends TestCase {
 
@@ -38,7 +38,7 @@ class ReportsTest extends TestCase {
 	}
 
 	private function report( ?string $from = null, ?string $to = null ): array {
-		$data = ywa()->reports->build( 'ad', $this->ad['id'], $from ?? Clock::date_offset( -6 ), $to ?? Clock::today() );
+		$data = yoursiteads()->reports->build( 'ad', $this->ad['id'], $from ?? Clock::date_offset( -6 ), $to ?? Clock::today() );
 		$this->assertIsArray( $data );
 		return $data;
 	}
@@ -57,32 +57,32 @@ class ReportsTest extends TestCase {
 	}
 
 	public function test_invalid_subjects(): void {
-		$this->assertWPError( ywa()->reports->build( 'ad', 999999, '', '' ) );
-		$this->assertWPError( ywa()->reports->build( 'users', 1, '', '' ) );
+		$this->assertWPError( yoursiteads()->reports->build( 'ad', 999999, '', '' ) );
+		$this->assertWPError( yoursiteads()->reports->build( 'users', 1, '', '' ) );
 		[ $from, $to ] = ReportBuilder::range( 'garbage', '2030-01-10' );
 		$this->assertSame( array( '2029-12-12', '2030-01-10' ), array( $from, $to ) );
 	}
 
 	public function test_campaign_and_advertiser_reports(): void {
-		$adv      = ywa()->advertiser_service->create( array( 'name' => 'Acme' ) );
-		$campaign = ywa()->campaign_service->create(
+		$adv      = yoursiteads()->advertiser_service->create( array( 'name' => 'Acme' ) );
+		$campaign = yoursiteads()->campaign_service->create(
 			array(
 				'name'          => 'Spring',
 				'advertiser_id' => $adv['id'],
 			)
 		);
-		ywa()->ad_service->update( $this->ad['id'], array( 'campaign_id' => $campaign['id'] ) );
-		$c = ywa()->reports->build( 'campaign', $campaign['id'], Clock::date_offset( -6 ), Clock::today() );
+		yoursiteads()->ad_service->update( $this->ad['id'], array( 'campaign_id' => $campaign['id'] ) );
+		$c = yoursiteads()->reports->build( 'campaign', $campaign['id'], Clock::date_offset( -6 ), Clock::today() );
 		$this->assertSame( 'Spring', $c['title'] );
 		$this->assertCount( 1, $c['ads'] );
-		$a = ywa()->reports->build( 'advertiser', $adv['id'], Clock::date_offset( -6 ), Clock::today() );
+		$a = yoursiteads()->reports->build( 'advertiser', $adv['id'], Clock::date_offset( -6 ), Clock::today() );
 		$this->assertSame( $c['totals'], $a['totals'] );
 	}
 
 	public function test_csv_export_escapes_formulas(): void {
 		$csv = ( new CsvExporter() )->export( $this->report() );
 		$this->assertStringStartsWith( "\xEF\xBB\xBF", $csv );
-		$this->assertStringContainsString( 'YourWordpressAd performance report', $csv );
+		$this->assertStringContainsString( 'YourSiteAds performance report', $csv );
 		$this->assertStringContainsString( "'=HYPERLINK", $csv, 'Spreadsheet formula injection is neutralised.' );
 		$this->assertStringContainsString( 'Date,Impressions,"Unique impressions",Clicks,"CTR %"', $csv );
 		$lines = array_filter( explode( "\n", $csv ), static fn ( $l ) => preg_match( '/^\d{4}-\d{2}-\d{2},/', $l ) );
@@ -115,15 +115,15 @@ class ReportsTest extends TestCase {
 		$html = ( new HtmlReport() )->render( $this->report(), array( 'pdf' => 'https://example.com/x.pdf' ), 'Expires soon' );
 		$this->assertStringContainsString( '=HYPERLINK(&quot;evil&quot;) Café', $html, 'Titles are escaped.' );
 		$this->assertStringNotContainsString( '("evil")', $html );
-		$this->assertStringContainsString( '<svg class="ywa-chart"', $html );
+		$this->assertStringContainsString( '<svg class="ysa-chart"', $html );
 		$this->assertStringContainsString( 'noindex', $html );
-		$this->assertStringContainsString( 'YourWordpressAd', $html );
+		$this->assertStringContainsString( 'YourSiteAds', $html );
 		$this->assertStringContainsString( 'Expires soon', $html );
 	}
 
 	public function test_share_links_store_only_hashes_and_expire(): void {
 		global $wpdb;
-		$links = ywa()->share_links;
+		$links = yoursiteads()->share_links;
 		$link  = $links->create(
 			array(
 				'scope'        => 'ad',
@@ -133,7 +133,7 @@ class ReportsTest extends TestCase {
 			)
 		);
 		$this->assertMatchesRegularExpression( '/^[A-Za-z0-9_-]{43}$/', $link['token'] );
-		$this->assertStringContainsString( 'ywa_report=' . $link['token'], $link['url'] );
+		$this->assertStringContainsString( 'yoursiteads_report=' . $link['token'], $link['url'] );
 		$raw = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . Tables::share_links() . ' WHERE id = %d', $link['id'] ), ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		$this->assertStringNotContainsString( $link['token'], implode( '|', $raw ), 'Plain tokens are never stored.' );
 		$this->assertSame( hash( 'sha256', $link['token'] ), $raw['token_hash'] );
@@ -146,11 +146,11 @@ class ReportsTest extends TestCase {
 		Clock::freeze( gmdate( 'Y-m-d H:i:s', Clock::local_ts() + 8 * DAY_IN_SECONDS ) );
 		$expired = $links->resolve( $link['token'] );
 		$this->assertWPError( $expired );
-		$this->assertSame( 'ywa_link_expired', $expired->get_error_code() );
+		$this->assertSame( 'yoursiteads_link_expired', $expired->get_error_code() );
 		Clock::freeze( null );
 
 		$links->revoke( $link['id'] );
-		$this->assertSame( 'ywa_link_revoked', $links->resolve( $link['token'] )->get_error_code() );
+		$this->assertSame( 'yoursiteads_link_revoked', $links->resolve( $link['token'] )->get_error_code() );
 	}
 
 	public function test_share_link_ranges(): void {
@@ -173,13 +173,13 @@ class ReportsTest extends TestCase {
 	}
 
 	public function test_public_share_link_serves_all_formats_and_counts_views(): void {
-		$link       = ywa()->share_links->create(
+		$link       = yoursiteads()->share_links->create(
 			array(
 				'scope'    => 'ad',
 				'scope_id' => $this->ad['id'],
 			)
 		);
-		$controller = new \YourWordpressAd\Reports\ReportController( ywa()->reports, new CsvExporter(), new PdfRenderer(), new HtmlReport(), ywa()->share_links, ywa()->aggregator );
+		$controller = new \YourSiteAds\Reports\ReportController( yoursiteads()->reports, new CsvExporter(), new PdfRenderer(), new HtmlReport(), yoursiteads()->share_links, yoursiteads()->aggregator );
 
 		$html = $controller->share_response( $link['token'], 'html' );
 		$this->assertStringContainsString( 'text/html', $html['headers']['Content-Type'] );
@@ -189,13 +189,13 @@ class ReportsTest extends TestCase {
 		$pdf = $controller->share_response( $link['token'], 'pdf' );
 		$this->assertSame( 'application/pdf', $pdf['headers']['Content-Type'] );
 		$this->assertStringStartsWith( '%PDF', $pdf['body'] );
-		$this->assertStringContainsString( 'attachment; filename="yourwordpressad-ad-', $pdf['headers']['Content-Disposition'] );
+		$this->assertStringContainsString( 'attachment; filename="yoursiteads-ad-', $pdf['headers']['Content-Disposition'] );
 
 		$csv = $controller->share_response( $link['token'], 'csv' );
-		$this->assertStringContainsString( 'YourWordpressAd performance report', $csv['body'] );
-		$this->assertSame( 3, ywa()->share_links->find( $link['id'] )['views'] );
+		$this->assertStringContainsString( 'YourSiteAds performance report', $csv['body'] );
+		$this->assertSame( 3, yoursiteads()->share_links->find( $link['id'] )['views'] );
 
-		ywa()->share_links->revoke( $link['id'] );
+		yoursiteads()->share_links->revoke( $link['id'] );
 		$this->assertWPError( $controller->share_response( $link['token'], 'html' ) );
 	}
 }

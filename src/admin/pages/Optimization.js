@@ -19,23 +19,24 @@ import {
 const ICONS = { success: '+', warning: '!', info: 'i' };
 
 export function Recommendation( { rec, compact, onApply, busy } ) {
-	const canApply = window.ywaAdmin?.canManage && rec.action && onApply;
+	const canApply =
+		window.yourSiteAdsAdmin?.canManage && rec.action && onApply;
 	const ev = rec.evidence || {};
 	return (
-		<div className={ 'ywa-rec is-' + rec.severity }>
-			<span className="ywa-rec__icon" aria-hidden="true">
+		<div className={ 'ysa-rec is-' + rec.severity }>
+			<span className="ysa-rec__icon" aria-hidden="true">
 				{ ICONS[ rec.severity ] }
 			</span>
-			<div className="ywa-rec__body">
+			<div className="ysa-rec__body">
 				<strong>{ rec.title }</strong>
 				<p>{ rec.message }</p>
 				{ ! compact && ev.z !== undefined && (
-					<p className="ywa-muted ywa-small">
+					<p className="ysa-muted ysa-small">
 						{ sprintf(
 							/* translators: 1: impressions, 2: clicks, 3: z-score, 4: days */
 							__(
 								'Evidence: %1$s impressions, %2$s clicks, z = %3$s over the last %4$d days.',
-								'yourwordpressad'
+								'yoursiteads'
 							),
 							ev.impressions,
 							ev.clicks,
@@ -45,7 +46,7 @@ export function Recommendation( { rec, compact, onApply, busy } ) {
 					</p>
 				) }
 			</div>
-			<div className="ywa-rec__actions">
+			<div className="ysa-rec__actions">
 				{ canApply && ! compact && (
 					<Button
 						variant="primary"
@@ -54,7 +55,7 @@ export function Recommendation( { rec, compact, onApply, busy } ) {
 						disabled={ busy }
 						onClick={ () => onApply( rec ) }
 					>
-						{ __( 'Apply', 'yourwordpressad' ) }
+						{ __( 'Apply', 'yoursiteads' ) }
 					</Button>
 				) }
 				{ ev.ad_id && (
@@ -66,7 +67,7 @@ export function Recommendation( { rec, compact, onApply, busy } ) {
 							id: ev.ad_id,
 						} ) }
 					>
-						{ __( 'View ad', 'yourwordpressad' ) }
+						{ __( 'View ad', 'yoursiteads' ) }
 					</Button>
 				) }
 				{ ! ev.ad_id && ev.placement_id && (
@@ -78,7 +79,7 @@ export function Recommendation( { rec, compact, onApply, busy } ) {
 							id: ev.placement_id,
 						} ) }
 					>
-						{ __( 'View placement', 'yourwordpressad' ) }
+						{ __( 'View placement', 'yoursiteads' ) }
 					</Button>
 				) }
 			</div>
@@ -102,7 +103,7 @@ export default function Optimization() {
 				notify(
 					__(
 						'Change applied. You can revert it from the history below.',
-						'yourwordpressad'
+						'yoursiteads'
 					)
 				);
 				reload();
@@ -117,7 +118,7 @@ export default function Optimization() {
 		api
 			.post( `/optimization/revert/${ entry.id }` )
 			.then( () => {
-				notify( __( 'Change reverted.', 'yourwordpressad' ) );
+				notify( __( 'Change reverted.', 'yoursiteads' ) );
 				reload();
 			} )
 			.catch( ( e ) => notify( api.errorMessage( e ), 'error' ) );
@@ -138,10 +139,10 @@ export default function Optimization() {
 	return (
 		<>
 			<PageHeader
-				title={ __( 'Optimization', 'yourwordpressad' ) }
+				title={ __( 'Optimization', 'yoursiteads' ) }
 				subtitle={ __(
 					'Transparent, statistically tested suggestions. Nothing changes unless you apply it, or enable automatic optimization in Settings.',
-					'yourwordpressad'
+					'yoursiteads'
 				) }
 				actions={
 					<Button
@@ -149,17 +150,17 @@ export default function Optimization() {
 						onClick={ reload }
 						isBusy={ loading }
 					>
-						{ __( 'Re-analyse', 'yourwordpressad' ) }
+						{ __( 'Re-analyse', 'yoursiteads' ) }
 					</Button>
 				}
 			/>
 			<Notice status="info" isDismissible={ false }>
 				{ __(
 					"How it works: within each placement every ad's CTR is compared with the other ads using a two-proportion z-test over the last 30 days. Only differences with at least 95 percent confidence produce a weight recommendation. Weight changes apply to that placement only and can be reverted.",
-					'yourwordpressad'
+					'yoursiteads'
 				) }
 			</Notice>
-			<Card title={ __( 'Recommendations', 'yourwordpressad' ) }>
+			<Card title={ __( 'Recommendations', 'yoursiteads' ) }>
 				{ actionable.length ? (
 					actionable.map( ( r ) => (
 						<Recommendation
@@ -172,14 +173,11 @@ export default function Optimization() {
 				) : (
 					<EmptyState
 						icon="✅"
-						title={ __(
-							'No changes recommended',
-							'yourwordpressad'
-						) }
+						title={ __( 'No changes recommended', 'yoursiteads' ) }
 					>
 						{ __(
 							'Your ads are performing within the expected range, or there is not yet enough data to tell them apart.',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 					</EmptyState>
 				) }
@@ -192,12 +190,12 @@ export default function Optimization() {
 							{ showInfo
 								? __(
 										'Hide informational notes',
-										'yourwordpressad'
+										'yoursiteads'
 								  )
 								: sprintf(
 										/* translators: %d: count */ __(
 											'Show %d informational notes',
-											'yourwordpressad'
+											'yoursiteads'
 										),
 										info.length
 								  ) }
@@ -213,26 +211,26 @@ export default function Optimization() {
 					</>
 				) }
 			</Card>
-			<Card title={ __( 'History', 'yourwordpressad' ) } flush>
+			<Card title={ __( 'History', 'yoursiteads' ) } flush>
 				<Table
 					rows={ data.log }
 					empty={
-						<p className="ywa-muted ywa-pad">
+						<p className="ysa-muted ysa-pad">
 							{ __(
 								'No optimization changes have been made yet.',
-								'yourwordpressad'
+								'yoursiteads'
 							) }
 						</p>
 					}
 					columns={ [
 						{
 							key: 'created_at',
-							label: __( 'When', 'yourwordpressad' ),
+							label: __( 'When', 'yoursiteads' ),
 							render: ( e ) => dateTime( e.created_at ),
 						},
 						{
 							key: 'what',
-							label: __( 'Change', 'yourwordpressad' ),
+							label: __( 'Change', 'yoursiteads' ),
 							render: ( e ) => (
 								<span>
 									<strong>
@@ -242,7 +240,7 @@ export default function Optimization() {
 										? `@ ${ e.placement_name }`
 										: '' }
 									<br />
-									<span className="ywa-muted">
+									<span className="ysa-muted">
 										{ e.field }: { e.old_value } →{ ' ' }
 										{ e.new_value }
 									</span>
@@ -251,11 +249,11 @@ export default function Optimization() {
 						},
 						{
 							key: 'by',
-							label: __( 'By', 'yourwordpressad' ),
+							label: __( 'By', 'yoursiteads' ),
 							render: ( e ) =>
 								e.is_automatic ? (
 									<Badge status="paused">
-										{ __( 'Automatic', 'yourwordpressad' ) }
+										{ __( 'Automatic', 'yoursiteads' ) }
 									</Badge>
 								) : (
 									e.applied_by_name
@@ -263,15 +261,15 @@ export default function Optimization() {
 						},
 						{
 							key: 'state',
-							label: __( 'State', 'yourwordpressad' ),
+							label: __( 'State', 'yoursiteads' ),
 							render: ( e ) =>
 								e.reverted_at ? (
 									<Badge status="archived">
-										{ __( 'Reverted', 'yourwordpressad' ) }
+										{ __( 'Reverted', 'yoursiteads' ) }
 									</Badge>
 								) : (
 									<Badge status="active">
-										{ __( 'Applied', 'yourwordpressad' ) }
+										{ __( 'Applied', 'yoursiteads' ) }
 									</Badge>
 								),
 						},
@@ -280,12 +278,12 @@ export default function Optimization() {
 							label: '',
 							render: ( e ) =>
 								! e.reverted_at &&
-								window.ywaAdmin?.canManage && (
+								window.yourSiteAdsAdmin?.canManage && (
 									<Button
 										variant="link"
 										onClick={ () => revert( e ) }
 									>
-										{ __( 'Revert', 'yourwordpressad' ) }
+										{ __( 'Revert', 'yoursiteads' ) }
 									</Button>
 								),
 						},

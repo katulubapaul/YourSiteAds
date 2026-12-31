@@ -57,7 +57,7 @@ export default function Settings() {
 		api.put( '/settings', s )
 			.then( ( saved ) => {
 				setS( saved );
-				notify( __( 'Settings saved.', 'yourwordpressad' ) );
+				notify( __( 'Settings saved.', 'yoursiteads' ) );
 			} )
 			.catch( ( e ) => notify( api.errorMessage( e ), 'error' ) )
 			.finally( () => setSaving( false ) );
@@ -76,7 +76,7 @@ export default function Settings() {
 	return (
 		<>
 			<PageHeader
-				title={ __( 'Settings', 'yourwordpressad' ) }
+				title={ __( 'Settings', 'yoursiteads' ) }
 				actions={
 					<Button
 						variant="primary"
@@ -84,34 +84,34 @@ export default function Settings() {
 						disabled={ saving }
 						onClick={ save }
 					>
-						{ __( 'Save settings', 'yourwordpressad' ) }
+						{ __( 'Save settings', 'yoursiteads' ) }
 					</Button>
 				}
 			/>
-			<div className="ywa-grid ywa-grid--2">
-				<Card title={ __( 'Delivery', 'yourwordpressad' ) }>
+			<div className="ysa-grid ysa-grid--2">
+				<Card title={ __( 'Delivery', 'yoursiteads' ) }>
 					<SelectControl
-						label={ __( 'Delivery mode', 'yourwordpressad' ) }
+						label={ __( 'Delivery mode', 'yoursiteads' ) }
 						value={ s.delivery_mode }
 						options={ [
 							{
 								value: 'client',
 								label: __(
 									'Client-side (recommended, works with page caching)',
-									'yourwordpressad'
+									'yoursiteads'
 								),
 							},
 							{
 								value: 'server',
 								label: __(
 									'Server-side (only for sites without page caching)',
-									'yourwordpressad'
+									'yoursiteads'
 								),
 							},
 						] }
 						help={ __(
 							'Client-side mode selects ads per visitor in a single lightweight request after the page loads, so cached pages still show correctly targeted ads.',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						onChange={ ( delivery_mode ) =>
 							set( { delivery_mode } )
@@ -119,27 +119,27 @@ export default function Settings() {
 						__nextHasNoMarginBottom
 					/>
 					<SelectControl
-						label={ __( 'Front-end endpoint', 'yourwordpressad' ) }
+						label={ __( 'Front-end endpoint', 'yoursiteads' ) }
 						value={ s.endpoint }
 						options={ [
 							{
 								value: 'rest',
 								label: __(
 									'REST API (recommended)',
-									'yourwordpressad'
+									'yoursiteads'
 								),
 							},
 							{
 								value: 'ajax',
 								label: __(
 									'admin-ajax.php (compatibility mode)',
-									'yourwordpressad'
+									'yoursiteads'
 								),
 							},
 						] }
 						help={ __(
 							'If a security plugin blocks the REST API for visitors, ads switch to admin-ajax.php automatically. Choose compatibility mode to always use it, including for click links.',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						onChange={ ( endpoint ) => set( { endpoint } ) }
 						__nextHasNoMarginBottom
@@ -147,7 +147,7 @@ export default function Settings() {
 					<SelectControl
 						label={ __(
 							'Default strategy for new placements',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						value={ s.default_strategy }
 						options={ ( meta.data?.strategies || [] ).map(
@@ -161,7 +161,7 @@ export default function Settings() {
 					<ToggleControl
 						label={ __(
 							'Pacing: spread impression goals evenly over the schedule',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						checked={ s.pacing }
 						onChange={ ( pacing ) => set( { pacing } ) }
@@ -170,7 +170,7 @@ export default function Settings() {
 					<ToggleControl
 						label={ __(
 							'Frequency capping (cookie without identifiers)',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						checked={ s.frequency_capping }
 						onChange={ ( frequency_capping ) =>
@@ -181,7 +181,7 @@ export default function Settings() {
 					<ToggleControl
 						label={ __(
 							'Show an "Advertisement" label above ads',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						checked={ s.show_label }
 						onChange={ ( show_label ) => set( { show_label } ) }
@@ -189,29 +189,23 @@ export default function Settings() {
 					/>
 					{ s.show_label && (
 						<TextControl
-							label={ __( 'Label text', 'yourwordpressad' ) }
+							label={ __( 'Label text', 'yoursiteads' ) }
 							value={ s.label_text }
 							onChange={ ( label_text ) => set( { label_text } ) }
 							__nextHasNoMarginBottom
 						/>
 					) }
-					<div className="ywa-cols">
+					<div className="ysa-cols">
 						<TextControl
 							type="number"
-							label={ __(
-								'Mobile below (px)',
-								'yourwordpressad'
-							) }
+							label={ __( 'Mobile below (px)', 'yoursiteads' ) }
 							value={ s.mobile_breakpoint }
 							onChange={ int( 'mobile_breakpoint' ) }
 							__nextHasNoMarginBottom
 						/>
 						<TextControl
 							type="number"
-							label={ __(
-								'Tablet below (px)',
-								'yourwordpressad'
-							) }
+							label={ __( 'Tablet below (px)', 'yoursiteads' ) }
 							value={ s.tablet_breakpoint }
 							onChange={ int( 'tablet_breakpoint' ) }
 							__nextHasNoMarginBottom
@@ -220,10 +214,10 @@ export default function Settings() {
 					<Field
 						label={ __(
 							'Default post types for content placements',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 					>
-						<div className="ywa-checks ywa-checks--inline">
+						<div className="ysa-checks ysa-checks--inline">
 							{ ( meta.data?.post_types || [] ).map( ( pt ) => (
 								<CheckboxControl
 									key={ pt.id }
@@ -240,15 +234,12 @@ export default function Settings() {
 				</Card>
 
 				<Card
-					title={ __(
-						'Tracking & fraud protection',
-						'yourwordpressad'
-					) }
+					title={ __( 'Tracking & fraud protection', 'yoursiteads' ) }
 				>
 					<ToggleControl
 						label={ __(
 							'Count only viewable impressions (at least 50% visible)',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						checked={ s.viewable_impressions }
 						onChange={ ( viewable_impressions ) =>
@@ -259,7 +250,7 @@ export default function Settings() {
 					<ToggleControl
 						label={ __(
 							'Filter bots, crawlers and automated browsers',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						checked={ s.bot_filtering }
 						onChange={ ( bot_filtering ) =>
@@ -270,7 +261,7 @@ export default function Settings() {
 					<ToggleControl
 						label={ __(
 							'Exclude logged-in ad managers from statistics',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						checked={ s.exclude_managers }
 						onChange={ ( exclude_managers ) =>
@@ -282,22 +273,22 @@ export default function Settings() {
 						type="number"
 						label={ __(
 							'Ignore repeat impressions of the same ad by the same visitor within (seconds)',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						help={ __(
 							'Prevents inflated counts from rapid page refreshes. 0 = off.',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						value={ s.dedupe_window }
 						onChange={ int( 'dedupe_window' ) }
 						__nextHasNoMarginBottom
 					/>
-					<div className="ywa-cols">
+					<div className="ysa-cols">
 						<TextControl
 							type="number"
 							label={ __(
 								'Max impressions per visitor per minute',
-								'yourwordpressad'
+								'yoursiteads'
 							) }
 							value={ s.impression_rate_limit }
 							onChange={ int( 'impression_rate_limit' ) }
@@ -307,7 +298,7 @@ export default function Settings() {
 							type="number"
 							label={ __(
 								'Max clicks per visitor per hour',
-								'yourwordpressad'
+								'yoursiteads'
 							) }
 							value={ s.click_rate_limit }
 							onChange={ int( 'click_rate_limit' ) }
@@ -315,10 +306,10 @@ export default function Settings() {
 						/>
 					</div>
 					<SelectControl
-						label={ __( 'Visitor IP source', 'yourwordpressad' ) }
+						label={ __( 'Visitor IP source', 'yoursiteads' ) }
 						help={ __(
 							'Only change this if your site is behind a proxy or CDN. The IP is never stored. It only feeds a daily-rotating anonymous hash.',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						value={ s.ip_header }
 						options={ [
@@ -326,7 +317,7 @@ export default function Settings() {
 								value: 'REMOTE_ADDR',
 								label: __(
 									'Direct connection (REMOTE_ADDR)',
-									'yourwordpressad'
+									'yoursiteads'
 								),
 							},
 							{
@@ -348,22 +339,17 @@ export default function Settings() {
 					/>
 				</Card>
 
-				<Card
-					title={ __(
-						'Privacy & data retention',
-						'yourwordpressad'
-					) }
-				>
-					<p className="ywa-muted">
+				<Card title={ __( 'Privacy & data retention', 'yoursiteads' ) }>
+					<p className="ysa-muted">
 						{ __(
-							'YourWordpressAd never stores IP addresses, user agents, precise locations or personal data about visitors. Unique visitors are counted with a salted hash that rotates daily.',
-							'yourwordpressad'
+							'YourSiteAds never stores IP addresses, user agents, precise locations or personal data about visitors. Unique visitors are counted with a salted hash that rotates daily.',
+							'yoursiteads'
 						) }
 					</p>
 					<ToggleControl
 						label={ __(
 							'Do not track visitors who send Do Not Track or Global Privacy Control',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						checked={ s.respect_dnt }
 						onChange={ ( respect_dnt ) => set( { respect_dnt } ) }
@@ -372,7 +358,7 @@ export default function Settings() {
 					<ToggleControl
 						label={ __(
 							'Geographic targeting (uses country headers from your host or CDN; no IP lookups)',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						checked={ s.geo_targeting }
 						onChange={ ( geo_targeting ) =>
@@ -384,11 +370,11 @@ export default function Settings() {
 						type="number"
 						label={ __(
 							'Keep raw events for (days)',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						help={ __(
 							'Raw events are only needed for duplicate protection and re-aggregation. Daily statistics are kept separately.',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						value={ s.raw_retention_days }
 						onChange={ int( 'raw_retention_days' ) }
@@ -398,9 +384,9 @@ export default function Settings() {
 						type="number"
 						label={ __(
 							'Keep daily statistics for (days)',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
-						help={ __( '0 = keep forever.', 'yourwordpressad' ) }
+						help={ __( '0 = keep forever.', 'yoursiteads' ) }
 						value={ s.stats_retention_days }
 						onChange={ int( 'stats_retention_days' ) }
 						__nextHasNoMarginBottom
@@ -409,7 +395,7 @@ export default function Settings() {
 						type="number"
 						label={ __(
 							'Default share link lifetime (days)',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						value={ s.share_link_days }
 						onChange={ int( 'share_link_days' ) }
@@ -417,8 +403,8 @@ export default function Settings() {
 					/>
 					<ToggleControl
 						label={ __(
-							'Delete all YourWordpressAd data when the plugin is uninstalled',
-							'yourwordpressad'
+							'Delete all YourSiteAds data when the plugin is uninstalled',
+							'yoursiteads'
 						) }
 						checked={ s.delete_data_on_uninstall }
 						onChange={ ( delete_data_on_uninstall ) =>
@@ -428,15 +414,15 @@ export default function Settings() {
 					/>
 				</Card>
 
-				<Card title={ __( 'Optimization', 'yourwordpressad' ) }>
+				<Card title={ __( 'Optimization', 'yoursiteads' ) }>
 					<ToggleControl
 						label={ __(
 							'Automatic optimization: apply weight recommendations once a day',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						help={ __(
 							'Every automatic change is logged on the Optimization page and can be reverted. Pausing ads and changing strategies are never automatic.',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						checked={ s.optimization_auto }
 						onChange={ ( optimization_auto ) =>
@@ -448,7 +434,7 @@ export default function Settings() {
 						type="number"
 						label={ __(
 							'Minimum impressions before judging an ad',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						value={ s.optimization_min_impr }
 						onChange={ int( 'optimization_min_impr' ) }
@@ -457,7 +443,7 @@ export default function Settings() {
 					<RangeControl
 						label={ __(
 							'Weight adjustment step (%)',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						min={ 5 }
 						max={ 100 }
@@ -470,11 +456,11 @@ export default function Settings() {
 					<RangeControl
 						label={ __(
 							'Exploration share for the performance strategy (%)',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						help={ __(
 							'Share of views spread evenly so new and weaker ads keep being tested.',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 						min={ 0 }
 						max={ 50 }
@@ -486,24 +472,22 @@ export default function Settings() {
 					/>
 				</Card>
 
-				<Card
-					title={ __( 'System status & tools', 'yourwordpressad' ) }
-				>
+				<Card title={ __( 'System status & tools', 'yoursiteads' ) }>
 					{ meta.data && (
-						<dl className="ywa-dl">
-							<dt>{ __( 'Version', 'yourwordpressad' ) }</dt>
+						<dl className="ysa-dl">
+							<dt>{ __( 'Version', 'yoursiteads' ) }</dt>
 							<dd>{ meta.data.version }</dd>
 							<dt>
 								{ __(
 									'Events waiting for aggregation',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 							</dt>
 							<dd>{ meta.data.pending_events }</dd>
 							<dt>
 								{ __(
 									'Next background aggregation',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 							</dt>
 							<dd>
@@ -516,20 +500,20 @@ export default function Settings() {
 												.replace( 'T', ' ' )
 												.slice( 0, 19 )
 									  ) + ' UTC'
-									: __( 'Not scheduled', 'yourwordpressad' ) }
+									: __( 'Not scheduled', 'yoursiteads' ) }
 							</dd>
 							<dt>
 								{ __(
 									'Persistent object cache',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 							</dt>
 							<dd>
 								{ meta.data.object_cache
-									? __( 'Yes', 'yourwordpressad' )
+									? __( 'Yes', 'yoursiteads' )
 									: __(
 											'No (transients are used)',
-											'yourwordpressad'
+											'yoursiteads'
 									  ) }
 							</dd>
 						</dl>
@@ -537,21 +521,18 @@ export default function Settings() {
 					{ meta.data?.cron_disabled && (
 						<Notice status="warning" isDismissible={ false }>
 							{ __(
-								'WP-Cron is disabled. Make sure a system cron runs wp-cron.php, or run "wp ywa aggregate" every few minutes.',
-								'yourwordpressad'
+								'WP-Cron is disabled. Make sure a system cron runs wp-cron.php, or run "wp yoursiteads aggregate" every few minutes.',
+								'yoursiteads'
 							) }
 						</Notice>
 					) }
-					<div className="ywa-buttons">
+					<div className="ysa-buttons">
 						<Button
 							variant="secondary"
 							isBusy={ tool === 'aggregate' }
 							onClick={ () => runTool( 'aggregate' ) }
 						>
-							{ __(
-								'Aggregate statistics now',
-								'yourwordpressad'
-							) }
+							{ __( 'Aggregate statistics now', 'yoursiteads' ) }
 						</Button>
 						<Button
 							variant="secondary"
@@ -560,7 +541,7 @@ export default function Settings() {
 						>
 							{ __(
 								'Apply retention policy now',
-								'yourwordpressad'
+								'yoursiteads'
 							) }
 						</Button>
 						<Button
@@ -568,28 +549,28 @@ export default function Settings() {
 							isBusy={ tool === 'flush-cache' }
 							onClick={ () => runTool( 'flush-cache' ) }
 						>
-							{ __( 'Clear delivery cache', 'yourwordpressad' ) }
+							{ __( 'Clear delivery cache', 'yoursiteads' ) }
 						</Button>
 					</div>
-					<p className="ywa-muted">
+					<p className="ysa-muted">
 						{ sprintf(
 							/* translators: %s: plugin name */ __(
 								'If you use a page cache, %s works without exclusions in client-side mode.',
-								'yourwordpressad'
+								'yoursiteads'
 							),
-							'YourWordpressAd'
+							'YourSiteAds'
 						) }
 					</p>
 				</Card>
 			</div>
-			<div className="ywa-footer-actions">
+			<div className="ysa-footer-actions">
 				<Button
 					variant="primary"
 					isBusy={ saving }
 					disabled={ saving }
 					onClick={ save }
 				>
-					{ __( 'Save settings', 'yourwordpressad' ) }
+					{ __( 'Save settings', 'yoursiteads' ) }
 				</Button>
 			</div>
 		</>

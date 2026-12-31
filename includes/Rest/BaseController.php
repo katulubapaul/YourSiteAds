@@ -2,15 +2,15 @@
 /**
  * Shared REST helpers.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Rest;
+namespace YourSiteAds\Rest;
 
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
-use YourWordpressAd\Core\Capabilities;
+use YourSiteAds\Core\Capabilities;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  */
 abstract class BaseController {
 
-	public const NS = 'ywa/v1';
+	public const NS = 'yoursiteads/v1';
 
 	/**
 	 * Register routes.
@@ -33,7 +33,7 @@ abstract class BaseController {
 		if ( current_user_can( Capabilities::MANAGE ) ) {
 			return true;
 		}
-		return new WP_Error( 'rest_forbidden', __( 'You are not allowed to manage advertisements.', 'yourwordpressad' ), array( 'status' => rest_authorization_required_code() ) );
+		return new WP_Error( 'rest_forbidden', __( 'You are not allowed to manage advertisements.', 'yoursiteads' ), array( 'status' => rest_authorization_required_code() ) );
 	}
 
 	/**
@@ -43,7 +43,7 @@ abstract class BaseController {
 		if ( current_user_can( Capabilities::REPORTS ) ) {
 			return true;
 		}
-		return new WP_Error( 'rest_forbidden', __( 'You are not allowed to view reports.', 'yourwordpressad' ), array( 'status' => rest_authorization_required_code() ) );
+		return new WP_Error( 'rest_forbidden', __( 'You are not allowed to view reports.', 'yoursiteads' ), array( 'status' => rest_authorization_required_code() ) );
 	}
 
 	/**
@@ -72,7 +72,7 @@ abstract class BaseController {
 		$data = $error->get_error_data();
 		$data = is_array( $data ) ? $data : array();
 		return new WP_Error(
-			'ywa_validation_failed' === $error->get_error_code() ? 'ywa_validation_failed' : $error->get_error_code(),
+			'yoursiteads_validation_failed' === $error->get_error_code() ? 'yoursiteads_validation_failed' : $error->get_error_code(),
 			implode( ' ', array_unique( $error->get_error_messages() ) ),
 			array_merge(
 				array( 'status' => 400 ),

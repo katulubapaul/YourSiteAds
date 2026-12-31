@@ -5,10 +5,10 @@
  * Coordinates use points with the origin at the TOP-LEFT of the page, which
  * is converted to PDF's bottom-left origin internally.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Reports\Pdf;
+namespace YourSiteAds\Reports\Pdf;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -52,12 +52,12 @@ class PdfDocument {
 	 * @param string $title  Title.
 	 * @param string $author Author.
 	 */
-	public function __construct( string $title = '', string $author = 'YourWordpressAd' ) {
+	public function __construct( string $title = '', string $author = 'YourSiteAds' ) {
 		$this->info = array(
 			'Title'    => $title,
 			'Author'   => $author,
-			'Creator'  => 'YourWordpressAd',
-			'Producer' => 'YourWordpressAd PDF',
+			'Creator'  => 'YourSiteAds',
+			'Producer' => 'YourSiteAds PDF',
 		);
 	}
 
@@ -273,6 +273,38 @@ class PdfDocument {
 		} elseif ( $stroke ) {
 			$this->out( sprintf( 'q %s RG %s w %s S Q', self::rgb( $stroke ), self::n( $lw ), $ops ) );
 		}
+	}
+
+	/**
+	 * Filled rounded rectangle; $y is the top edge.
+	 *
+	 * @param float  $x     X.
+	 * @param float  $y     Top.
+	 * @param float  $w     Width.
+	 * @param float  $h     Height.
+	 * @param float  $r     Corner radius.
+	 * @param string $fill  Fill color.
+	 */
+	public function round_rect( float $x, float $y, float $w, float $h, float $r, string $fill ): void {
+		$r  = min( $r, $w / 2, $h / 2 );
+		$k  = 0.5523 * $r;
+		$x0 = $x;
+		$x1 = $x + $w;
+		$y0 = self::A4_HEIGHT - $y;       // Top (PDF coordinates).
+		$y1 = self::A4_HEIGHT - $y - $h;  // Bottom.
+		$n  = array( self::class, 'n' );
+		$p  = array(
+			sprintf( '%s %s m', $n( $x0 + $r ), $n( $y0 ) ),
+			sprintf( '%s %s l', $n( $x1 - $r ), $n( $y0 ) ),
+			sprintf( '%s %s %s %s %s %s c', $n( $x1 - $r + $k ), $n( $y0 ), $n( $x1 ), $n( $y0 - $r + $k ), $n( $x1 ), $n( $y0 - $r ) ),
+			sprintf( '%s %s l', $n( $x1 ), $n( $y1 + $r ) ),
+			sprintf( '%s %s %s %s %s %s c', $n( $x1 ), $n( $y1 + $r - $k ), $n( $x1 - $r + $k ), $n( $y1 ), $n( $x1 - $r ), $n( $y1 ) ),
+			sprintf( '%s %s l', $n( $x0 + $r ), $n( $y1 ) ),
+			sprintf( '%s %s %s %s %s %s c', $n( $x0 + $r - $k ), $n( $y1 ), $n( $x0 ), $n( $y1 + $r - $k ), $n( $x0 ), $n( $y1 + $r ) ),
+			sprintf( '%s %s l', $n( $x0 ), $n( $y0 - $r ) ),
+			sprintf( '%s %s %s %s %s %s c', $n( $x0 ), $n( $y0 - $r + $k ), $n( $x0 + $r - $k ), $n( $y0 ), $n( $x0 + $r ), $n( $y0 ) ),
+		);
+		$this->out( sprintf( 'q %s rg %s h f Q', self::rgb( $fill ), implode( ' ', $p ) ) );
 	}
 
 	/**

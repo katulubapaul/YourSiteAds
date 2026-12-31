@@ -37,17 +37,17 @@ export function ToastProvider( { children } ) {
 	return (
 		<ToastContext.Provider value={ { notify } }>
 			{ children }
-			<div className="ywa-toasts" aria-live="polite">
+			<div className="ysa-toasts" aria-live="polite">
 				{ toasts.map( ( t ) => (
 					<div
 						key={ t.id }
-						className={ 'ywa-toast is-' + t.status }
+						className={ 'ysa-toast is-' + t.status }
 						role={ t.status === 'error' ? 'alert' : 'status' }
 					>
 						{ t.message }
 						<button
 							type="button"
-							aria-label={ __( 'Dismiss', 'yourwordpressad' ) }
+							aria-label={ __( 'Dismiss', 'yoursiteads' ) }
 							onClick={ () =>
 								setToasts( ( x ) =>
 									x.filter( ( y ) => y.id !== t.id )
@@ -71,12 +71,12 @@ export function useToast() {
 
 export function PageHeader( { title, subtitle, actions, back } ) {
 	return (
-		<div className="ywa-page-header">
+		<div className="ysa-page-header">
 			<div>
 				{ back && (
 					<Button
 						variant="link"
-						className="ywa-back"
+						className="ysa-back"
 						onClick={ back.onClick }
 						href={ back.href }
 					>
@@ -84,9 +84,9 @@ export function PageHeader( { title, subtitle, actions, back } ) {
 					</Button>
 				) }
 				<h1>{ title }</h1>
-				{ subtitle && <p className="ywa-subtitle">{ subtitle }</p> }
+				{ subtitle && <p className="ysa-subtitle">{ subtitle }</p> }
 			</div>
-			{ actions && <div className="ywa-page-actions">{ actions }</div> }
+			{ actions && <div className="ysa-page-actions">{ actions }</div> }
 		</div>
 	);
 }
@@ -99,18 +99,18 @@ export function Card( {
 	flush = false,
 } ) {
 	return (
-		<section className={ 'ywa-card ' + className }>
+		<section className={ 'ysa-card ' + className }>
 			{ ( title || actions ) && (
-				<header className="ywa-card__header">
+				<header className="ysa-card__header">
 					{ title && <h2>{ title }</h2> }
 					{ actions && (
-						<div className="ywa-card__actions">{ actions }</div>
+						<div className="ysa-card__actions">{ actions }</div>
 					) }
 				</header>
 			) }
 			<div
 				className={
-					flush ? 'ywa-card__body is-flush' : 'ywa-card__body'
+					flush ? 'ysa-card__body is-flush' : 'ysa-card__body'
 				}
 			>
 				{ children }
@@ -121,9 +121,9 @@ export function Card( {
 
 export function Loading( { label } ) {
 	return (
-		<div className="ywa-loading" role="status">
+		<div className="ysa-loading" role="status">
 			<Spinner />{ ' ' }
-			<span>{ label || __( 'Loading…', 'yourwordpressad' ) }</span>
+			<span>{ label || __( 'Loading…', 'yoursiteads' ) }</span>
 		</div>
 	);
 }
@@ -140,7 +140,7 @@ export function ErrorNotice( { error, onRetry } ) {
 				onRetry
 					? [
 							{
-								label: __( 'Retry', 'yourwordpressad' ),
+								label: __( 'Retry', 'yoursiteads' ),
 								onClick: onRetry,
 							},
 					  ]
@@ -150,15 +150,15 @@ export function ErrorNotice( { error, onRetry } ) {
 			{ typeof error === 'string'
 				? error
 				: error.message ||
-				  __( 'Something went wrong.', 'yourwordpressad' ) }
+				  __( 'Something went wrong.', 'yoursiteads' ) }
 		</Notice>
 	);
 }
 
 export function EmptyState( { icon = '📣', title, children, action } ) {
 	return (
-		<div className="ywa-empty">
-			<div className="ywa-empty__icon" aria-hidden="true">
+		<div className="ysa-empty">
+			<div className="ysa-empty__icon" aria-hidden="true">
 				{ icon }
 			</div>
 			<h3>{ title }</h3>
@@ -170,7 +170,7 @@ export function EmptyState( { icon = '📣', title, children, action } ) {
 
 export function Badge( { status, children } ) {
 	return (
-		<span className={ 'ywa-badge is-' + status }>
+		<span className={ 'ysa-badge is-' + status }>
 			{ children || STATUS_LABELS[ status ] || status }
 		</span>
 	);
@@ -179,8 +179,8 @@ export function Badge( { status, children } ) {
 export function Delta( { value, unit = '%', digits = 1 } ) {
 	if ( value === null || value === undefined ) {
 		return (
-			<span className="ywa-delta is-none">
-				{ __( 'no previous data', 'yourwordpressad' ) }
+			<span className="ysa-delta is-none">
+				{ __( 'no previous data', 'yoursiteads' ) }
 			</span>
 		);
 	}
@@ -189,12 +189,12 @@ export function Delta( { value, unit = '%', digits = 1 } ) {
 	// readable with any font, for colour-blind users and for screen readers.
 	const sign = value > 0 ? '+' : value < 0 ? '\u2212' : '';
 	return (
-		<span className={ 'ywa-delta ' + ( up ? 'is-up' : 'is-down' ) }>
+		<span className={ 'ysa-delta ' + ( up ? 'is-up' : 'is-down' ) }>
 			{ sign }
 			{ Math.abs( value ).toFixed( digits ) }
 			{ unit }{ ' ' }
-			<span className="ywa-delta__vs">
-				{ __( 'vs previous', 'yourwordpressad' ) }
+			<span className="ysa-delta__vs">
+				{ __( 'vs previous', 'yoursiteads' ) }
 			</span>
 		</span>
 	);
@@ -210,9 +210,9 @@ export function StatCard( {
 	accent,
 } ) {
 	return (
-		<div className={ 'ywa-stat' + ( accent ? ' is-accent' : '' ) }>
-			<span className="ywa-stat__label">{ label }</span>
-			<strong className="ywa-stat__value">{ value }</strong>
+		<div className={ 'ysa-stat' + ( accent ? ' is-accent' : '' ) }>
+			<span className="ysa-stat__label">{ label }</span>
+			<strong className="ysa-stat__value">{ value }</strong>
 			{ delta !== undefined && (
 				<Delta
 					value={ delta }
@@ -220,7 +220,7 @@ export function StatCard( {
 					digits={ deltaDigits }
 				/>
 			) }
-			{ hint && <span className="ywa-stat__hint">{ hint }</span> }
+			{ hint && <span className="ysa-stat__hint">{ hint }</span> }
 		</div>
 	);
 }
@@ -230,28 +230,28 @@ export function KpiRow( { totals, changes } ) {
 		return null;
 	}
 	return (
-		<div className="ywa-stats">
+		<div className="ysa-stats">
 			<StatCard
-				label={ __( 'Impressions', 'yourwordpressad' ) }
+				label={ __( 'Impressions', 'yoursiteads' ) }
 				value={ num( totals.impressions ) }
 				delta={ changes ? changes.impressions : undefined }
 			/>
 			<StatCard
-				label={ __( 'Unique impressions', 'yourwordpressad' ) }
+				label={ __( 'Unique impressions', 'yoursiteads' ) }
 				value={ num( totals.unique_impressions ) }
 				delta={ changes ? changes.unique_impressions : undefined }
 			/>
 			<StatCard
-				label={ __( 'Clicks', 'yourwordpressad' ) }
+				label={ __( 'Clicks', 'yoursiteads' ) }
 				value={ num( totals.clicks ) }
 				delta={ changes ? changes.clicks : undefined }
 			/>
 			<StatCard
 				accent
-				label={ __( 'CTR', 'yourwordpressad' ) }
+				label={ __( 'CTR', 'yoursiteads' ) }
 				value={ pct( totals.ctr ) }
 				delta={ changes ? changes.ctr : undefined }
-				deltaUnit={ __( 'pts', 'yourwordpressad' ) }
+				deltaUnit={ __( 'pts', 'yoursiteads' ) }
 				deltaDigits={ 2 }
 			/>
 		</div>
@@ -286,16 +286,16 @@ export function useConfirm() {
 			size="small"
 		>
 			<p>{ state.message }</p>
-			<div className="ywa-modal-actions">
+			<div className="ysa-modal-actions">
 				<Button variant="tertiary" onClick={ () => close( false ) }>
-					{ __( 'Cancel', 'yourwordpressad' ) }
+					{ __( 'Cancel', 'yoursiteads' ) }
 				</Button>
 				<Button
 					variant="primary"
 					isDestructive={ state.destructive }
 					onClick={ () => close( true ) }
 				>
-					{ state.confirmLabel || __( 'Confirm', 'yourwordpressad' ) }
+					{ state.confirmLabel || __( 'Confirm', 'yoursiteads' ) }
 				</Button>
 			</div>
 		</Modal>
@@ -308,9 +308,9 @@ export function useConfirm() {
 export function DateRange( { value, onChange } ) {
 	const [ preset, setPreset ] = useState( value.preset || '30' );
 	return (
-		<div className="ywa-daterange">
+		<div className="ysa-daterange">
 			<SelectControl
-				label={ __( 'Date range', 'yourwordpressad' ) }
+				label={ __( 'Date range', 'yoursiteads' ) }
 				hideLabelFromVision
 				value={ preset }
 				options={ PRESETS }
@@ -328,7 +328,7 @@ export function DateRange( { value, onChange } ) {
 				<>
 					<TextControl
 						type="date"
-						label={ __( 'From', 'yourwordpressad' ) }
+						label={ __( 'From', 'yoursiteads' ) }
 						hideLabelFromVision
 						value={ value.from }
 						max={ value.to }
@@ -340,7 +340,7 @@ export function DateRange( { value, onChange } ) {
 					<span aria-hidden="true">–</span>
 					<TextControl
 						type="date"
-						label={ __( 'To', 'yourwordpressad' ) }
+						label={ __( 'To', 'yoursiteads' ) }
 						hideLabelFromVision
 						value={ value.to }
 						min={ value.from }
@@ -375,8 +375,8 @@ export function Table( {
 	if ( ! rows || ! rows.length ) {
 		return (
 			empty || (
-				<p className="ywa-muted ywa-pad">
-					{ __( 'No data yet.', 'yourwordpressad' ) }
+				<p className="ysa-muted ysa-pad">
+					{ __( 'No data yet.', 'yoursiteads' ) }
 				</p>
 			)
 		);
@@ -384,17 +384,17 @@ export function Table( {
 	const allSelected =
 		selectable && rows.every( ( r ) => selected.includes( r[ rowKey ] ) );
 	return (
-		<div className="ywa-table-wrap">
-			<table className="ywa-table">
+		<div className="ysa-table-wrap">
+			<table className="ysa-table">
 				<thead>
 					<tr>
 						{ selectable && (
-							<th className="ywa-check">
+							<th className="ysa-check">
 								<input
 									type="checkbox"
 									aria-label={ __(
 										'Select all',
-										'yourwordpressad'
+										'yoursiteads'
 									) }
 									checked={ allSelected }
 									onChange={ () =>
@@ -428,7 +428,7 @@ export function Table( {
 									{ c.sort && onSort ? (
 										<button
 											type="button"
-											className="ywa-sort"
+											className="ysa-sort"
 											onClick={ () =>
 												onSort( {
 													orderby: c.sort,
@@ -466,12 +466,12 @@ export function Table( {
 							}
 						>
 							{ selectable && (
-								<td className="ywa-check">
+								<td className="ysa-check">
 									<input
 										type="checkbox"
 										aria-label={ __(
 											'Select row',
-											'yourwordpressad'
+											'yoursiteads'
 										) }
 										checked={ selected.includes(
 											r[ rowKey ]
@@ -519,11 +519,11 @@ export function Table( {
 export function Pagination( { page, totalPages, total, onChange } ) {
 	if ( totalPages <= 1 ) {
 		return total ? (
-			<p className="ywa-muted ywa-pager">
+			<p className="ysa-muted ysa-pager">
 				{ sprintf(
 					/* translators: %d: count */ __(
 						'%d items',
-						'yourwordpressad'
+						'yoursiteads'
 					),
 					total
 				) }
@@ -531,12 +531,12 @@ export function Pagination( { page, totalPages, total, onChange } ) {
 		) : null;
 	}
 	return (
-		<div className="ywa-pager">
-			<span className="ywa-muted">
+		<div className="ysa-pager">
+			<span className="ysa-muted">
 				{ sprintf(
 					/* translators: 1: total, 2: page, 3: pages */ __(
 						'%1$d items · page %2$d of %3$d',
-						'yourwordpressad'
+						'yoursiteads'
 					),
 					total,
 					page,
@@ -549,7 +549,7 @@ export function Pagination( { page, totalPages, total, onChange } ) {
 				disabled={ page <= 1 }
 				onClick={ () => onChange( page - 1 ) }
 			>
-				{ __( 'Previous', 'yourwordpressad' ) }
+				{ __( 'Previous', 'yoursiteads' ) }
 			</Button>
 			<Button
 				variant="secondary"
@@ -557,7 +557,7 @@ export function Pagination( { page, totalPages, total, onChange } ) {
 				disabled={ page >= totalPages }
 				onClick={ () => onChange( page + 1 ) }
 			>
-				{ __( 'Next', 'yourwordpressad' ) }
+				{ __( 'Next', 'yoursiteads' ) }
 			</Button>
 		</div>
 	);
@@ -606,13 +606,13 @@ export function useAsync( fn, deps = [] ) {
 
 export function Field( { label, help, error, children } ) {
 	return (
-		<div className={ 'ywa-field' + ( error ? ' has-error' : '' ) }>
-			{ label && <span className="ywa-field__label">{ label }</span> }
+		<div className={ 'ysa-field' + ( error ? ' has-error' : '' ) }>
+			{ label && <span className="ysa-field__label">{ label }</span> }
 			{ children }
 			{ error ? (
-				<p className="ywa-field__error">{ error }</p>
+				<p className="ysa-field__error">{ error }</p>
 			) : (
-				help && <p className="ywa-field__help">{ help }</p>
+				help && <p className="ysa-field__help">{ help }</p>
 			) }
 		</div>
 	);
@@ -621,9 +621,9 @@ export function Field( { label, help, error, children } ) {
 export function CopyField( { value, label } ) {
 	const notify = useToast();
 	return (
-		<div className="ywa-copy">
-			{ label && <span className="ywa-field__label">{ label }</span> }
-			<div className="ywa-copy__row">
+		<div className="ysa-copy">
+			{ label && <span className="ysa-field__label">{ label }</span> }
+			<div className="ysa-copy__row">
 				<code>{ value }</code>
 				<Button
 					variant="secondary"
@@ -636,14 +636,14 @@ export function CopyField( { value, label } ) {
 									notify(
 										__(
 											'Copied to clipboard.',
-											'yourwordpressad'
+											'yoursiteads'
 										)
 									)
 								);
 						}
 					} }
 				>
-					{ __( 'Copy', 'yourwordpressad' ) }
+					{ __( 'Copy', 'yoursiteads' ) }
 				</Button>
 			</div>
 		</div>

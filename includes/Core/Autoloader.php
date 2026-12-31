@@ -3,10 +3,10 @@
  * PSR-4 autoloader. The plugin ships without a Composer runtime dependency so
  * it can be installed through the standard WordPress plugin uploader.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Core;
+namespace YourSiteAds\Core;
 
 defined( 'ABSPATH' ) || exit;
 

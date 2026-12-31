@@ -2,10 +2,10 @@
 /**
  * Shared sanitization helpers.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Support;
+namespace YourSiteAds\Support;
 
 defined( 'ABSPATH' ) || exit;
 

@@ -1,4 +1,4 @@
-# YourWordpressAd: Product Requirements Document
+# YourSiteAds: Product Requirements Document
 
 **Positioning:** Your Website. Your Advertisements. Your Analytics.
 
@@ -7,7 +7,7 @@
 WordPress site owners who sell or run their own advertising (sponsors, house ads,
 affiliate banners, local businesses) usually choose between third-party ad
 networks, which take control and revenue share, and simple "banner widget"
-plugins, which have no delivery logic or trustworthy analytics. YourWordpressAd
+plugins, which have no delivery logic or trustworthy analytics. YourSiteAds
 fills the gap: a self-hosted ad server for WordPress with transparent delivery,
 targeting, privacy-respecting tracking, and reporting.
 

@@ -2,15 +2,15 @@
 /**
  * Base test case with factories and state resets.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Tests;
+namespace YourSiteAds\Tests;
 
 use WP_UnitTestCase;
-use YourWordpressAd\Core\Clock;
-use YourWordpressAd\Database\Tables;
-use YourWordpressAd\Settings\Settings;
+use YourSiteAds\Core\Clock;
+use YourSiteAds\Database\Tables;
+use YourSiteAds\Settings\Settings;
 
 /**
  * Base class.
@@ -23,12 +23,12 @@ abstract class TestCase extends WP_UnitTestCase {
 		parent::set_up();
 		Clock::freeze( null );
 		delete_option( Settings::OPTION );
-		delete_option( 'ywa_last_aggregated_event' );
-		delete_option( 'ywa_aggregation_lock' );
+		delete_option( 'yoursiteads_last_aggregated_event' );
+		delete_option( 'yoursiteads_aggregation_lock' );
 		$this->reset_plugin();
 		$_SERVER['HTTP_USER_AGENT'] = self::UA;
 		$_SERVER['REMOTE_ADDR']     = '203.0.113.10';
-		unset( $_COOKIE['ywa_fc'] );
+		unset( $_COOKIE['yoursiteads_fc'] );
 	}
 
 	public function tear_down(): void {
@@ -40,7 +40,7 @@ abstract class TestCase extends WP_UnitTestCase {
 	 * Clear memoized plugin state.
 	 */
 	protected function reset_plugin(): void {
-		$p = ywa();
+		$p = yoursiteads();
 		$p->settings->flush();
 		$p->strategies->reset();
 		$p->index->invalidate();
@@ -55,7 +55,7 @@ abstract class TestCase extends WP_UnitTestCase {
 	 * @param array<string,mixed> $values Values.
 	 */
 	protected function settings( array $values ): void {
-		ywa()->settings->update( $values );
+		yoursiteads()->settings->update( $values );
 		$this->reset_plugin();
 	}
 
@@ -66,7 +66,7 @@ abstract class TestCase extends WP_UnitTestCase {
 	 * @return array<string,mixed>
 	 */
 	protected function ad( array $overrides = array() ): array {
-		$ad = ywa()->ad_service->create(
+		$ad = yoursiteads()->ad_service->create(
 			array_merge(
 				array(
 					'title'           => 'Test ad ' . wp_generate_password( 6, false ),
@@ -93,7 +93,7 @@ abstract class TestCase extends WP_UnitTestCase {
 	 * @return array<string,mixed>
 	 */
 	protected function placement( array $ad_ids = array(), array $overrides = array() ): array {
-		$p = ywa()->placement_service->create(
+		$p = yoursiteads()->placement_service->create(
 			array_merge(
 				array(
 					'name'     => 'Placement ' . wp_generate_password( 6, false ),
@@ -134,7 +134,7 @@ abstract class TestCase extends WP_UnitTestCase {
 			)
 		);
 		$wpdb->query( $wpdb->prepare( 'UPDATE ' . Tables::ads() . ' SET total_impressions = total_impressions + %d, total_clicks = total_clicks + %d WHERE id = %d', $impressions, $clicks, $ad_id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-		ywa()->index->invalidate_counters();
+		yoursiteads()->index->invalidate_counters();
 	}
 
 	/**

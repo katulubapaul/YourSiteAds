@@ -1,25 +1,25 @@
 <?php
 /**
- * /ywa/v1/settings, /ywa/v1/meta, /ywa/v1/tools
+ * /yoursiteads/v1/settings, /yoursiteads/v1/meta, /yoursiteads/v1/tools
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Rest;
+namespace YourSiteAds\Rest;
 
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
-use YourWordpressAd\Ads\AdService;
-use YourWordpressAd\Analytics\Aggregator;
-use YourWordpressAd\Analytics\Retention;
-use YourWordpressAd\Campaigns\CampaignService;
-use YourWordpressAd\Core\Cron;
-use YourWordpressAd\Delivery\DeliveryIndex;
-use YourWordpressAd\Delivery\Engine;
-use YourWordpressAd\Delivery\StrategyRegistry;
-use YourWordpressAd\Placements\PlacementService;
-use YourWordpressAd\Settings\Settings;
+use YourSiteAds\Ads\AdService;
+use YourSiteAds\Analytics\Aggregator;
+use YourSiteAds\Analytics\Retention;
+use YourSiteAds\Campaigns\CampaignService;
+use YourSiteAds\Core\Cron;
+use YourSiteAds\Delivery\DeliveryIndex;
+use YourSiteAds\Delivery\Engine;
+use YourSiteAds\Delivery\StrategyRegistry;
+use YourSiteAds\Placements\PlacementService;
+use YourSiteAds\Settings\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -130,7 +130,7 @@ class SettingsController extends BaseController {
 		$next = wp_next_scheduled( Cron::AGGREGATE_HOOK );
 		return new WP_REST_Response(
 			array(
-				'version'          => YWA_VERSION,
+				'version'          => YOURSITEADS_VERSION,
 				'default_strategy' => $this->settings->get( 'default_strategy' ),
 				'strategies'       => $this->strategies->describe(),
 				'types'            => $types,
@@ -140,7 +140,7 @@ class SettingsController extends BaseController {
 				'ad_statuses'      => AdService::statuses(),
 				'objectives'       => CampaignService::objectives(),
 				'reasons'          => Engine::reasons(),
-				'can_manage'       => current_user_can( \YourWordpressAd\Core\Capabilities::MANAGE ),
+				'can_manage'       => current_user_can( \YourSiteAds\Core\Capabilities::MANAGE ),
 				'unfiltered_html'  => current_user_can( 'unfiltered_html' ),
 				'pending_events'   => $this->aggregator->pending(),
 				'next_aggregation' => $next ? gmdate( 'c', (int) $next ) : null,
@@ -160,15 +160,15 @@ class SettingsController extends BaseController {
 			case 'aggregate':
 				$n = $this->aggregator->run();
 				/* translators: %d: number of events. */
-				return new WP_REST_Response( array( 'message' => sprintf( _n( '%d event aggregated.', '%d events aggregated.', $n, 'yourwordpressad' ), $n ) ) );
+				return new WP_REST_Response( array( 'message' => sprintf( _n( '%d event aggregated.', '%d events aggregated.', $n, 'yoursiteads' ), $n ) ) );
 			case 'retention':
 				$r = $this->retention->run();
 				/* translators: 1: events, 2: stats rows. */
-				return new WP_REST_Response( array( 'message' => sprintf( __( 'Removed %1$d raw events and %2$d daily statistic rows.', 'yourwordpressad' ), $r['events'], $r['stats'] ) ) );
+				return new WP_REST_Response( array( 'message' => sprintf( __( 'Removed %1$d raw events and %2$d daily statistic rows.', 'yoursiteads' ), $r['events'], $r['stats'] ) ) );
 			default:
 				$this->index->invalidate();
 				$this->index->invalidate_counters();
-				return new WP_REST_Response( array( 'message' => __( 'Delivery cache cleared.', 'yourwordpressad' ) ) );
+				return new WP_REST_Response( array( 'message' => __( 'Delivery cache cleared.', 'yoursiteads' ) ) );
 		}
 	}
 }

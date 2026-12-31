@@ -2,10 +2,10 @@
 /**
  * Automated traffic detection.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Tracking;
+namespace YourSiteAds\Tracking;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -33,6 +33,6 @@ final class BotDetector {
 		 * @param bool   $is_bot     Result.
 		 * @param string $user_agent UA.
 		 */
-		return (bool) apply_filters( 'ywa_is_bot', $is_bot, $ua );
+		return (bool) apply_filters( 'yoursiteads_is_bot', $is_bot, $ua );
 	}
 }

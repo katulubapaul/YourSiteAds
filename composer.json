@@ -1,6 +1,6 @@
 {
-	"name": "katulubapaul/yourwordpressad",
-	"description": "YourWordpressAd: open-source smart advertising management for WordPress.",
+	"name": "katulubapaul/yoursiteads",
+	"description": "YourSiteAds: open-source smart advertising management for WordPress.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
 	"require": {

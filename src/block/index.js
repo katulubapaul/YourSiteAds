@@ -1,5 +1,5 @@
 /**
- * Gutenberg block: yourwordpressad/placement (rendered on the server).
+ * Gutenberg block: yoursiteads/placement (rendered on the server).
  */
 import { registerBlockType } from '@wordpress/blocks';
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
@@ -13,6 +13,22 @@ import { useEffect, useState } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
 import { __, sprintf } from '@wordpress/i18n';
 import metadata from './block.json';
+
+const icon = (
+	<svg
+		viewBox="0 0 64 64"
+		xmlns="http://www.w3.org/2000/svg"
+		aria-hidden="true"
+	>
+		<rect width="64" height="64" rx="14" fill="#2563eb" />
+		<rect x="9" y="14" width="46" height="37" rx="5" fill="#fff" />
+		<rect x="9" y="14" width="46" height="8" rx="5" fill="#dbeafe" />
+		<rect x="16" y="37" width="6" height="9" rx="1.5" fill="#1d4ed8" />
+		<rect x="25" y="32" width="6" height="14" rx="1.5" fill="#1d4ed8" />
+		<rect x="34" y="27" width="6" height="19" rx="1.5" fill="#1d4ed8" />
+		<circle cx="47" cy="31" r="5" fill="#f59e0b" />
+	</svg>
+);
 
 function useOptions( path ) {
 	const [ items, setItems ] = useState( null );
@@ -30,20 +46,20 @@ function useOptions( path ) {
 
 function Edit( { attributes, setAttributes } ) {
 	const { placementId, adId } = attributes;
-	const placements = useOptions( '/ywa/v1/placements?per_page=200' );
-	const ads = useOptions( '/ywa/v1/ads?per_page=200&status=active' );
+	const placements = useOptions( '/yoursiteads/v1/placements?per_page=200' );
+	const ads = useOptions( '/yoursiteads/v1/ads?per_page=200&status=active' );
 	const blockProps = useBlockProps();
 
 	const mode = adId ? 'ad' : 'placement';
 	const placementOptions = [
-		{ value: 0, label: __( '— Select a placement —', 'yourwordpressad' ) },
+		{ value: 0, label: __( '— Select a placement —', 'yoursiteads' ) },
 	].concat(
 		( placements || [] ).map( ( p ) => ( { value: p.id, label: p.name } ) )
 	);
 	const adOptions = [
 		{
 			value: 0,
-			label: __( '— Select an advertisement —', 'yourwordpressad' ),
+			label: __( '— Select an advertisement —', 'yoursiteads' ),
 		},
 	].concat(
 		( ads || [] ).map( ( a ) => ( { value: a.id, label: a.title } ) )
@@ -56,22 +72,19 @@ function Edit( { attributes, setAttributes } ) {
 	const controls = (
 		<>
 			<SelectControl
-				label={ __( 'Show', 'yourwordpressad' ) }
+				label={ __( 'Show', 'yoursiteads' ) }
 				value={ mode }
 				options={ [
 					{
 						value: 'placement',
 						label: __(
 							'A placement (rotating ads)',
-							'yourwordpressad'
+							'yoursiteads'
 						),
 					},
 					{
 						value: 'ad',
-						label: __(
-							'A single advertisement',
-							'yourwordpressad'
-						),
+						label: __( 'A single advertisement', 'yoursiteads' ),
 					},
 				] }
 				onChange={ ( v ) =>
@@ -85,7 +98,7 @@ function Edit( { attributes, setAttributes } ) {
 			/>
 			{ mode === 'placement' ? (
 				<SelectControl
-					label={ __( 'Placement', 'yourwordpressad' ) }
+					label={ __( 'Placement', 'yoursiteads' ) }
 					value={ placementId }
 					options={ placementOptions }
 					onChange={ ( v ) =>
@@ -95,7 +108,7 @@ function Edit( { attributes, setAttributes } ) {
 				/>
 			) : (
 				<SelectControl
-					label={ __( 'Advertisement', 'yourwordpressad' ) }
+					label={ __( 'Advertisement', 'yoursiteads' ) }
 					value={ adId }
 					options={ adOptions }
 					onChange={ ( v ) =>
@@ -107,17 +120,17 @@ function Edit( { attributes, setAttributes } ) {
 		</>
 	);
 
-	let label = __( 'Choose what to display.', 'yourwordpressad' );
+	let label = __( 'Choose what to display.', 'yoursiteads' );
 	if ( selectedPlacement ) {
 		label = sprintf(
 			/* translators: %s: placement name */
-			__( 'Placement: %s', 'yourwordpressad' ),
+			__( 'Placement: %s', 'yoursiteads' ),
 			selectedPlacement.name
 		);
 	} else if ( selectedAd ) {
 		label = sprintf(
 			/* translators: %s: ad title */
-			__( 'Advertisement: %s', 'yourwordpressad' ),
+			__( 'Advertisement: %s', 'yoursiteads' ),
 			selectedAd.title
 		);
 	}
@@ -126,14 +139,14 @@ function Edit( { attributes, setAttributes } ) {
 		<div { ...blockProps }>
 			<InspectorControls>
 				<PanelBody
-					title={ __( 'Advertisement settings', 'yourwordpressad' ) }
+					title={ __( 'Advertisement settings', 'yoursiteads' ) }
 				>
 					{ controls }
 				</PanelBody>
 			</InspectorControls>
 			<Placeholder
-				icon="megaphone"
-				label="YourWordpressAd"
+				icon={ icon }
+				label="YourSiteAds"
 				instructions={ label }
 			>
 				{ placements === null || ads === null ? (
@@ -145,7 +158,7 @@ function Edit( { attributes, setAttributes } ) {
 					<p style={ { margin: 0, opacity: 0.7 } }>
 						{ __(
 							'Ads are selected live for each visitor on the published page.',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 					</p>
 				) : null }
@@ -155,6 +168,7 @@ function Edit( { attributes, setAttributes } ) {
 }
 
 registerBlockType( metadata.name, {
+	icon,
 	edit: Edit,
 	save: () => null,
 } );

@@ -2,18 +2,18 @@
 /**
  * Advertisement lifecycle: validation, create, update, duplicate, status, delete.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Ads;
+namespace YourSiteAds\Ads;
 
 use WP_Error;
-use YourWordpressAd\Campaigns\CampaignRepository;
-use YourWordpressAd\Advertisers\AdvertiserRepository;
-use YourWordpressAd\Placements\PlacementRepository;
-use YourWordpressAd\Targeting\TargetingRules;
-use YourWordpressAd\Database\Tables;
-use YourWordpressAd\Support\Sanitize;
+use YourSiteAds\Campaigns\CampaignRepository;
+use YourSiteAds\Advertisers\AdvertiserRepository;
+use YourSiteAds\Placements\PlacementRepository;
+use YourSiteAds\Targeting\TargetingRules;
+use YourSiteAds\Database\Tables;
+use YourSiteAds\Support\Sanitize;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -50,17 +50,17 @@ class AdService {
 	 */
 	public static function types(): array {
 		/**
-		 * Filters available advertisement types. Register a type here and render it via `ywa_render_ad`.
+		 * Filters available advertisement types. Register a type here and render it via `yoursiteads_render_ad`.
 		 *
 		 * @param array<string,string> $types Type => label.
 		 */
 		return (array) apply_filters(
-			'ywa_ad_types',
+			'yoursiteads_ad_types',
 			array(
-				'image'      => __( 'Image / banner', 'yourwordpressad' ),
-				'text'       => __( 'Text', 'yourwordpressad' ),
-				'html'       => __( 'HTML / script', 'yourwordpressad' ),
-				'responsive' => __( 'Responsive (per-device creatives)', 'yourwordpressad' ),
+				'image'      => __( 'Image / banner', 'yoursiteads' ),
+				'text'       => __( 'Text', 'yoursiteads' ),
+				'html'       => __( 'HTML / script', 'yoursiteads' ),
+				'responsive' => __( 'Responsive (per-device creatives)', 'yoursiteads' ),
 			)
 		);
 	}
@@ -97,13 +97,13 @@ class AdService {
 
 		$id = $this->ads->insert( $data );
 		if ( ! $id ) {
-			return new WP_Error( 'ywa_db_error', __( 'The advertisement could not be saved.', 'yourwordpressad' ), array( 'status' => 500 ) );
+			return new WP_Error( 'yoursiteads_db_error', __( 'The advertisement could not be saved.', 'yoursiteads' ), array( 'status' => 500 ) );
 		}
 		if ( is_array( $placement_ids ) ) {
 			$this->placements->set_placements_for_ad( $id, $placement_ids );
 		}
 		$ad = $this->get( $id );
-		do_action( 'ywa_ad_saved', $ad, true );
+		do_action( 'yoursiteads_ad_saved', $ad, true );
 		return $ad;
 	}
 
@@ -117,7 +117,7 @@ class AdService {
 	public function update( int $id, array $input ) {
 		$existing = $this->ads->find( $id );
 		if ( ! $existing ) {
-			return new WP_Error( 'ywa_not_found', __( 'Advertisement not found.', 'yourwordpressad' ), array( 'status' => 404 ) );
+			return new WP_Error( 'yoursiteads_not_found', __( 'Advertisement not found.', 'yoursiteads' ), array( 'status' => 404 ) );
 		}
 		$data = $this->validate( $input, $existing );
 		if ( is_wp_error( $data ) ) {
@@ -131,7 +131,7 @@ class AdService {
 			$this->placements->set_placements_for_ad( $id, $placement_ids );
 		}
 		$ad = $this->get( $id );
-		do_action( 'ywa_ad_saved', $ad, false );
+		do_action( 'yoursiteads_ad_saved', $ad, false );
 		return $ad;
 	}
 
@@ -144,7 +144,7 @@ class AdService {
 	 */
 	public function set_status( int $id, string $status ) {
 		if ( ! in_array( $status, self::statuses(), true ) ) {
-			return new WP_Error( 'ywa_invalid_status', __( 'Invalid status.', 'yourwordpressad' ), array( 'status' => 400 ) );
+			return new WP_Error( 'yoursiteads_invalid_status', __( 'Invalid status.', 'yoursiteads' ), array( 'status' => 400 ) );
 		}
 		return $this->update( $id, array( 'status' => $status ) );
 	}
@@ -158,12 +158,12 @@ class AdService {
 	public function duplicate( int $id ) {
 		$ad = $this->get( $id );
 		if ( ! $ad ) {
-			return new WP_Error( 'ywa_not_found', __( 'Advertisement not found.', 'yourwordpressad' ), array( 'status' => 404 ) );
+			return new WP_Error( 'yoursiteads_not_found', __( 'Advertisement not found.', 'yoursiteads' ), array( 'status' => 404 ) );
 		}
 		$copy = $ad;
 		unset( $copy['id'], $copy['created_at'], $copy['updated_at'] );
 		/* translators: %s: original advertisement title. */
-		$copy['title']             = sprintf( __( '%s (copy)', 'yourwordpressad' ), $ad['title'] );
+		$copy['title']             = sprintf( __( '%s (copy)', 'yoursiteads' ), $ad['title'] );
 		$copy['status']            = self::STATUS_DRAFT;
 		$copy['total_impressions'] = 0;
 		$copy['total_clicks']      = 0;
@@ -173,11 +173,11 @@ class AdService {
 
 		$new_id = $this->ads->insert( $copy );
 		if ( ! $new_id ) {
-			return new WP_Error( 'ywa_db_error', __( 'The advertisement could not be duplicated.', 'yourwordpressad' ), array( 'status' => 500 ) );
+			return new WP_Error( 'yoursiteads_db_error', __( 'The advertisement could not be duplicated.', 'yoursiteads' ), array( 'status' => 500 ) );
 		}
 		$this->placements->set_placements_for_ad( $new_id, $placement_ids );
 		$new = $this->get( $new_id );
-		do_action( 'ywa_ad_saved', $new, true );
+		do_action( 'yoursiteads_ad_saved', $new, true );
 		return $new;
 	}
 
@@ -205,7 +205,7 @@ class AdService {
 			array( '%s', '%d' )
 		);
 		$this->ads->delete( $id );
-		do_action( 'ywa_ad_deleted', $id, $ad );
+		do_action( 'yoursiteads_ad_deleted', $id, $ad );
 		return true;
 	}
 
@@ -274,13 +274,13 @@ class AdService {
 				case 'type':
 					$data['type'] = (string) $value;
 					if ( ! array_key_exists( $data['type'], self::types() ) ) {
-						$errors->add( 'type', __( 'Unknown advertisement type.', 'yourwordpressad' ) );
+						$errors->add( 'type', __( 'Unknown advertisement type.', 'yoursiteads' ) );
 					}
 					break;
 				case 'status':
 					$data['status'] = (string) $value;
 					if ( ! in_array( $data['status'], self::statuses(), true ) ) {
-						$errors->add( 'status', __( 'Invalid status.', 'yourwordpressad' ) );
+						$errors->add( 'status', __( 'Invalid status.', 'yoursiteads' ) );
 					}
 					break;
 				case 'destination_url':
@@ -289,7 +289,7 @@ class AdService {
 				case 'image_mobile_url':
 					$data[ $key ] = Sanitize::url( $value );
 					if ( '' !== trim( (string) $value ) && '' === $data[ $key ] ) {
-						$errors->add( $key, __( 'Please enter a valid http(s) URL.', 'yourwordpressad' ) );
+						$errors->add( $key, __( 'Please enter a valid http(s) URL.', 'yoursiteads' ) );
 					}
 					break;
 				case 'html':
@@ -324,7 +324,7 @@ class AdService {
 				case 'end_at':
 					$parsed = Sanitize::datetime( $value );
 					if ( false === $parsed ) {
-						$errors->add( $key, __( 'Invalid date.', 'yourwordpressad' ) );
+						$errors->add( $key, __( 'Invalid date.', 'yoursiteads' ) );
 					} else {
 						$data[ $key ] = $parsed;
 					}
@@ -344,24 +344,24 @@ class AdService {
 		$merged = array_merge( $existing ?? $defaults, $data );
 
 		if ( '' === $merged['title'] ) {
-			$errors->add( 'title', __( 'A title is required.', 'yourwordpressad' ) );
+			$errors->add( 'title', __( 'A title is required.', 'yoursiteads' ) );
 		}
 		if ( ! empty( $merged['campaign_id'] ) ) {
 			$campaign = $this->campaigns->find( (int) $merged['campaign_id'] );
 			if ( ! $campaign ) {
-				$errors->add( 'campaign_id', __( 'The selected campaign does not exist.', 'yourwordpressad' ) );
+				$errors->add( 'campaign_id', __( 'The selected campaign does not exist.', 'yoursiteads' ) );
 			} elseif ( empty( $merged['advertiser_id'] ) && $campaign['advertiser_id'] ) {
 				$data['advertiser_id'] = $campaign['advertiser_id'];
 			}
 		}
 		if ( ! empty( $merged['advertiser_id'] ) && ! $this->advertisers->find( (int) $merged['advertiser_id'] ) ) {
-			$errors->add( 'advertiser_id', __( 'The selected advertiser does not exist.', 'yourwordpressad' ) );
+			$errors->add( 'advertiser_id', __( 'The selected advertiser does not exist.', 'yoursiteads' ) );
 		}
 		if ( $merged['start_at'] && $merged['end_at'] && strtotime( $merged['end_at'] ) <= strtotime( $merged['start_at'] ) ) {
-			$errors->add( 'end_at', __( 'The end date must be after the start date.', 'yourwordpressad' ) );
+			$errors->add( 'end_at', __( 'The end date must be after the start date.', 'yoursiteads' ) );
 		}
 		if ( $merged['daily_impression_limit'] && $merged['total_impression_limit'] && $merged['daily_impression_limit'] > $merged['total_impression_limit'] ) {
-			$errors->add( 'daily_impression_limit', __( 'The daily limit cannot exceed the total limit.', 'yourwordpressad' ) );
+			$errors->add( 'daily_impression_limit', __( 'The daily limit cannot exceed the total limit.', 'yoursiteads' ) );
 		}
 
 		// Creative requirements only block activation; drafts may be incomplete.
@@ -382,7 +382,7 @@ class AdService {
 		 * @param array      $data     Sanitized changes.
 		 * @param array|null $existing Existing ad.
 		 */
-		return (array) apply_filters( 'ywa_validate_ad', $data, $existing );
+		return (array) apply_filters( 'yoursiteads_validate_ad', $data, $existing );
 	}
 
 	/**
@@ -397,23 +397,23 @@ class AdService {
 			case 'image':
 			case 'responsive':
 				if ( '' === $ad['image_url'] ) {
-					$errors['image_url'] = __( 'An image is required before the ad can be activated.', 'yourwordpressad' );
+					$errors['image_url'] = __( 'An image is required before the ad can be activated.', 'yoursiteads' );
 				}
 				if ( '' === $ad['destination_url'] ) {
-					$errors['destination_url'] = __( 'A destination URL is required before the ad can be activated.', 'yourwordpressad' );
+					$errors['destination_url'] = __( 'A destination URL is required before the ad can be activated.', 'yoursiteads' );
 				}
 				break;
 			case 'text':
 				if ( '' === $ad['headline'] ) {
-					$errors['headline'] = __( 'A headline is required before the ad can be activated.', 'yourwordpressad' );
+					$errors['headline'] = __( 'A headline is required before the ad can be activated.', 'yoursiteads' );
 				}
 				if ( '' === $ad['destination_url'] ) {
-					$errors['destination_url'] = __( 'A destination URL is required before the ad can be activated.', 'yourwordpressad' );
+					$errors['destination_url'] = __( 'A destination URL is required before the ad can be activated.', 'yoursiteads' );
 				}
 				break;
 			case 'html':
 				if ( '' === trim( (string) $ad['html'] ) ) {
-					$errors['html'] = __( 'HTML code is required before the ad can be activated.', 'yourwordpressad' );
+					$errors['html'] = __( 'HTML code is required before the ad can be activated.', 'yoursiteads' );
 				}
 				break;
 		}

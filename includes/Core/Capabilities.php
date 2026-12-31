@@ -2,10 +2,10 @@
 /**
  * Custom capabilities.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Core;
+namespace YourSiteAds\Core;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,12 +17,12 @@ final class Capabilities {
 	/**
 	 * Create/edit/delete ads, campaigns, advertisers, placements and settings.
 	 */
-	public const MANAGE = 'ywa_manage_ads';
+	public const MANAGE = 'yoursiteads_manage_ads';
 
 	/**
 	 * View analytics and reports, create share links.
 	 */
-	public const REPORTS = 'ywa_view_reports';
+	public const REPORTS = 'yoursiteads_view_reports';
 
 	/**
 	 * Grant capabilities to administrators.
@@ -36,7 +36,7 @@ final class Capabilities {
 		/**
 		 * Fires after default capabilities are granted, to grant them to other roles.
 		 */
-		do_action( 'ywa_grant_capabilities' );
+		do_action( 'yoursiteads_grant_capabilities' );
 	}
 
 	/**

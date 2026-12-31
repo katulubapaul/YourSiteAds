@@ -2,50 +2,50 @@
 /**
  * Delivery engine: eligibility, scheduling, limits and strategies.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Tests\Integration;
+namespace YourSiteAds\Tests\Integration;
 
-use YourWordpressAd\Core\Clock;
-use YourWordpressAd\Delivery\Pacing;
-use YourWordpressAd\Delivery\RandomSource;
-use YourWordpressAd\Targeting\Context;
-use YourWordpressAd\Tests\TestCase;
+use YourSiteAds\Core\Clock;
+use YourSiteAds\Delivery\Pacing;
+use YourSiteAds\Delivery\RandomSource;
+use YourSiteAds\Targeting\Context;
+use YourSiteAds\Tests\TestCase;
 
 /**
- * @covers \YourWordpressAd\Delivery\Engine
- * @covers \YourWordpressAd\Delivery\Strategies\PriorityStrategy
- * @covers \YourWordpressAd\Delivery\Strategies\WeightedStrategy
- * @covers \YourWordpressAd\Delivery\Strategies\EvenStrategy
- * @covers \YourWordpressAd\Delivery\Strategies\RandomStrategy
- * @covers \YourWordpressAd\Delivery\Strategies\PerformanceStrategy
+ * @covers \YourSiteAds\Delivery\Engine
+ * @covers \YourSiteAds\Delivery\Strategies\PriorityStrategy
+ * @covers \YourSiteAds\Delivery\Strategies\WeightedStrategy
+ * @covers \YourSiteAds\Delivery\Strategies\EvenStrategy
+ * @covers \YourSiteAds\Delivery\Strategies\RandomStrategy
+ * @covers \YourSiteAds\Delivery\Strategies\PerformanceStrategy
  */
 class DeliveryEngineTest extends TestCase {
 
 	private function eligible_ids( array $placement, ?Context $ctx = null ): array {
-		$p = ywa()->placements->find( $placement['id'] );
-		return array_keys( ywa()->engine->evaluate( $p, $ctx ?? new Context() )['eligible'] );
+		$p = yoursiteads()->placements->find( $placement['id'] );
+		return array_keys( yoursiteads()->engine->evaluate( $p, $ctx ?? new Context() )['eligible'] );
 	}
 
 	private function reasons( array $placement, ?Context $ctx = null ): array {
-		$p = ywa()->placements->find( $placement['id'] );
-		return ywa()->engine->evaluate( $p, $ctx ?? new Context() )['rejected'];
+		$p = yoursiteads()->placements->find( $placement['id'] );
+		return yoursiteads()->engine->evaluate( $p, $ctx ?? new Context() )['rejected'];
 	}
 
 	/**
 	 * Count selections over many draws.
 	 */
 	private function draws( array $placement, int $n = 3000, int $seed = 7 ): array {
-		ywa()->engine->set_random( new RandomSource( $seed ) );
-		$p      = ywa()->placements->find( $placement['id'] );
+		yoursiteads()->engine->set_random( new RandomSource( $seed ) );
+		$p      = yoursiteads()->placements->find( $placement['id'] );
 		$counts = array();
 		for ( $i = 0; $i < $n; $i++ ) {
-			foreach ( ywa()->engine->select( $p, new Context() ) as $ad ) {
+			foreach ( yoursiteads()->engine->select( $p, new Context() ) as $ad ) {
 				$counts[ $ad['id'] ] = ( $counts[ $ad['id'] ] ?? 0 ) + 1;
 			}
 		}
-		ywa()->engine->set_random( new RandomSource() );
+		yoursiteads()->engine->set_random( new RandomSource() );
 		return $counts;
 	}
 
@@ -69,14 +69,14 @@ class DeliveryEngineTest extends TestCase {
 				'end_at'   => '2030-06-30 00:00:00',
 			)
 		);
-		$campaign = ywa()->campaign_service->create(
+		$campaign = yoursiteads()->campaign_service->create(
 			array(
 				'name'     => 'Summer',
 				'start_at' => '2030-06-20 00:00:00',
 			)
 		);
 		$in_future_campaign = $this->ad( array( 'campaign_id' => $campaign['id'] ) );
-		$paused_campaign    = ywa()->campaign_service->create(
+		$paused_campaign    = yoursiteads()->campaign_service->create(
 			array(
 				'name'   => 'Paused',
 				'status' => 'paused',
@@ -100,7 +100,7 @@ class DeliveryEngineTest extends TestCase {
 	public function test_impression_limits(): void {
 		$daily    = $this->ad( array( 'daily_impression_limit' => 100 ) );
 		$total    = $this->ad( array( 'total_impression_limit' => 500 ) );
-		$campaign = ywa()->campaign_service->create(
+		$campaign = yoursiteads()->campaign_service->create(
 			array(
 				'name'                   => 'Capped',
 				'daily_impression_limit' => 50,
@@ -150,7 +150,7 @@ class DeliveryEngineTest extends TestCase {
 
 		// Placement-level device visibility hides the whole slot.
 		$mobile_only = $this->placement( array( $mobile['id'] ), array( 'devices' => array( 'mobile' ) ) );
-		$eval        = ywa()->engine->evaluate( ywa()->placements->find( $mobile_only['id'] ), new Context( array(), 'tablet' ) );
+		$eval        = yoursiteads()->engine->evaluate( yoursiteads()->placements->find( $mobile_only['id'] ), new Context( array(), 'tablet' ) );
 		$this->assertSame( 'placement_device', $eval['placement_reason'] );
 		$this->assertSame( array( $mobile['id'] ), $this->eligible_ids( $mobile_only, new Context( array(), 'mobile' ) ) );
 	}
@@ -164,9 +164,9 @@ class DeliveryEngineTest extends TestCase {
 		$this->assertSame( array( $high['id'] => 200 ), $counts );
 
 		// Two slots: the lower tier fills the second one.
-		ywa()->placement_service->update( $p['id'], array( 'ads_per_slot' => 2 ) );
+		yoursiteads()->placement_service->update( $p['id'], array( 'ads_per_slot' => 2 ) );
 		$this->reset_plugin();
-		$ads = ywa()->engine->select( ywa()->placements->find( $p['id'] ), new Context() );
+		$ads = yoursiteads()->engine->select( yoursiteads()->placements->find( $p['id'] ), new Context() );
 		$this->assertSame( array( $high['id'], $low['id'] ), array_column( $ads, 'id' ) );
 	}
 
@@ -180,7 +180,7 @@ class DeliveryEngineTest extends TestCase {
 		$this->assertEqualsWithDelta( 0.75, $share, 0.04 );
 
 		// A placement weight override changes the share in that placement only.
-		ywa()->placement_service->update(
+		yoursiteads()->placement_service->update(
 			$p['id'],
 			array(
 				'pool' => array(
@@ -229,7 +229,7 @@ class DeliveryEngineTest extends TestCase {
 		$this->assertGreaterThan( 0.7, $counts[ $good['id'] ] / 4000 );
 		$this->assertGreaterThan( 0.03, $counts[ $bad['id'] ] / 4000, 'Exploration keeps testing the weaker ad.' );
 
-		$explain = ywa()->engine->explain( ywa()->placements->find( $p['id'] ), new Context() );
+		$explain = yoursiteads()->engine->explain( yoursiteads()->placements->find( $p['id'] ), new Context() );
 		$this->assertSame( 'performance', $explain['strategy'] );
 		$this->assertSame( $good['id'], $explain['candidates'][0]['ad_id'] );
 		$this->assertEqualsWithDelta( 100, array_sum( array_column( $explain['candidates'], 'probability' ) ), 0.1 );
@@ -248,6 +248,6 @@ class DeliveryEngineTest extends TestCase {
 	public function test_inactive_placement_selects_nothing(): void {
 		$ad = $this->ad();
 		$p  = $this->placement( array( $ad['id'] ), array( 'status' => 'inactive' ) );
-		$this->assertSame( array(), ywa()->engine->select( ywa()->placements->find( $p['id'] ), new Context() ) );
+		$this->assertSame( array(), yoursiteads()->engine->select( yoursiteads()->placements->find( $p['id'] ), new Context() ) );
 	}
 }

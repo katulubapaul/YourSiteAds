@@ -73,8 +73,8 @@ export function TimeChart( { data = [], series, height = 260 } ) {
 
 	if ( ! data.length ) {
 		return (
-			<p className="ywa-muted ywa-pad">
-				{ __( 'No data for this period.', 'yourwordpressad' ) }
+			<p className="ysa-muted ysa-pad">
+				{ __( 'No data for this period.', 'yoursiteads' ) }
 			</p>
 		);
 	}
@@ -87,8 +87,8 @@ export function TimeChart( { data = [], series, height = 260 } ) {
 	};
 
 	return (
-		<div className="ywa-chart">
-			<div className="ywa-legend">
+		<div className="ysa-chart">
+			<div className="ysa-legend">
 				{ series.map( ( s ) => (
 					<span key={ s.key }>
 						<i
@@ -122,7 +122,7 @@ export function TimeChart( { data = [], series, height = 260 } ) {
 								x={ pad.l - 6 }
 								y={ gy + 4 }
 								textAnchor="end"
-								className="ywa-axis"
+								className="ysa-axis"
 							>
 								{ short( ( max.left * g ) / 4 ) }
 							</text>
@@ -130,7 +130,7 @@ export function TimeChart( { data = [], series, height = 260 } ) {
 								<text
 									x={ pad.l + cw + 6 }
 									y={ gy + 4 }
-									className="ywa-axis"
+									className="ysa-axis"
 								>
 									{ series.find( ( s ) => s.axis === 'right' )
 										?.format === 'pct'
@@ -213,7 +213,7 @@ export function TimeChart( { data = [], series, height = 260 } ) {
 							x={ xc( i ) }
 							y={ H - 10 }
 							textAnchor="middle"
-							className="ywa-axis"
+							className="ysa-axis"
 						>
 							{ periodLabel( d.period ) }
 						</text>
@@ -222,7 +222,7 @@ export function TimeChart( { data = [], series, height = 260 } ) {
 			</svg>
 			{ hover !== null && data[ hover ] && (
 				<div
-					className="ywa-tooltip"
+					className="ysa-tooltip"
 					style={ {
 						left: `${
 							( ( pad.l + hover * slot + slot / 2 ) / W ) * 100
@@ -258,14 +258,14 @@ export function PerformanceChart( { data, height } ) {
 			series={ [
 				{
 					key: 'impressions',
-					label: __( 'Impressions', 'yourwordpressad' ),
+					label: __( 'Impressions', 'yoursiteads' ),
 					color: '#93c5fd',
 					type: 'bar',
 					axis: 'left',
 				},
 				{
 					key: 'clicks',
-					label: __( 'Clicks', 'yourwordpressad' ),
+					label: __( 'Clicks', 'yoursiteads' ),
 					color: '#f59e0b',
 					type: 'line',
 					axis: 'right',
@@ -283,7 +283,7 @@ export function CtrChart( { data, height = 200 } ) {
 			series={ [
 				{
 					key: 'ctr',
-					label: __( 'CTR %', 'yourwordpressad' ),
+					label: __( 'CTR %', 'yoursiteads' ),
 					color: '#10b981',
 					type: 'line',
 					axis: 'left',
@@ -316,22 +316,20 @@ export function ShareBars( {
 	);
 	if ( ! rows.length ) {
 		return (
-			<p className="ywa-muted">
-				{ __( 'No data yet.', 'yourwordpressad' ) }
-			</p>
+			<p className="ysa-muted">{ __( 'No data yet.', 'yoursiteads' ) }</p>
 		);
 	}
 	return (
-		<ul className="ywa-sharebars">
+		<ul className="ysa-sharebars">
 			{ rows.map( ( r, i ) => {
 				const v = Number( r[ valueKey ] ) || 0;
 				const share = total ? ( v / total ) * 100 : 0;
 				return (
 					<li key={ r[ labelKey ] ?? i }>
-						<span className="ywa-sharebars__label">
+						<span className="ysa-sharebars__label">
 							{ labels[ r[ labelKey ] ] || r[ labelKey ] }
 						</span>
-						<span className="ywa-sharebars__bar">
+						<span className="ysa-sharebars__bar">
 							<span
 								style={ {
 									width: share + '%',
@@ -339,7 +337,7 @@ export function ShareBars( {
 								} }
 							/>
 						</span>
-						<span className="ywa-sharebars__value">
+						<span className="ysa-sharebars__value">
 							{ format( v ) }{ ' ' }
 							<small>({ share.toFixed( 0 ) }%)</small>
 						</span>
@@ -382,7 +380,7 @@ export function Sparkline( {
 			height={ height }
 			viewBox={ `0 0 ${ width } ${ height }` }
 			aria-hidden="true"
-			className="ywa-spark"
+			className="ysa-spark"
 		>
 			<polyline
 				fill="none"

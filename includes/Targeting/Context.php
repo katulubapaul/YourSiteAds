@@ -2,12 +2,12 @@
 /**
  * Delivery context: what page is being viewed and by what kind of visitor.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Targeting;
+namespace YourSiteAds\Targeting;
 
-use YourWordpressAd\Core\Clock;
+use YourSiteAds\Core\Clock;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -119,7 +119,7 @@ final class Context {
 		 *
 		 * @param array $page Page context.
 		 */
-		return self::sanitize_page( (array) apply_filters( 'ywa_page_context', $page ) );
+		return self::sanitize_page( (array) apply_filters( 'yoursiteads_page_context', $page ) );
 	}
 
 	/**

@@ -2,10 +2,10 @@
 /**
  * Weighted rotation.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Delivery\Strategies;
+namespace YourSiteAds\Delivery\Strategies;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,11 +19,11 @@ class WeightedStrategy extends AbstractStrategy {
 	}
 
 	public function label(): string {
-		return __( 'Weighted rotation', 'yourwordpressad' );
+		return __( 'Weighted rotation', 'yoursiteads' );
 	}
 
 	public function description(): string {
-		return __( 'Ads rotate in proportion to their weight. An ad with weight 20 is shown twice as often as one with weight 10.', 'yourwordpressad' );
+		return __( 'Ads rotate in proportion to their weight. An ad with weight 20 is shown twice as often as one with weight 10.', 'yoursiteads' );
 	}
 
 	protected function score( array $candidate ): float {

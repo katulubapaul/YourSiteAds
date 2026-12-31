@@ -2,12 +2,12 @@
 /**
  * Branded PDF report.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Reports;
+namespace YourSiteAds\Reports;
 
-use YourWordpressAd\Reports\Pdf\PdfDocument;
+use YourSiteAds\Reports\Pdf\PdfDocument;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -37,7 +37,7 @@ class PdfRenderer {
 	 */
 	public function render( array $data ): string {
 		/* translators: %s: report subject. */
-		$this->pdf = new PdfDocument( sprintf( __( 'Performance report: %s', 'yourwordpressad' ), $data['title'] ) );
+		$this->pdf = new PdfDocument( sprintf( __( 'Performance report: %s', 'yoursiteads' ), $data['title'] ) );
 		$this->pdf->add_page();
 		$this->header( $data );
 		$this->details( $data );
@@ -46,14 +46,14 @@ class PdfRenderer {
 		$this->breakdowns( $data );
 		if ( ! empty( $data['ads'] ) ) {
 			$this->table(
-				__( 'Advertisements', 'yourwordpressad' ),
-				array( __( 'Advertisement', 'yourwordpressad' ), __( 'Impressions', 'yourwordpressad' ), __( 'Unique', 'yourwordpressad' ), __( 'Clicks', 'yourwordpressad' ), __( 'CTR', 'yourwordpressad' ) ),
+				__( 'Advertisements', 'yoursiteads' ),
+				array( __( 'Advertisement', 'yoursiteads' ), __( 'Impressions', 'yoursiteads' ), __( 'Unique', 'yoursiteads' ), __( 'Clicks', 'yoursiteads' ), __( 'CTR', 'yoursiteads' ) ),
 				array_map( static fn ( $r ) => array( $r['title'], number_format_i18n( $r['impressions'] ), number_format_i18n( $r['unique_impressions'] ), number_format_i18n( $r['clicks'] ), number_format_i18n( $r['ctr'], 2 ) . '%' ), $data['ads'] )
 			);
 		}
 		$this->table(
-			__( 'Daily performance', 'yourwordpressad' ),
-			array( __( 'Date', 'yourwordpressad' ), __( 'Impressions', 'yourwordpressad' ), __( 'Unique', 'yourwordpressad' ), __( 'Clicks', 'yourwordpressad' ), __( 'CTR', 'yourwordpressad' ) ),
+			__( 'Daily performance', 'yoursiteads' ),
+			array( __( 'Date', 'yoursiteads' ), __( 'Impressions', 'yoursiteads' ), __( 'Unique', 'yoursiteads' ), __( 'Clicks', 'yoursiteads' ), __( 'CTR', 'yoursiteads' ) ),
 			array_map( static fn ( $r ) => array( mysql2date( get_option( 'date_format', 'Y-m-d' ), $r['period'] ), number_format_i18n( $r['impressions'] ), number_format_i18n( $r['unique_impressions'] ), number_format_i18n( $r['clicks'] ), number_format_i18n( $r['ctr'], 2 ) . '%' ), array_reverse( $data['daily'] ) )
 		);
 		$this->footers( $data );
@@ -80,33 +80,22 @@ class PdfRenderer {
 	private function header( array $data ): void {
 		$w = PdfDocument::A4_WIDTH;
 		$this->pdf->rect( 0, 0, $w, 92, self::BRAND );
-		$this->pdf->rect( self::MARGIN, 26, 30, 30, '#ffffff' );
+		$this->logo( self::MARGIN, 24, 34 );
 		$this->pdf->text(
-			self::MARGIN + 15,
-			46,
-			'YA',
-			12,
-			array(
-				'bold'  => true,
-				'color' => self::BRAND,
-				'align' => 'center',
-			)
-		);
-		$this->pdf->text(
-			self::MARGIN + 42,
+			self::MARGIN + 48,
 			40,
-			'YourWordpressAd',
+			'YourSiteAds',
 			16,
 			array(
 				'bold'  => true,
 				'color' => '#ffffff',
 			)
 		);
-		$this->pdf->text( self::MARGIN + 42, 56, __( 'Your Website. Your Advertisements. Your Analytics.', 'yourwordpressad' ), 8.5, array( 'color' => '#dbeafe' ) );
+		$this->pdf->text( self::MARGIN + 48, 56, __( 'Your Website. Your Advertisements. Your Analytics.', 'yoursiteads' ), 8.5, array( 'color' => '#dbeafe' ) );
 		$this->pdf->text(
 			$w - self::MARGIN,
 			40,
-			__( 'Performance report', 'yourwordpressad' ),
+			__( 'Performance report', 'yoursiteads' ),
 			12,
 			array(
 				'bold'  => true,
@@ -136,9 +125,9 @@ class PdfRenderer {
 		);
 
 		$scope_labels = array(
-			'ad'         => __( 'Advertisement', 'yourwordpressad' ),
-			'campaign'   => __( 'Campaign', 'yourwordpressad' ),
-			'advertiser' => __( 'Advertiser', 'yourwordpressad' ),
+			'ad'         => __( 'Advertisement', 'yoursiteads' ),
+			'campaign'   => __( 'Campaign', 'yoursiteads' ),
+			'advertiser' => __( 'Advertiser', 'yoursiteads' ),
 		);
 		$this->pdf->text(
 			self::MARGIN,
@@ -164,14 +153,40 @@ class PdfRenderer {
 	}
 
 	/**
+	 * Draw the YourSiteAds icon (vector, mirrors assets/images/icon.svg).
+	 *
+	 * @param float $x    Left.
+	 * @param float $y    Top.
+	 * @param float $size Size in points.
+	 */
+	private function logo( float $x, float $y, float $size ): void {
+		$s = $size / 64;
+		$r = function ( float $rx, float $ry, float $rw, float $rh, float $rad, string $c ) use ( $x, $y, $s ): void {
+			$this->pdf->round_rect( $x + $rx * $s, $y + $ry * $s, $rw * $s, $rh * $s, $rad * $s, $c );
+		};
+		$this->pdf->round_rect( $x - 2, $y - 2, $size + 4, $size + 4, 16 * $s, '#ffffff' );
+		$r( 0, 0, 64, 64, 14, '#2563eb' );
+		$r( 9, 14, 46, 37, 5, '#ffffff' );
+		$r( 9, 14, 46, 8, 5, '#dbeafe' );
+		$r( 9, 19, 46, 3, 0, '#dbeafe' );
+		foreach ( array( 14.5, 19.5, 24.5 ) as $cx ) {
+			$this->pdf->dot( $x + $cx * $s, $y + 18 * $s, 1.7 * $s, '#2563eb' );
+		}
+		$r( 16, 37, 6, 9, 1.5, '#1d4ed8' );
+		$r( 25, 32, 6, 14, 1.5, '#1d4ed8' );
+		$r( 34, 27, 6, 19, 1.5, '#1d4ed8' );
+		$this->pdf->dot( $x + 47 * $s, $y + 31 * $s, 5 * $s, '#f59e0b' );
+	}
+
+	/**
 	 * Details grid.
 	 *
 	 * @param array<string,mixed> $data Data.
 	 */
 	private function details( array $data ): void {
 		$details = (array) $data['details'];
-		$details[ __( 'Reporting period', 'yourwordpressad' ) ] = $this->range_label( $data['period']['from'], $data['period']['to'] ) . ' (' . $data['period']['days'] . ' ' . __( 'days', 'yourwordpressad' ) . ')';
-		$details[ __( 'Compared with', 'yourwordpressad' ) ]    = $this->range_label( $data['previous']['from'], $data['previous']['to'] );
+		$details[ __( 'Reporting period', 'yoursiteads' ) ] = $this->range_label( $data['period']['from'], $data['period']['to'] ) . ' (' . $data['period']['days'] . ' ' . __( 'days', 'yoursiteads' ) . ')';
+		$details[ __( 'Compared with', 'yoursiteads' ) ]    = $this->range_label( $data['previous']['from'], $data['previous']['to'] );
 		$col_w  = ( PdfDocument::A4_WIDTH - 2 * self::MARGIN ) / 2;
 		$rows   = (int) ceil( count( $details ) / 2 );
 		$height = $rows * 26 + 12;
@@ -194,10 +209,10 @@ class PdfRenderer {
 	 */
 	private function kpis( array $data ): void {
 		$cards = array(
-			array( __( 'Impressions', 'yourwordpressad' ), number_format_i18n( $data['totals']['impressions'] ), $data['changes']['impressions'], '%' ),
-			array( __( 'Unique impressions', 'yourwordpressad' ), number_format_i18n( $data['totals']['unique_impressions'] ), $data['changes']['unique_impressions'], '%' ),
-			array( __( 'Clicks', 'yourwordpressad' ), number_format_i18n( $data['totals']['clicks'] ), $data['changes']['clicks'], '%' ),
-			array( __( 'CTR', 'yourwordpressad' ), number_format_i18n( $data['totals']['ctr'], 2 ) . '%', $data['prev_totals']['impressions'] > 0 ? $data['changes']['ctr'] : null, ' pts' ),
+			array( __( 'Impressions', 'yoursiteads' ), number_format_i18n( $data['totals']['impressions'] ), $data['changes']['impressions'], '%' ),
+			array( __( 'Unique impressions', 'yoursiteads' ), number_format_i18n( $data['totals']['unique_impressions'] ), $data['changes']['unique_impressions'], '%' ),
+			array( __( 'Clicks', 'yoursiteads' ), number_format_i18n( $data['totals']['clicks'] ), $data['changes']['clicks'], '%' ),
+			array( __( 'CTR', 'yoursiteads' ), number_format_i18n( $data['totals']['ctr'], 2 ) . '%', $data['prev_totals']['impressions'] > 0 ? $data['changes']['ctr'] : null, ' pts' ),
 		);
 		$gap   = 10;
 		$w     = ( PdfDocument::A4_WIDTH - 2 * self::MARGIN - 3 * $gap ) / 4;
@@ -217,10 +232,10 @@ class PdfRenderer {
 				)
 			);
 			if ( null === $change ) {
-				$this->pdf->text( $x + 12, $this->y + 56, __( 'No previous data', 'yourwordpressad' ), 7.5, array( 'color' => self::MUTED ) );
+				$this->pdf->text( $x + 12, $this->y + 56, __( 'No previous data', 'yoursiteads' ), 7.5, array( 'color' => self::MUTED ) );
 			} else {
 				$sign = $change > 0 ? '+' : '';
-				$this->pdf->text( $x + 12, $this->y + 56, $sign . number_format_i18n( $change, ' pts' === $unit ? 2 : 1 ) . $unit . ' ' . __( 'vs previous', 'yourwordpressad' ), 7.5, array( 'color' => $change >= 0 ? self::GOOD : self::BAD ) );
+				$this->pdf->text( $x + 12, $this->y + 56, $sign . number_format_i18n( $change, ' pts' === $unit ? 2 : 1 ) . $unit . ' ' . __( 'vs previous', 'yoursiteads' ), 7.5, array( 'color' => $change >= 0 ? self::GOOD : self::BAD ) );
 			}
 		}
 		$this->y += 86;
@@ -234,7 +249,7 @@ class PdfRenderer {
 	private function chart( array $data ): void {
 		$series = (array) $data['series'];
 		$this->space( 210 );
-		$this->section_title( __( 'Impressions and clicks', 'yourwordpressad' ) );
+		$this->section_title( __( 'Impressions and clicks', 'yoursiteads' ) );
 
 		$x0 = self::MARGIN + 34;
 		$w  = PdfDocument::A4_WIDTH - self::MARGIN - $x0 - 30;
@@ -301,9 +316,9 @@ class PdfRenderer {
 		// Legend.
 		$ly = $y0 + $h + 28;
 		$this->pdf->rect( $x0, $ly - 7, 8, 8, '#93c5fd' );
-		$this->pdf->text( $x0 + 12, $ly, __( 'Impressions (left axis)', 'yourwordpressad' ), 7.5, array( 'color' => self::MUTED ) );
+		$this->pdf->text( $x0 + 12, $ly, __( 'Impressions (left axis)', 'yoursiteads' ), 7.5, array( 'color' => self::MUTED ) );
 		$this->pdf->line( $x0 + 130, $ly - 3, $x0 + 142, $ly - 3, self::ACCENT, 1.6 );
-		$this->pdf->text( $x0 + 146, $ly, __( 'Clicks (right axis)', 'yourwordpressad' ), 7.5, array( 'color' => self::MUTED ) );
+		$this->pdf->text( $x0 + 146, $ly, __( 'Clicks (right axis)', 'yoursiteads' ), 7.5, array( 'color' => self::MUTED ) );
 		$this->y = $ly + 22;
 	}
 
@@ -322,7 +337,7 @@ class PdfRenderer {
 		$this->pdf->text(
 			self::MARGIN,
 			$top,
-			__( 'Devices', 'yourwordpressad' ),
+			__( 'Devices', 'yoursiteads' ),
 			11,
 			array(
 				'bold'  => true,
@@ -332,7 +347,7 @@ class PdfRenderer {
 		$this->pdf->text(
 			self::MARGIN + $col + 20,
 			$top,
-			__( 'Placements', 'yourwordpressad' ),
+			__( 'Placements', 'yoursiteads' ),
 			11,
 			array(
 				'bold'  => true,
@@ -343,10 +358,10 @@ class PdfRenderer {
 		$total = max( 1, array_sum( array_map( static fn ( $d ) => $d['impressions'], (array) $data['devices'] ) ) );
 		$y     = $top + 20;
 		$names = array(
-			'desktop' => __( 'Desktop', 'yourwordpressad' ),
-			'tablet'  => __( 'Tablet', 'yourwordpressad' ),
-			'mobile'  => __( 'Mobile', 'yourwordpressad' ),
-			'unknown' => __( 'Unknown', 'yourwordpressad' ),
+			'desktop' => __( 'Desktop', 'yoursiteads' ),
+			'tablet'  => __( 'Tablet', 'yoursiteads' ),
+			'mobile'  => __( 'Mobile', 'yoursiteads' ),
+			'unknown' => __( 'Unknown', 'yoursiteads' ),
 		);
 		foreach ( (array) $data['devices'] as $d ) {
 			$share = $d['impressions'] / $total;
@@ -371,7 +386,7 @@ class PdfRenderer {
 		$x = self::MARGIN + $col + 20;
 		$y = $top + 20;
 		if ( ! $placements ) {
-			$this->pdf->text( $x, $y + 8, __( 'No placement data in this period.', 'yourwordpressad' ), 8.5, array( 'color' => self::MUTED ) );
+			$this->pdf->text( $x, $y + 8, __( 'No placement data in this period.', 'yoursiteads' ), 8.5, array( 'color' => self::MUTED ) );
 		}
 		foreach ( $placements as $p ) {
 			$this->pdf->text( $x, $y + 8, $this->pdf->fit( (string) $p['name'], $col - 110, 8.5 ), 8.5, array( 'color' => self::DARK ) );
@@ -425,7 +440,7 @@ class PdfRenderer {
 		};
 		$head();
 		if ( ! $rows ) {
-			$this->pdf->text( self::MARGIN + 8, $this->y + 14, __( 'No data in this period.', 'yourwordpressad' ), 8.5, array( 'color' => self::MUTED ) );
+			$this->pdf->text( self::MARGIN + 8, $this->y + 14, __( 'No data in this period.', 'yoursiteads' ), 8.5, array( 'color' => self::MUTED ) );
 			$this->y += 26;
 			return;
 		}
@@ -490,12 +505,12 @@ class PdfRenderer {
 			$y = PdfDocument::A4_HEIGHT - 28;
 			$this->pdf->line( self::MARGIN, $y - 12, PdfDocument::A4_WIDTH - self::MARGIN, $y - 12, self::BORDER );
 			/* translators: 1: site name, 2: date. */
-			$this->pdf->text( self::MARGIN, $y, sprintf( __( 'Generated by YourWordpressAd for %1$s on %2$s', 'yourwordpressad' ), $data['site'], mysql2date( get_option( 'date_format', 'Y-m-d' ) . ' H:i', $data['generated_at'] ) ), 7.5, array( 'color' => self::MUTED ) );
+			$this->pdf->text( self::MARGIN, $y, sprintf( __( 'Generated by YourSiteAds for %1$s on %2$s', 'yoursiteads' ), $data['site'], mysql2date( get_option( 'date_format', 'Y-m-d' ) . ' H:i', $data['generated_at'] ) ), 7.5, array( 'color' => self::MUTED ) );
 			$this->pdf->text(
 				PdfDocument::A4_WIDTH - self::MARGIN,
 				$y,
 				/* translators: 1: page number, 2: page count. */
-				sprintf( __( 'Page %1$d of %2$d', 'yourwordpressad' ), $i + 1, $count ),
+				sprintf( __( 'Page %1$d of %2$d', 'yoursiteads' ), $i + 1, $count ),
 				7.5,
 				array(
 					'color' => self::MUTED,

@@ -2,15 +2,15 @@
 /**
  * Campaign business logic.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Campaigns;
+namespace YourSiteAds\Campaigns;
 
 use WP_Error;
-use YourWordpressAd\Ads\AdRepository;
-use YourWordpressAd\Advertisers\AdvertiserRepository;
-use YourWordpressAd\Support\Sanitize;
+use YourSiteAds\Ads\AdRepository;
+use YourSiteAds\Advertisers\AdvertiserRepository;
+use YourSiteAds\Support\Sanitize;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -56,10 +56,10 @@ class CampaignService {
 		}
 		$id = $this->campaigns->insert( $data );
 		if ( ! $id ) {
-			return new WP_Error( 'ywa_db_error', __( 'The campaign could not be saved.', 'yourwordpressad' ), array( 'status' => 500 ) );
+			return new WP_Error( 'yoursiteads_db_error', __( 'The campaign could not be saved.', 'yoursiteads' ), array( 'status' => 500 ) );
 		}
 		$campaign = $this->campaigns->find( $id );
-		do_action( 'ywa_campaign_saved', $campaign, true );
+		do_action( 'yoursiteads_campaign_saved', $campaign, true );
 		return $campaign;
 	}
 
@@ -73,7 +73,7 @@ class CampaignService {
 	public function update( int $id, array $input ) {
 		$existing = $this->campaigns->find( $id );
 		if ( ! $existing ) {
-			return new WP_Error( 'ywa_not_found', __( 'Campaign not found.', 'yourwordpressad' ), array( 'status' => 404 ) );
+			return new WP_Error( 'yoursiteads_not_found', __( 'Campaign not found.', 'yoursiteads' ), array( 'status' => 404 ) );
 		}
 		$data = $this->validate( $input, $existing );
 		if ( is_wp_error( $data ) ) {
@@ -81,7 +81,7 @@ class CampaignService {
 		}
 		$this->campaigns->update( $id, $data );
 		$campaign = $this->campaigns->find( $id );
-		do_action( 'ywa_campaign_saved', $campaign, false );
+		do_action( 'yoursiteads_campaign_saved', $campaign, false );
 		return $campaign;
 	}
 
@@ -96,7 +96,7 @@ class CampaignService {
 		}
 		$this->ads->detach( 'campaign_id', $id );
 		$this->campaigns->delete( $id );
-		do_action( 'ywa_campaign_deleted', $id );
+		do_action( 'yoursiteads_campaign_deleted', $id );
 		return true;
 	}
 
@@ -140,20 +140,20 @@ class CampaignService {
 				case 'status':
 					$data['status'] = (string) $value;
 					if ( ! in_array( $data['status'], self::statuses(), true ) ) {
-						$errors->add( 'status', __( 'Invalid status.', 'yourwordpressad' ) );
+						$errors->add( 'status', __( 'Invalid status.', 'yoursiteads' ) );
 					}
 					break;
 				case 'objective':
 					$data['objective'] = (string) $value;
 					if ( ! in_array( $data['objective'], self::objectives(), true ) ) {
-						$errors->add( 'objective', __( 'Invalid objective.', 'yourwordpressad' ) );
+						$errors->add( 'objective', __( 'Invalid objective.', 'yoursiteads' ) );
 					}
 					break;
 				case 'start_at':
 				case 'end_at':
 					$parsed = Sanitize::datetime( $value );
 					if ( false === $parsed ) {
-						$errors->add( $key, __( 'Invalid date.', 'yourwordpressad' ) );
+						$errors->add( $key, __( 'Invalid date.', 'yoursiteads' ) );
 					} else {
 						$data[ $key ] = $parsed;
 					}
@@ -169,13 +169,13 @@ class CampaignService {
 
 		$merged = array_merge( $existing ?? $defaults, $data );
 		if ( '' === $merged['name'] ) {
-			$errors->add( 'name', __( 'A campaign name is required.', 'yourwordpressad' ) );
+			$errors->add( 'name', __( 'A campaign name is required.', 'yoursiteads' ) );
 		}
 		if ( $merged['advertiser_id'] && ! $this->advertisers->find( (int) $merged['advertiser_id'] ) ) {
-			$errors->add( 'advertiser_id', __( 'The selected advertiser does not exist.', 'yourwordpressad' ) );
+			$errors->add( 'advertiser_id', __( 'The selected advertiser does not exist.', 'yoursiteads' ) );
 		}
 		if ( $merged['start_at'] && $merged['end_at'] && strtotime( $merged['end_at'] ) <= strtotime( $merged['start_at'] ) ) {
-			$errors->add( 'end_at', __( 'The end date must be after the start date.', 'yourwordpressad' ) );
+			$errors->add( 'end_at', __( 'The end date must be after the start date.', 'yoursiteads' ) );
 		}
 		if ( $errors->has_errors() ) {
 			$errors->add_data( array( 'status' => 400 ) );

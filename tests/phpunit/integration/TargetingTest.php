@@ -2,22 +2,22 @@
 /**
  * Targeting rules.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Tests\Integration;
+namespace YourSiteAds\Tests\Integration;
 
-use YourWordpressAd\Core\Clock;
-use YourWordpressAd\Targeting\Context;
-use YourWordpressAd\Targeting\DeviceDetector;
-use YourWordpressAd\Targeting\GeoResolver;
-use YourWordpressAd\Targeting\TargetingRules;
-use YourWordpressAd\Tests\TestCase;
+use YourSiteAds\Core\Clock;
+use YourSiteAds\Targeting\Context;
+use YourSiteAds\Targeting\DeviceDetector;
+use YourSiteAds\Targeting\GeoResolver;
+use YourSiteAds\Targeting\TargetingRules;
+use YourSiteAds\Tests\TestCase;
 
 /**
- * @covers \YourWordpressAd\Targeting\TargetingRules
- * @covers \YourWordpressAd\Targeting\DeviceDetector
- * @covers \YourWordpressAd\Targeting\GeoResolver
+ * @covers \YourSiteAds\Targeting\TargetingRules
+ * @covers \YourSiteAds\Targeting\DeviceDetector
+ * @covers \YourSiteAds\Targeting\GeoResolver
  */
 class TargetingTest extends TestCase {
 
@@ -141,9 +141,9 @@ class TargetingTest extends TestCase {
 
 	public function test_custom_targeting_filter(): void {
 		$cb = static fn ( $reason, $rules ) => ! empty( $rules['vip'] ) ? 'not_vip' : $reason;
-		add_filter( 'ywa_targeting_match', $cb, 10, 2 );
+		add_filter( 'yoursiteads_targeting_match', $cb, 10, 2 );
 		$this->assertSame( 'not_vip', TargetingRules::mismatch( array( 'vip' => true ), new Context() ) );
-		remove_filter( 'ywa_targeting_match', $cb, 10 );
+		remove_filter( 'yoursiteads_targeting_match', $cb, 10 );
 	}
 
 	public function test_device_detection(): void {

@@ -1,5 +1,5 @@
 /**
- * YourWordpressAd administration app.
+ * YourSiteAds administration app.
  */
 import { createRoot } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
@@ -30,22 +30,26 @@ const PAGES = {
 };
 
 function Nav( { current } ) {
-	const pages = window.ywaAdmin?.pages || [];
+	const pages = window.yourSiteAdsAdmin?.pages || [];
 	return (
 		<nav
-			className="ywa-nav"
-			aria-label={ __( 'YourWordpressAd sections', 'yourwordpressad' ) }
+			className="ysa-nav"
+			aria-label={ __( 'YourSiteAds sections', 'yoursiteads' ) }
 		>
-			<a className="ywa-brand" href={ pages[ 0 ]?.url }>
-				<span className="ywa-brand__logo" aria-hidden="true">
-					YA
-				</span>
+			<a className="ysa-brand" href={ pages[ 0 ]?.url }>
+				<img
+					className="ysa-brand__logo"
+					src={ window.yourSiteAdsAdmin?.logo }
+					alt=""
+					width="36"
+					height="36"
+				/>
 				<span>
-					<strong>YourWordpressAd</strong>
+					<strong>YourSiteAds</strong>
 					<small>
 						{ __(
 							'Your Website. Your Advertisements. Your Analytics.',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 					</small>
 				</span>
@@ -73,9 +77,9 @@ function App( { page } ) {
 	const Page = PAGES[ page ] || Overview;
 	return (
 		<ToastProvider>
-			<div className="ywa-app">
+			<div className="ysa-app">
 				<Nav current={ page } />
-				<main className="ywa-main">
+				<main className="ysa-main">
 					<Page />
 				</main>
 			</div>
@@ -83,7 +87,7 @@ function App( { page } ) {
 	);
 }
 
-const root = document.getElementById( 'ywa-admin-root' );
+const root = document.getElementById( 'ysa-admin-root' );
 if ( root ) {
 	createRoot( root ).render(
 		<App page={ root.dataset.page || 'overview' } />

@@ -2,13 +2,13 @@
 /**
  * Campaign storage.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Campaigns;
+namespace YourSiteAds\Campaigns;
 
-use YourWordpressAd\Database\Repository;
-use YourWordpressAd\Database\Tables;
+use YourSiteAds\Database\Repository;
+use YourSiteAds\Database\Tables;
 
 defined( 'ABSPATH' ) || exit;
 

@@ -20,7 +20,7 @@ You will receive an acknowledgement within 5 working days. Confirmed issues are 
 
 ## Security design
 
-- **Capabilities:** `ywa_manage_ads` (write) and `ywa_view_reports` (read) are granted to administrators. Every admin REST route checks them.
+- **Capabilities:** `yoursiteads_manage_ads` (write) and `yoursiteads_view_reports` (read) are granted to administrators. Every admin REST route checks them.
 - **CSRF:** admin REST calls use WordPress REST nonces. Report downloads via `admin-post.php` use `check_admin_referer()`.
 - **SQL injection:** all queries use `$wpdb->prepare()` or `$wpdb->insert/update`. Sort and filter columns are whitelisted.
 - **XSS:** all output is escaped. HTML creatives are stored unfiltered only for users with `unfiltered_html`, otherwise they pass through `wp_kses_post()`.

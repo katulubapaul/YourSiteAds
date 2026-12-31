@@ -2,21 +2,21 @@
 /**
  * REST API: permissions, validation and public endpoints.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Tests\Integration;
+namespace YourSiteAds\Tests\Integration;
 
 use WP_REST_Request;
 use WP_REST_Server;
-use YourWordpressAd\Core\Capabilities;
-use YourWordpressAd\Tests\TestCase;
-use YourWordpressAd\Tracking\Token;
+use YourSiteAds\Core\Capabilities;
+use YourSiteAds\Tests\TestCase;
+use YourSiteAds\Tracking\Token;
 
 /**
- * @covers \YourWordpressAd\Rest\AdsController
- * @covers \YourWordpressAd\Rest\PublicController
- * @covers \YourWordpressAd\Rest\BaseController
+ * @covers \YourSiteAds\Rest\AdsController
+ * @covers \YourSiteAds\Rest\PublicController
+ * @covers \YourSiteAds\Rest\BaseController
  */
 class RestApiTest extends TestCase {
 
@@ -37,7 +37,7 @@ class RestApiTest extends TestCase {
 	}
 
 	private function request( string $method, string $route, array $body = array(), array $query = array() ) {
-		$request = new WP_REST_Request( $method, '/ywa/v1' . $route );
+		$request = new WP_REST_Request( $method, '/yoursiteads/v1' . $route );
 		if ( $body ) {
 			$request->set_header( 'Content-Type', 'application/json' );
 			$request->set_body( wp_json_encode( $body ) );
@@ -208,7 +208,7 @@ class RestApiTest extends TestCase {
 		$this->assertSame( '', $data['slots']['b']['html'] );
 		$this->assertSame( 'no-store, private', $serve->get_headers()['Cache-Control'] );
 
-		preg_match( '/data-ywa-token="([^"]+)"/', $data['slots']['a']['html'], $m );
+		preg_match( '/data-ysa-token="([^"]+)"/', $data['slots']['a']['html'], $m );
 		$track = $this->request(
 			'POST',
 			'/track',

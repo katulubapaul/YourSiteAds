@@ -6,15 +6,15 @@
  * a database leak does not reveal working links. The plain token is returned
  * once at creation time.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Reports;
+namespace YourSiteAds\Reports;
 
 use WP_Error;
-use YourWordpressAd\Core\Clock;
-use YourWordpressAd\Database\Tables;
-use YourWordpressAd\Support\Sanitize;
+use YourSiteAds\Core\Clock;
+use YourSiteAds\Database\Tables;
+use YourSiteAds\Support\Sanitize;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class ShareLinks {
 
-	public const QUERY_VAR = 'ywa_report';
+	public const QUERY_VAR = 'yoursiteads_report';
 
 	/**
 	 * Public URL for a token.
@@ -58,11 +58,11 @@ class ShareLinks {
 		global $wpdb;
 		$scope = (string) ( $input['scope'] ?? 'ad' );
 		if ( ! in_array( $scope, ReportBuilder::SCOPES, true ) ) {
-			return new WP_Error( 'ywa_invalid_scope', __( 'Invalid report scope.', 'yourwordpressad' ), array( 'status' => 400 ) );
+			return new WP_Error( 'yoursiteads_invalid_scope', __( 'Invalid report scope.', 'yoursiteads' ), array( 'status' => 400 ) );
 		}
 		$scope_id = absint( $input['scope_id'] ?? 0 );
 		if ( ! $scope_id ) {
-			return new WP_Error( 'ywa_invalid_id', __( 'Invalid report subject.', 'yourwordpressad' ), array( 'status' => 400 ) );
+			return new WP_Error( 'yoursiteads_invalid_id', __( 'Invalid report subject.', 'yoursiteads' ), array( 'status' => 400 ) );
 		}
 		$expires_days = (int) ( $input['expires_days'] ?? 30 );
 		$expires_days = max( 0, min( 3650, $expires_days ) );
@@ -89,7 +89,7 @@ class ShareLinks {
 		);
 		$ok    = $wpdb->insert( Tables::share_links(), $row );
 		if ( ! $ok ) {
-			return new WP_Error( 'ywa_db_error', __( 'The share link could not be created.', 'yourwordpressad' ), array( 'status' => 500 ) );
+			return new WP_Error( 'yoursiteads_db_error', __( 'The share link could not be created.', 'yoursiteads' ), array( 'status' => 500 ) );
 		}
 		$link          = $this->find( (int) $wpdb->insert_id );
 		$link['token'] = $token;
@@ -157,17 +157,17 @@ class ShareLinks {
 	public function resolve( string $token ) {
 		global $wpdb;
 		if ( ! preg_match( '/^[A-Za-z0-9_-]{40,64}$/', $token ) ) {
-			return new WP_Error( 'ywa_invalid_link', __( 'This report link is invalid.', 'yourwordpressad' ), array( 'status' => 404 ) );
+			return new WP_Error( 'yoursiteads_invalid_link', __( 'This report link is invalid.', 'yoursiteads' ), array( 'status' => 404 ) );
 		}
 		$hash  = self::hash( $token );
 		$table = Tables::share_links();
 		$row   = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE token_hash = %s', $table, $hash ), ARRAY_A );
 		if ( ! $row || ! hash_equals( (string) $row['token_hash'], $hash ) ) {
-			return new WP_Error( 'ywa_invalid_link', __( 'This report link is invalid.', 'yourwordpressad' ), array( 'status' => 404 ) );
+			return new WP_Error( 'yoursiteads_invalid_link', __( 'This report link is invalid.', 'yoursiteads' ), array( 'status' => 404 ) );
 		}
 		$link = $this->format( $row );
 		if ( 'active' !== $link['state'] ) {
-			return new WP_Error( 'ywa_link_' . $link['state'], 'revoked' === $link['state'] ? __( 'This report link has been revoked.', 'yourwordpressad' ) : __( 'This report link has expired.', 'yourwordpressad' ), array( 'status' => 410 ) );
+			return new WP_Error( 'yoursiteads_link_' . $link['state'], 'revoked' === $link['state'] ? __( 'This report link has been revoked.', 'yoursiteads' ) : __( 'This report link has expired.', 'yoursiteads' ), array( 'status' => 410 ) );
 		}
 		return $link;
 	}

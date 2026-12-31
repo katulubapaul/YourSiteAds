@@ -2,18 +2,18 @@
 /**
  * Strategy registry.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Delivery;
+namespace YourSiteAds\Delivery;
 
-use YourWordpressAd\Delivery\Strategies\EvenStrategy;
-use YourWordpressAd\Delivery\Strategies\PerformanceStrategy;
-use YourWordpressAd\Delivery\Strategies\PriorityStrategy;
-use YourWordpressAd\Delivery\Strategies\RandomStrategy;
-use YourWordpressAd\Delivery\Strategies\StrategyInterface;
-use YourWordpressAd\Delivery\Strategies\WeightedStrategy;
-use YourWordpressAd\Settings\Settings;
+use YourSiteAds\Delivery\Strategies\EvenStrategy;
+use YourSiteAds\Delivery\Strategies\PerformanceStrategy;
+use YourSiteAds\Delivery\Strategies\PriorityStrategy;
+use YourSiteAds\Delivery\Strategies\RandomStrategy;
+use YourSiteAds\Delivery\Strategies\StrategyInterface;
+use YourSiteAds\Delivery\Strategies\WeightedStrategy;
+use YourSiteAds\Settings\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -50,7 +50,7 @@ class StrategyRegistry {
 			 *
 			 * @param StrategyInterface[] $list Strategies.
 			 */
-			$list             = (array) apply_filters( 'ywa_delivery_strategies', $list );
+			$list             = (array) apply_filters( 'yoursiteads_delivery_strategies', $list );
 			$this->strategies = array();
 			foreach ( $list as $strategy ) {
 				if ( $strategy instanceof StrategyInterface ) {

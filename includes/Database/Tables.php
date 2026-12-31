@@ -2,10 +2,10 @@
 /**
  * Table name registry.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Database;
+namespace YourSiteAds\Database;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -14,15 +14,15 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Tables {
 
-	public const ADS           = 'ywa_ads';
-	public const CAMPAIGNS     = 'ywa_campaigns';
-	public const ADVERTISERS   = 'ywa_advertisers';
-	public const PLACEMENTS    = 'ywa_placements';
-	public const PLACEMENT_ADS = 'ywa_placement_ads';
-	public const EVENTS        = 'ywa_events';
-	public const STATS_DAILY   = 'ywa_stats_daily';
-	public const SHARE_LINKS   = 'ywa_share_links';
-	public const OPT_LOG       = 'ywa_optimization_log';
+	public const ADS           = 'yoursiteads_ads';
+	public const CAMPAIGNS     = 'yoursiteads_campaigns';
+	public const ADVERTISERS   = 'yoursiteads_advertisers';
+	public const PLACEMENTS    = 'yoursiteads_placements';
+	public const PLACEMENT_ADS = 'yoursiteads_placement_ads';
+	public const EVENTS        = 'yoursiteads_events';
+	public const STATS_DAILY   = 'yoursiteads_stats_daily';
+	public const SHARE_LINKS   = 'yoursiteads_share_links';
+	public const OPT_LOG       = 'yoursiteads_optimization_log';
 
 	/**
 	 * All logical table names.

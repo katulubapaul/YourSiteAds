@@ -2,17 +2,17 @@
 /**
  * Generic CRUD controller for campaigns and advertisers.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Rest;
+namespace YourSiteAds\Rest;
 
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
-use YourWordpressAd\Database\Repository;
-use YourWordpressAd\Database\Tables;
+use YourSiteAds\Database\Repository;
+use YourSiteAds\Database\Tables;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -129,7 +129,7 @@ class CrudController extends BaseController {
 			$item['active_ads']  = (int) ( $m['active_ads'] ?? 0 );
 			$item['impressions'] = (int) ( $m['impressions'] ?? 0 );
 			$item['clicks']      = (int) ( $m['clicks'] ?? 0 );
-			$item['ctr']         = \YourWordpressAd\Analytics\Metrics::ctr( $item['clicks'], $item['impressions'] );
+			$item['ctr']         = \YourSiteAds\Analytics\Metrics::ctr( $item['clicks'], $item['impressions'] );
 			if ( 'advertiser_id' === $col ) {
 				$item['campaigns'] = $campaign_counts[ $item['id'] ] ?? 0;
 			}
@@ -171,7 +171,7 @@ class CrudController extends BaseController {
 	public function show( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$item = $this->repo->find( (int) $request['id'] );
 		if ( ! $item ) {
-			return new WP_Error( 'ywa_not_found', __( 'Not found.', 'yourwordpressad' ), array( 'status' => 404 ) );
+			return new WP_Error( 'yoursiteads_not_found', __( 'Not found.', 'yoursiteads' ), array( 'status' => 404 ) );
 		}
 		return new WP_REST_Response( $this->enrich( array( $item ) )[0] );
 	}
@@ -201,7 +201,7 @@ class CrudController extends BaseController {
 	 */
 	public function destroy( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		if ( ! $this->service->delete( (int) $request['id'] ) ) {
-			return new WP_Error( 'ywa_not_found', __( 'Not found.', 'yourwordpressad' ), array( 'status' => 404 ) );
+			return new WP_Error( 'yoursiteads_not_found', __( 'Not found.', 'yoursiteads' ), array( 'status' => 404 ) );
 		}
 		return new WP_REST_Response(
 			array(

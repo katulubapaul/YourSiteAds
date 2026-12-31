@@ -1,4 +1,4 @@
-# Contributing to YourWordpressAd
+# Contributing to YourSiteAds
 
 Thanks for helping. This guide covers how to propose changes.
 
@@ -36,11 +36,11 @@ Reference issues with `Fixes #123` in the body when relevant.
 
 ## Coding standards
 
-- PHP: [WordPress Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/), PHP 8.1 syntax, namespaced classes under `YourWordpressAd\`, one class per file (PSR-4 under `includes/`).
+- PHP: [WordPress Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/), PHP 8.1 syntax, namespaced classes under `YourSiteAds\`, one class per file (PSR-4 under `includes/`).
 - Escape late, sanitize early. Use `$wpdb->prepare()` for every query with variable input. Whitelist column names.
 - Every REST route needs a `permission_callback` that checks a capability (or `__return_true` only for the public serve/track/click endpoints).
 - JavaScript: `@wordpress/scripts` ESLint config, functional React components, `@wordpress/components` for UI, `@wordpress/i18n` for every string.
-- All user-facing strings must be translatable with the `yourwordpressad` text domain.
+- All user-facing strings must be translatable with the `yoursiteads` text domain.
 
 ## Tests
 

@@ -1,11 +1,11 @@
 <?php
 /**
- * Gutenberg block: yourwordpressad/placement.
+ * Gutenberg block: yoursiteads/placement.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Placements;
+namespace YourSiteAds\Placements;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,7 +27,7 @@ class Block {
 	 * Register block type.
 	 */
 	public function register_block(): void {
-		$dir = YWA_PATH . 'build/block';
+		$dir = YOURSITEADS_PATH . 'build/block';
 		if ( ! file_exists( $dir . '/block.json' ) ) {
 			return;
 		}

@@ -28,7 +28,7 @@ import {
 } from '../components/ui';
 import { PostPicker } from '../components/pickers';
 
-const canManage = () => window.ywaAdmin?.canManage;
+const canManage = () => window.yourSiteAdsAdmin?.canManage;
 
 export default function Placements() {
 	const [ route ] = useRoute();
@@ -59,12 +59,12 @@ function PlacementList() {
 	const remove = async ( p ) => {
 		if (
 			! ( await confirm( {
-				title: __( 'Delete placement?', 'yourwordpressad' ),
+				title: __( 'Delete placement?', 'yoursiteads' ),
 				message: __(
 					'Ads are not deleted. Shortcodes and blocks that use this placement will stop showing ads.',
-					'yourwordpressad'
+					'yoursiteads'
 				),
-				confirmLabel: __( 'Delete', 'yourwordpressad' ),
+				confirmLabel: __( 'Delete', 'yoursiteads' ),
 				destructive: true,
 			} ) )
 		) {
@@ -72,7 +72,7 @@ function PlacementList() {
 		}
 		api.del( `/placements/${ p.id }` )
 			.then( () => {
-				notify( __( 'Placement deleted.', 'yourwordpressad' ) );
+				notify( __( 'Placement deleted.', 'yoursiteads' ) );
 				list.reload();
 			} )
 			.catch( ( e ) => notify( api.errorMessage( e ), 'error' ) );
@@ -89,10 +89,10 @@ function PlacementList() {
 	return (
 		<>
 			<PageHeader
-				title={ __( 'Placements', 'yourwordpressad' ) }
+				title={ __( 'Placements', 'yoursiteads' ) }
 				subtitle={ __(
 					'Where advertisements appear on your site, and how ads are chosen for each spot.',
-					'yourwordpressad'
+					'yoursiteads'
 				) }
 				actions={
 					canManage() && (
@@ -100,7 +100,7 @@ function PlacementList() {
 							variant="primary"
 							onClick={ () => go( { view: 'new' } ) }
 						>
-							{ __( 'New placement', 'yourwordpressad' ) }
+							{ __( 'New placement', 'yoursiteads' ) }
 						</Button>
 					)
 				}
@@ -111,26 +111,26 @@ function PlacementList() {
 				<Card>
 					<EmptyState
 						icon="📍"
-						title={ __( 'No placements yet', 'yourwordpressad' ) }
+						title={ __( 'No placements yet', 'yoursiteads' ) }
 						action={
 							canManage() && (
 								<Button
 									variant="primary"
 									onClick={ () => go( { view: 'new' } ) }
 								>
-									{ __( 'New placement', 'yourwordpressad' ) }
+									{ __( 'New placement', 'yoursiteads' ) }
 								</Button>
 							)
 						}
 					>
 						{ __(
 							'A placement is a spot on your site (for example "after the post content") with a pool of ads that rotate in it.',
-							'yourwordpressad'
+							'yoursiteads'
 						) }
 					</EmptyState>
 				</Card>
 			) }
-			<div className="ywa-placement-grid">
+			<div className="ysa-placement-grid">
 				{ ( list.data || [] ).map( ( p ) => (
 					<Card
 						key={ p.id }
@@ -140,30 +140,30 @@ function PlacementList() {
 								{ STATUS_LABELS[ p.status ] }
 							</Badge>
 						}
-						className="ywa-placement"
+						className="ysa-placement"
 					>
-						<dl className="ywa-dl">
-							<dt>{ __( 'Location', 'yourwordpressad' ) }</dt>
+						<dl className="ysa-dl">
+							<dt>{ __( 'Location', 'yoursiteads' ) }</dt>
 							<dd>
 								{ locName( p.location ) }
 								{ p.location === 'between_content'
 									? ` (${ sprintf(
 											/* translators: %d: paragraph */ __(
 												'after paragraph %d',
-												'yourwordpressad'
+												'yoursiteads'
 											),
 											p.paragraph
 									  ) })`
 									: '' }
 							</dd>
-							<dt>{ __( 'Strategy', 'yourwordpressad' ) }</dt>
+							<dt>{ __( 'Strategy', 'yoursiteads' ) }</dt>
 							<dd>{ stratName( p.strategy ) }</dd>
-							<dt>{ __( 'Ads', 'yourwordpressad' ) }</dt>
+							<dt>{ __( 'Ads', 'yoursiteads' ) }</dt>
 							<dd>
 								{ sprintf(
 									/* translators: 1: active, 2: total */ __(
 										'%1$d active of %2$d',
-										'yourwordpressad'
+										'yoursiteads'
 									),
 									p.ads.filter(
 										( a ) => a.status === 'active'
@@ -174,22 +174,22 @@ function PlacementList() {
 									? ` · ${ sprintf(
 											/* translators: %d: count */ __(
 												'%d shown at once',
-												'yourwordpressad'
+												'yoursiteads'
 											),
 											p.ads_per_slot
 									  ) }`
 									: '' }
 							</dd>
-							<dt>{ __( 'Devices', 'yourwordpressad' ) }</dt>
+							<dt>{ __( 'Devices', 'yoursiteads' ) }</dt>
 							<dd>
 								{ p.devices.length
 									? p.devices.join( ', ' )
-									: __( 'All', 'yourwordpressad' ) }
+									: __( 'All', 'yoursiteads' ) }
 							</dd>
 						</dl>
 						<CopyField value={ p.shortcode } />
 						{ canManage() && (
-							<div className="ywa-buttons">
+							<div className="ysa-buttons">
 								<Button
 									variant="primary"
 									size="small"
@@ -197,7 +197,7 @@ function PlacementList() {
 										go( { view: 'edit', id: p.id } )
 									}
 								>
-									{ __( 'Edit', 'yourwordpressad' ) }
+									{ __( 'Edit', 'yoursiteads' ) }
 								</Button>
 								<Button
 									variant="secondary"
@@ -210,7 +210,7 @@ function PlacementList() {
 										} )
 									}
 								>
-									{ __( 'Simulate', 'yourwordpressad' ) }
+									{ __( 'Simulate', 'yoursiteads' ) }
 								</Button>
 								<Button
 									variant="tertiary"
@@ -218,8 +218,8 @@ function PlacementList() {
 									onClick={ () => toggleStatus( p ) }
 								>
 									{ p.status === 'active'
-										? __( 'Deactivate', 'yourwordpressad' )
-										: __( 'Activate', 'yourwordpressad' ) }
+										? __( 'Deactivate', 'yoursiteads' )
+										: __( 'Activate', 'yoursiteads' ) }
 								</Button>
 								<Button
 									variant="tertiary"
@@ -227,7 +227,7 @@ function PlacementList() {
 									isDestructive
 									onClick={ () => remove( p ) }
 								>
-									{ __( 'Delete', 'yourwordpressad' ) }
+									{ __( 'Delete', 'yoursiteads' ) }
 								</Button>
 							</div>
 						) }
@@ -340,7 +340,7 @@ function PlacementEditor( { id } ) {
 			: api.post( '/placements', payload )
 		)
 			.then( ( saved ) => {
-				notify( __( 'Placement saved.', 'yourwordpressad' ) );
+				notify( __( 'Placement saved.', 'yoursiteads' ) );
 				if ( ! id ) {
 					go( { view: 'edit', id: saved.id }, { replace: true } );
 				} else {
@@ -368,10 +368,10 @@ function PlacementEditor( { id } ) {
 		<>
 			<PageHeader
 				back={ {
-					label: __( 'All placements', 'yourwordpressad' ),
+					label: __( 'All placements', 'yoursiteads' ),
 					onClick: () => go( {} ),
 				} }
-				title={ id ? p.name : __( 'New placement', 'yourwordpressad' ) }
+				title={ id ? p.name : __( 'New placement', 'yoursiteads' ) }
 				actions={
 					<Button
 						variant="primary"
@@ -379,7 +379,7 @@ function PlacementEditor( { id } ) {
 						disabled={ saving || ! canManage() }
 						onClick={ save }
 					>
-						{ __( 'Save placement', 'yourwordpressad' ) }
+						{ __( 'Save placement', 'yoursiteads' ) }
 					</Button>
 				}
 			/>
@@ -388,23 +388,23 @@ function PlacementEditor( { id } ) {
 					{ Object.values( errors ).join( ' ' ) }
 				</Notice>
 			) }
-			<div className="ywa-editor">
-				<div className="ywa-editor__main">
-					<Card title={ __( 'Location', 'yourwordpressad' ) }>
-						<div className="ywa-cols">
+			<div className="ysa-editor">
+				<div className="ysa-editor__main">
+					<Card title={ __( 'Location', 'yoursiteads' ) }>
+						<div className="ysa-cols">
 							<Field error={ errors.name }>
 								<TextControl
-									label={ __( 'Name', 'yourwordpressad' ) }
+									label={ __( 'Name', 'yoursiteads' ) }
 									value={ p.name }
 									onChange={ ( name ) => set( { name } ) }
 									__nextHasNoMarginBottom
 								/>
 							</Field>
 							<TextControl
-								label={ __( 'Slug', 'yourwordpressad' ) }
+								label={ __( 'Slug', 'yoursiteads' ) }
 								help={ __(
 									'Used in shortcodes. Generated from the name if empty.',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 								value={ p.slug }
 								onChange={ ( slug ) => set( { slug } ) }
@@ -414,7 +414,7 @@ function PlacementEditor( { id } ) {
 						<SelectControl
 							label={ __(
 								'Where should ads appear?',
-								'yourwordpressad'
+								'yoursiteads'
 							) }
 							value={ p.location }
 							options={ ( meta.data?.locations || [] ).map(
@@ -429,11 +429,11 @@ function PlacementEditor( { id } ) {
 								min={ 1 }
 								label={ __(
 									'Insert after paragraph',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 								help={ __(
 									'Posts with fewer paragraphs will not show this placement.',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 								value={ p.paragraph }
 								onChange={ ( v ) =>
@@ -445,16 +445,13 @@ function PlacementEditor( { id } ) {
 						{ isContent && (
 							<>
 								<Field
-									label={ __(
-										'Post types',
-										'yourwordpressad'
-									) }
+									label={ __( 'Post types', 'yoursiteads' ) }
 									help={ __(
 										'None selected = posts and pages (see Settings).',
-										'yourwordpressad'
+										'yoursiteads'
 									) }
 								>
-									<div className="ywa-checks ywa-checks--inline">
+									<div className="ysa-checks ysa-checks--inline">
 										{ ( meta.data?.post_types || [] ).map(
 											( pt ) => (
 												<CheckboxControl
@@ -481,7 +478,7 @@ function PlacementEditor( { id } ) {
 								<ToggleControl
 									label={ __(
 										'Only on single posts/pages (not in archive lists)',
-										'yourwordpressad'
+										'yoursiteads'
 									) }
 									checked={ !! p.settings.singular }
 									onChange={ ( singular ) =>
@@ -492,16 +489,16 @@ function PlacementEditor( { id } ) {
 							</>
 						) }
 						{ p.location === 'sidebar' && (
-							<div className="ywa-cols">
+							<div className="ysa-cols">
 								<SelectControl
-									label={ __( 'Sidebar', 'yourwordpressad' ) }
+									label={ __( 'Sidebar', 'yoursiteads' ) }
 									value={ p.settings.sidebar_id }
 									options={ [
 										{
 											value: '',
 											label: __(
 												'First sidebar on the page',
-												'yourwordpressad'
+												'yoursiteads'
 											),
 										},
 										...( meta.data?.sidebars || [] ).map(
@@ -517,32 +514,29 @@ function PlacementEditor( { id } ) {
 									help={
 										! ( meta.data?.sidebars || [] ).length
 											? __(
-													'Your theme has no classic sidebars. Use the YourWordpressAd block instead.',
-													'yourwordpressad'
+													'Your theme has no classic sidebars. Use the YourSiteAds block instead.',
+													'yoursiteads'
 											  )
 											: undefined
 									}
 									__nextHasNoMarginBottom
 								/>
 								<SelectControl
-									label={ __(
-										'Position',
-										'yourwordpressad'
-									) }
+									label={ __( 'Position', 'yoursiteads' ) }
 									value={ p.settings.sidebar_pos }
 									options={ [
 										{
 											value: 'before',
 											label: __(
 												'Top of sidebar',
-												'yourwordpressad'
+												'yoursiteads'
 											),
 										},
 										{
 											value: 'after',
 											label: __(
 												'Bottom of sidebar',
-												'yourwordpressad'
+												'yoursiteads'
 											),
 										},
 									] }
@@ -554,33 +548,30 @@ function PlacementEditor( { id } ) {
 							</div>
 						) }
 						{ p.location === 'header' && (
-							<p className="ywa-muted">
+							<p className="ysa-muted">
 								{ __(
 									'Shown right after the opening <body> tag. Requires a theme that calls wp_body_open() (all modern themes do).',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 							</p>
 						) }
 						{ id > 0 && (
-							<div className="ywa-embed">
+							<div className="ysa-embed">
 								<CopyField
-									label={ __(
-										'Shortcode',
-										'yourwordpressad'
-									) }
+									label={ __( 'Shortcode', 'yoursiteads' ) }
 									value={ p.shortcode }
 								/>
 								<CopyField
 									label={ __(
 										'PHP template tag',
-										'yourwordpressad'
+										'yoursiteads'
 									) }
 									value={ p.php }
 								/>
-								<p className="ywa-muted">
+								<p className="ysa-muted">
 									{ __(
-										'You can also insert the "YourWordpressAd" block in the editor or the "YourWordpressAd Placement" widget.',
-										'yourwordpressad'
+										'You can also insert the "YourSiteAds" block in the editor or the "YourSiteAds Placement" widget.',
+										'yoursiteads'
 									) }
 								</p>
 							</div>
@@ -588,48 +579,39 @@ function PlacementEditor( { id } ) {
 					</Card>
 
 					<Card
-						title={ __(
-							'Ads in this placement',
-							'yourwordpressad'
-						) }
+						title={ __( 'Ads in this placement', 'yoursiteads' ) }
 					>
 						<Table
 							rowKey="ad_id"
 							rows={ p.ads }
 							empty={
-								<p className="ywa-muted">
+								<p className="ysa-muted">
 									{ __(
 										'No ads assigned yet. Add ads below.',
-										'yourwordpressad'
+										'yoursiteads'
 									) }
 								</p>
 							}
 							columns={ [
 								{
 									key: 'title',
-									label: __(
-										'Advertisement',
-										'yourwordpressad'
-									),
+									label: __( 'Advertisement', 'yoursiteads' ),
 								},
 								{
 									key: 'status',
-									label: __( 'Status', 'yourwordpressad' ),
+									label: __( 'Status', 'yoursiteads' ),
 									render: ( a ) => (
 										<Badge status={ a.status } />
 									),
 								},
 								{
 									key: 'priority',
-									label: __( 'Priority', 'yourwordpressad' ),
+									label: __( 'Priority', 'yoursiteads' ),
 									align: 'right',
 								},
 								{
 									key: 'weight',
-									label: __(
-										'Weight here',
-										'yourwordpressad'
-									),
+									label: __( 'Weight here', 'yoursiteads' ),
 									render: ( a ) => (
 										<TextControl
 											type="number"
@@ -637,7 +619,7 @@ function PlacementEditor( { id } ) {
 											max={ 100 }
 											label={ __(
 												'Weight override',
-												'yourwordpressad'
+												'yoursiteads'
 											) }
 											hideLabelFromVision
 											placeholder={ String( a.weight ) }
@@ -687,20 +669,17 @@ function PlacementEditor( { id } ) {
 												} )
 											}
 										>
-											{ __(
-												'Remove',
-												'yourwordpressad'
-											) }
+											{ __( 'Remove', 'yoursiteads' ) }
 										</Button>
 									),
 								},
 							] }
 						/>
-						<div className="ywa-inline">
+						<div className="ysa-inline">
 							<SelectControl
 								label={ __(
 									'Add advertisement',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 								value={ addAd }
 								options={ [
@@ -708,7 +687,7 @@ function PlacementEditor( { id } ) {
 										value: '',
 										label: __(
 											'— Choose an ad —',
-											'yourwordpressad'
+											'yoursiteads'
 										),
 									},
 									...available.map( ( a ) => ( {
@@ -744,20 +723,20 @@ function PlacementEditor( { id } ) {
 									setAddAd( '' );
 								} }
 							>
-								{ __( 'Add', 'yourwordpressad' ) }
+								{ __( 'Add', 'yoursiteads' ) }
 							</Button>
 						</div>
-						<p className="ywa-muted">
+						<p className="ysa-muted">
 							{ __(
 								'"Weight here" overrides the ad\'s own weight in this placement only. Leave empty to use the ad\'s weight.',
-								'yourwordpressad'
+								'yoursiteads'
 							) }
 						</p>
 					</Card>
 
-					<Card title={ __( 'Delivery', 'yourwordpressad' ) }>
-						<Field label={ __( 'Strategy', 'yourwordpressad' ) }>
-							<div className="ywa-strategies">
+					<Card title={ __( 'Delivery', 'yoursiteads' ) }>
+						<Field label={ __( 'Strategy', 'yoursiteads' ) }>
+							<div className="ysa-strategies">
 								{ ( meta.data?.strategies || [] ).map(
 									( s ) => (
 										// eslint-disable-next-line jsx-a11y/label-has-associated-control -- the radio input is nested inside the label.
@@ -771,7 +750,7 @@ function PlacementEditor( { id } ) {
 										>
 											<input
 												type="radio"
-												name="ywa-strategy"
+												name="ysa-strategy"
 												value={ s.id }
 												checked={ p.strategy === s.id }
 												onChange={ () =>
@@ -786,18 +765,18 @@ function PlacementEditor( { id } ) {
 							</div>
 						</Field>
 						{ strategy && strategy.id === 'performance' && (
-							<p className="ywa-muted">
+							<p className="ysa-muted">
 								{ __(
 									'Exploration share and minimum data are configured in Settings → Optimization.',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 							</p>
 						) }
-						<div className="ywa-cols">
+						<div className="ysa-cols">
 							<RangeControl
 								label={ __(
 									'Ads shown at once',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 								min={ 1 }
 								max={ 10 }
@@ -808,27 +787,24 @@ function PlacementEditor( { id } ) {
 								__nextHasNoMarginBottom
 							/>
 							<SelectControl
-								label={ __( 'Alignment', 'yourwordpressad' ) }
+								label={ __( 'Alignment', 'yoursiteads' ) }
 								value={ p.alignment }
 								options={ [
 									{
 										value: 'center',
-										label: __(
-											'Center',
-											'yourwordpressad'
-										),
+										label: __( 'Center', 'yoursiteads' ),
 									},
 									{
 										value: 'left',
-										label: __( 'Left', 'yourwordpressad' ),
+										label: __( 'Left', 'yoursiteads' ),
 									},
 									{
 										value: 'right',
-										label: __( 'Right', 'yourwordpressad' ),
+										label: __( 'Right', 'yoursiteads' ),
 									},
 									{
 										value: 'none',
-										label: __( 'None', 'yourwordpressad' ),
+										label: __( 'None', 'yoursiteads' ),
 									},
 								] }
 								onChange={ ( alignment ) =>
@@ -837,17 +813,17 @@ function PlacementEditor( { id } ) {
 								__nextHasNoMarginBottom
 							/>
 						</div>
-						<div className="ywa-cols">
+						<div className="ysa-cols">
 							<TextControl
 								type="number"
 								min={ 0 }
 								label={ __(
 									'Maximum ad width (px)',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 								help={ __(
 									'0 = any. Wider fixed-size ads are skipped here.',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 								value={ p.max_width }
 								onChange={ ( v ) =>
@@ -860,9 +836,9 @@ function PlacementEditor( { id } ) {
 								min={ 0 }
 								label={ __(
 									'Maximum ad height (px)',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
-								help={ __( '0 = any.', 'yourwordpressad' ) }
+								help={ __( '0 = any.', 'yoursiteads' ) }
 								value={ p.max_height }
 								onChange={ ( v ) =>
 									set( {
@@ -873,13 +849,13 @@ function PlacementEditor( { id } ) {
 							/>
 						</div>
 						<Field
-							label={ __( 'Show on devices', 'yourwordpressad' ) }
+							label={ __( 'Show on devices', 'yoursiteads' ) }
 							help={ __(
 								'None selected = all devices.',
-								'yourwordpressad'
+								'yoursiteads'
 							) }
 						>
-							<div className="ywa-checks ywa-checks--inline">
+							<div className="ysa-checks ysa-checks--inline">
 								{ [ 'desktop', 'tablet', 'mobile' ].map(
 									( d ) => (
 										<CheckboxControl
@@ -888,15 +864,15 @@ function PlacementEditor( { id } ) {
 												{
 													desktop: __(
 														'Desktop',
-														'yourwordpressad'
+														'yoursiteads'
 													),
 													tablet: __(
 														'Tablet',
-														'yourwordpressad'
+														'yoursiteads'
 													),
 													mobile: __(
 														'Mobile',
-														'yourwordpressad'
+														'yoursiteads'
 													),
 												}[ d ]
 											}
@@ -915,12 +891,9 @@ function PlacementEditor( { id } ) {
 								) }
 							</div>
 						</Field>
-						<div className="ywa-cols">
+						<div className="ysa-cols">
 							<TextControl
-								label={ __(
-									'Extra CSS class',
-									'yourwordpressad'
-								) }
+								label={ __( 'Extra CSS class', 'yoursiteads' ) }
 								value={ p.settings.css_class }
 								onChange={ ( css_class ) =>
 									setS( { css_class } )
@@ -930,7 +903,7 @@ function PlacementEditor( { id } ) {
 							<ToggleControl
 								label={ __(
 									'Placement active',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 								checked={ p.status === 'active' }
 								onChange={ ( on ) =>
@@ -943,7 +916,7 @@ function PlacementEditor( { id } ) {
 						</div>
 					</Card>
 				</div>
-				<aside className="ywa-editor__side">
+				<aside className="ysa-editor__side">
 					{ id > 0 ? (
 						<Simulator
 							id={ id }
@@ -951,15 +924,12 @@ function PlacementEditor( { id } ) {
 						/>
 					) : (
 						<Card
-							title={ __(
-								'Delivery simulator',
-								'yourwordpressad'
-							) }
+							title={ __( 'Delivery simulator', 'yoursiteads' ) }
 						>
-							<p className="ywa-muted">
+							<p className="ysa-muted">
 								{ __(
 									'Save the placement to simulate which ads would be shown.',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 							</p>
 						</Card>
@@ -999,38 +969,38 @@ function Simulator( { id, highlight } ) {
 
 	return (
 		<Card
-			title={ __( 'Delivery simulator', 'yourwordpressad' ) }
+			title={ __( 'Delivery simulator', 'yoursiteads' ) }
 			className={ highlight ? 'is-highlighted' : '' }
 		>
-			<p className="ywa-muted">
+			<p className="ysa-muted">
 				{ __(
 					'See exactly which saved ads are eligible for a visitor and how likely each one is to be shown.',
-					'yourwordpressad'
+					'yoursiteads'
 				) }
 			</p>
-			<div className="ywa-cols">
+			<div className="ysa-cols">
 				<SelectControl
-					label={ __( 'Device', 'yourwordpressad' ) }
+					label={ __( 'Device', 'yoursiteads' ) }
 					value={ ctx.device }
 					options={ [
 						{
 							value: 'desktop',
-							label: __( 'Desktop', 'yourwordpressad' ),
+							label: __( 'Desktop', 'yoursiteads' ),
 						},
 						{
 							value: 'tablet',
-							label: __( 'Tablet', 'yourwordpressad' ),
+							label: __( 'Tablet', 'yoursiteads' ),
 						},
 						{
 							value: 'mobile',
-							label: __( 'Mobile', 'yourwordpressad' ),
+							label: __( 'Mobile', 'yoursiteads' ),
 						},
 					] }
 					onChange={ ( device ) => set( { device } ) }
 					__nextHasNoMarginBottom
 				/>
 				<TextControl
-					label={ __( 'Country code', 'yourwordpressad' ) }
+					label={ __( 'Country code', 'yoursiteads' ) }
 					placeholder="US"
 					maxLength={ 2 }
 					value={ ctx.country }
@@ -1041,19 +1011,19 @@ function Simulator( { id, highlight } ) {
 				/>
 			</div>
 			<ToggleControl
-				label={ __( 'Logged-in visitor', 'yourwordpressad' ) }
+				label={ __( 'Logged-in visitor', 'yoursiteads' ) }
 				checked={ ctx.logged_in }
 				onChange={ ( logged_in ) => set( { logged_in } ) }
 				__nextHasNoMarginBottom
 			/>
 			<ToggleControl
-				label={ __( 'Home page', 'yourwordpressad' ) }
+				label={ __( 'Home page', 'yoursiteads' ) }
 				checked={ ctx.is_home }
 				onChange={ ( is_home ) => set( { is_home } ) }
 				__nextHasNoMarginBottom
 			/>
 			<PostPicker
-				label={ __( 'Viewing post/page', 'yourwordpressad' ) }
+				label={ __( 'Viewing post/page', 'yoursiteads' ) }
 				value={ ctx.post_ids }
 				onChange={ ( post_ids ) =>
 					set( { post_ids: post_ids.slice( -1 ) } )
@@ -1061,24 +1031,24 @@ function Simulator( { id, highlight } ) {
 			/>
 			<TextControl
 				type="datetime-local"
-				label={ __( 'Date and time (site time)', 'yourwordpressad' ) }
-				help={ __( 'Empty = now', 'yourwordpressad' ) }
+				label={ __( 'Date and time (site time)', 'yoursiteads' ) }
+				help={ __( 'Empty = now', 'yoursiteads' ) }
 				value={ ctx.datetime }
 				onChange={ ( datetime ) => set( { datetime } ) }
 				__nextHasNoMarginBottom
 			/>
 			<Button variant="primary" isBusy={ busy } onClick={ run }>
-				{ __( 'Run simulation', 'yourwordpressad' ) }
+				{ __( 'Run simulation', 'yoursiteads' ) }
 			</Button>
 			{ error && <ErrorNotice error={ api.errorMessage( error ) } /> }
 			{ result && (
-				<div className="ywa-sim">
+				<div className="ysa-sim">
 					<p>
 						<strong>{ result.strategy_label }</strong> ·{ ' ' }
 						{ sprintf(
 							/* translators: %d: count */ __(
 								'%d ad(s) per view',
-								'yourwordpressad'
+								'yoursiteads'
 							),
 							result.ads_per_slot
 						) }
@@ -1090,14 +1060,14 @@ function Simulator( { id, highlight } ) {
 					) }
 					{ ! result.candidates.length &&
 						! result.placement_reason && (
-							<p className="ywa-muted">
+							<p className="ysa-muted">
 								{ __(
 									'No ads in this placement.',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 							</p>
 						) }
-					<ul className="ywa-sim__list">
+					<ul className="ysa-sim__list">
 						{ result.candidates.map( ( c ) => (
 							<li
 								key={ c.ad_id }
@@ -1105,24 +1075,24 @@ function Simulator( { id, highlight } ) {
 									c.eligible ? 'is-eligible' : 'is-rejected'
 								}
 							>
-								<span className="ywa-sim__title">
+								<span className="ysa-sim__title">
 									{ c.title || `#${ c.ad_id }` }
 								</span>
 								{ c.eligible ? (
 									<>
-										<span className="ywa-sim__bar">
+										<span className="ysa-sim__bar">
 											<span
 												style={ {
 													width: c.probability + '%',
 												} }
 											/>
 										</span>
-										<span className="ywa-sim__meta">
+										<span className="ysa-sim__meta">
 											{ pct( c.probability, 1 ) } ·{ ' ' }
 											{ sprintf(
 												/* translators: 1: weight, 2: priority */ __(
 													'weight %1$s, priority %2$d',
-													'yourwordpressad'
+													'yoursiteads'
 												),
 												c.weight,
 												c.priority
@@ -1131,7 +1101,7 @@ function Simulator( { id, highlight } ) {
 												? ` · ${ sprintf(
 														/* translators: %s: factor */ __(
 															'pacing ×%s',
-															'yourwordpressad'
+															'yoursiteads'
 														),
 														c.pacing
 												  ) }`
@@ -1140,7 +1110,7 @@ function Simulator( { id, highlight } ) {
 											{ sprintf(
 												/* translators: %s: CTR */ __(
 													'expected CTR %s',
-													'yourwordpressad'
+													'yoursiteads'
 												),
 												pct( c.ctr_smoothed )
 											) }{ ' ' }
@@ -1148,14 +1118,14 @@ function Simulator( { id, highlight } ) {
 											{ sprintf(
 												/* translators: %s: number */ __(
 													'%s today',
-													'yourwordpressad'
+													'yoursiteads'
 												),
 												num( c.served_today )
 											) }
 										</span>
 									</>
 								) : (
-									<span className="ywa-sim__reason">
+									<span className="ysa-sim__reason">
 										{ c.reason_text }
 									</span>
 								) }

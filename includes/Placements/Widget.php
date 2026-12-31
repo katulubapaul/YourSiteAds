@@ -2,10 +2,10 @@
 /**
  * Classic widget that displays a placement.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Placements;
+namespace YourSiteAds\Placements;
 
 use WP_Widget;
 
@@ -18,10 +18,10 @@ class Widget extends WP_Widget {
 
 	public function __construct() {
 		parent::__construct(
-			'ywa_placement',
-			__( 'YourWordpressAd Placement', 'yourwordpressad' ),
+			'yoursiteads_placement',
+			__( 'YourSiteAds Placement', 'yoursiteads' ),
 			array(
-				'description'                 => __( 'Displays advertisements from a YourWordpressAd placement.', 'yourwordpressad' ),
+				'description'                 => __( 'Displays advertisements from a YourSiteAds placement.', 'yoursiteads' ),
 				'customize_selective_refresh' => true,
 			)
 		);
@@ -35,10 +35,10 @@ class Widget extends WP_Widget {
 	 */
 	public function widget( $args, $instance ): void {
 		$placement = absint( $instance['placement'] ?? 0 );
-		if ( ! $placement || ! function_exists( 'ywa' ) ) {
+		if ( ! $placement || ! function_exists( 'yoursiteads' ) ) {
 			return;
 		}
-		$html = ywa()->slots()->placement( $placement );
+		$html = yoursiteads()->slots()->placement( $placement );
 		if ( '' === $html ) {
 			return;
 		}
@@ -58,7 +58,7 @@ class Widget extends WP_Widget {
 	public function form( $instance ): string {
 		$title      = (string) ( $instance['title'] ?? '' );
 		$selected   = absint( $instance['placement'] ?? 0 );
-		$placements = function_exists( 'ywa' ) ? ywa()->placement_repository()->query(
+		$placements = function_exists( 'yoursiteads' ) ? yoursiteads()->placement_repository()->query(
 			array(
 				'per_page' => 0,
 				'orderby'  => 'name',
@@ -67,20 +67,20 @@ class Widget extends WP_Widget {
 		)['items'] : array();
 		?>
 		<p>
-			<label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php esc_html_e( 'Title (optional):', 'yourwordpressad' ); ?></label>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php esc_html_e( 'Title (optional):', 'yoursiteads' ); ?></label>
 			<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'title' ) ); ?>" type="text" value="<?php echo esc_attr( $title ); ?>">
 		</p>
 		<p>
-			<label for="<?php echo esc_attr( $this->get_field_id( 'placement' ) ); ?>"><?php esc_html_e( 'Placement:', 'yourwordpressad' ); ?></label>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'placement' ) ); ?>"><?php esc_html_e( 'Placement:', 'yoursiteads' ); ?></label>
 			<select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'placement' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'placement' ) ); ?>">
-				<option value="0"><?php esc_html_e( '— Select —', 'yourwordpressad' ); ?></option>
+				<option value="0"><?php esc_html_e( '— Select —', 'yoursiteads' ); ?></option>
 				<?php foreach ( $placements as $p ) : ?>
 					<option value="<?php echo esc_attr( (string) $p['id'] ); ?>" <?php selected( $selected, $p['id'] ); ?>><?php echo esc_html( $p['name'] ); ?></option>
 				<?php endforeach; ?>
 			</select>
 		</p>
 		<?php if ( ! $placements ) : ?>
-			<p><?php esc_html_e( 'No placements yet. Create one under YourWordpressAd → Placements (choose the "Manual" location).', 'yourwordpressad' ); ?></p>
+			<p><?php esc_html_e( 'No placements yet. Create one under YourSiteAds → Placements (choose the "Manual" location).', 'yoursiteads' ); ?></p>
 		<?php endif; ?>
 		<?php
 		return '';

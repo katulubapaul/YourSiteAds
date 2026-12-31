@@ -2,14 +2,14 @@
 /**
  * Report downloads for admins (admin-post.php) and public share links.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Reports;
+namespace YourSiteAds\Reports;
 
 use WP_Error;
-use YourWordpressAd\Analytics\Aggregator;
-use YourWordpressAd\Core\Capabilities;
+use YourSiteAds\Analytics\Aggregator;
+use YourSiteAds\Core\Capabilities;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class ReportController {
 
-	public const ACTION = 'ywa_report';
+	public const ACTION = 'yoursiteads_report';
 
 	public function __construct(
 		private ReportBuilder $builder,
@@ -69,7 +69,7 @@ class ReportController {
 	 */
 	public function admin_download(): void {
 		if ( ! current_user_can( Capabilities::REPORTS ) ) {
-			wp_die( esc_html__( 'You are not allowed to view reports.', 'yourwordpressad' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to view reports.', 'yoursiteads' ), 403 );
 		}
 		check_admin_referer( self::ACTION );
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- verified above.
@@ -92,7 +92,7 @@ class ReportController {
 	}
 
 	/**
-	 * Public share-link handler (?ywa_report=TOKEN).
+	 * Public share-link handler (?yoursiteads_report=TOKEN).
 	 */
 	public function public_share(): void {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- the token is the credential.
@@ -133,7 +133,7 @@ class ReportController {
 		$note = '';
 		if ( $link['expires_at'] ) {
 			/* translators: %s: expiry date. */
-			$note = sprintf( __( 'This shared report link expires on %s.', 'yourwordpressad' ), mysql2date( get_option( 'date_format', 'Y-m-d' ), $link['expires_at'] ) );
+			$note = sprintf( __( 'This shared report link expires on %s.', 'yoursiteads' ), mysql2date( get_option( 'date_format', 'Y-m-d' ), $link['expires_at'] ) );
 		}
 		return $this->response(
 			$data,
@@ -158,7 +158,7 @@ class ReportController {
 		header( 'Referrer-Policy: no-referrer', true );
 		header( 'X-Content-Type-Options: nosniff', true );
 		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
-			define( 'DONOTCACHEPAGE', true ); // Tells page-cache plugins not to store this response.
+			define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- standard constant read by page-cache plugins.
 		}
 	}
 
@@ -170,7 +170,7 @@ class ReportController {
 	private function error_page( WP_Error $error ): void {
 		$data   = $error->get_error_data();
 		$status = is_array( $data ) && isset( $data['status'] ) ? (int) $data['status'] : 404;
-		wp_die( esc_html( $error->get_error_message() ), esc_html__( 'Report unavailable', 'yourwordpressad' ), array( 'response' => absint( $status ) ) );
+		wp_die( esc_html( $error->get_error_message() ), esc_html__( 'Report unavailable', 'yoursiteads' ), array( 'response' => absint( $status ) ) );
 	}
 
 	/**

@@ -1,22 +1,22 @@
 <?php
 /**
- * /ywa/v1/placements
+ * /yoursiteads/v1/placements
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Rest;
+namespace YourSiteAds\Rest;
 
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
-use YourWordpressAd\Core\Clock;
-use YourWordpressAd\Delivery\Engine;
-use YourWordpressAd\Placements\PlacementRepository;
-use YourWordpressAd\Placements\PlacementService;
-use YourWordpressAd\Support\Sanitize;
-use YourWordpressAd\Targeting\Context;
+use YourSiteAds\Core\Clock;
+use YourSiteAds\Delivery\Engine;
+use YourSiteAds\Placements\PlacementRepository;
+use YourSiteAds\Placements\PlacementService;
+use YourSiteAds\Support\Sanitize;
+use YourSiteAds\Targeting\Context;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -111,7 +111,7 @@ class PlacementsController extends BaseController {
 	 */
 	public function show( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$p = $this->service->get( (int) $request['id'] );
-		return $p ? new WP_REST_Response( $p ) : new WP_Error( 'ywa_not_found', __( 'Placement not found.', 'yourwordpressad' ), array( 'status' => 404 ) );
+		return $p ? new WP_REST_Response( $p ) : new WP_Error( 'yoursiteads_not_found', __( 'Placement not found.', 'yoursiteads' ), array( 'status' => 404 ) );
 	}
 
 	/**
@@ -139,7 +139,7 @@ class PlacementsController extends BaseController {
 	 */
 	public function destroy( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		if ( ! $this->service->delete( (int) $request['id'] ) ) {
-			return new WP_Error( 'ywa_not_found', __( 'Placement not found.', 'yourwordpressad' ), array( 'status' => 404 ) );
+			return new WP_Error( 'yoursiteads_not_found', __( 'Placement not found.', 'yoursiteads' ), array( 'status' => 404 ) );
 		}
 		return new WP_REST_Response(
 			array(
@@ -159,7 +159,7 @@ class PlacementsController extends BaseController {
 	public function simulate( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$placement = $this->repo->find( (int) $request['id'] );
 		if ( ! $placement ) {
-			return new WP_Error( 'ywa_not_found', __( 'Placement not found.', 'yourwordpressad' ), array( 'status' => 404 ) );
+			return new WP_Error( 'yoursiteads_not_found', __( 'Placement not found.', 'yoursiteads' ), array( 'status' => 404 ) );
 		}
 		$b       = $this->body( $request );
 		$post_id = absint( $b['post_id'] ?? 0 );

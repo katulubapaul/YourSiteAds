@@ -2,12 +2,12 @@
 /**
  * Delivery strategy contract.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Delivery\Strategies;
+namespace YourSiteAds\Delivery\Strategies;
 
-use YourWordpressAd\Delivery\RandomSource;
+use YourSiteAds\Delivery\RandomSource;
 
 defined( 'ABSPATH' ) || exit;
 

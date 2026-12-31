@@ -2,14 +2,14 @@
 /**
  * Optional country detection from trusted hosting headers.
  *
- * YourWordpressAd never performs IP geolocation lookups and never stores the
+ * YourSiteAds never performs IP geolocation lookups and never stores the
  * country. It only reads a country code that the hosting stack or CDN has
  * already attached to the request.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Targeting;
+namespace YourSiteAds\Targeting;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -54,7 +54,7 @@ final class GeoResolver {
 		 *
 		 * @param string|null $country Country.
 		 */
-		$country = apply_filters( 'ywa_visitor_country', $country );
+		$country = apply_filters( 'yoursiteads_visitor_country', $country );
 		return is_string( $country ) && preg_match( '/^[A-Z]{2}$/', $country ) ? $country : null;
 	}
 }

@@ -2,12 +2,12 @@
 /**
  * Front-end assets. Enqueued lazily, only when a slot is rendered.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Frontend;
+namespace YourSiteAds\Frontend;
 
-use YourWordpressAd\Settings\Settings;
+use YourSiteAds\Settings\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Assets {
 
-	public const HANDLE = 'ywa-front';
+	public const HANDLE = 'yoursiteads-front';
 
 	private bool $enqueued = false;
 
@@ -36,20 +36,20 @@ class Assets {
 		if ( wp_script_is( self::HANDLE, 'registered' ) ) {
 			return;
 		}
-		wp_register_style( self::HANDLE, YWA_URL . 'assets/css/front.css', array(), YWA_VERSION );
+		wp_register_style( self::HANDLE, YOURSITEADS_URL . 'assets/css/front.css', array(), YOURSITEADS_VERSION );
 		wp_register_script(
 			self::HANDLE,
-			YWA_URL . 'assets/js/front.js',
+			YOURSITEADS_URL . 'assets/js/front.js',
 			array(),
-			YWA_VERSION,
+			YOURSITEADS_VERSION,
 			array(
 				'in_footer' => true,
 				'strategy'  => 'defer',
 			)
 		);
 		$config = array(
-			'serve'     => rest_url( 'ywa/v1/serve' ),
-			'track'     => rest_url( 'ywa/v1/track' ),
+			'serve'     => rest_url( 'yoursiteads/v1/serve' ),
+			'track'     => rest_url( 'yoursiteads/v1/track' ),
 			'ajaxServe' => AjaxEndpoints::url( AjaxEndpoints::SERVE ),
 			'ajaxTrack' => AjaxEndpoints::url( AjaxEndpoints::TRACK ),
 			'ajax'      => 'ajax' === $this->settings->get( 'endpoint' ),
@@ -59,7 +59,7 @@ class Assets {
 			'tablet'    => $this->settings->int( 'tablet_breakpoint' ),
 			'fc'        => $this->settings->bool( 'frequency_capping' ),
 		);
-		wp_add_inline_script( self::HANDLE, 'window.ywaConfig=' . wp_json_encode( $config ) . ';', 'before' );
+		wp_add_inline_script( self::HANDLE, 'window.yourSiteAdsConfig=' . wp_json_encode( $config ) . ';', 'before' );
 	}
 
 	/**

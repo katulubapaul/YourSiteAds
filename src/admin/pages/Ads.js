@@ -38,7 +38,7 @@ import {
 import { MediaButton, TermPicker, PostPicker } from '../components/pickers';
 import Performance from '../components/performance';
 
-const canManage = () => window.ywaAdmin?.canManage;
+const canManage = () => window.yourSiteAdsAdmin?.canManage;
 
 export default function Ads() {
 	const [ route ] = useRoute();
@@ -72,7 +72,7 @@ function useAdActions( reload ) {
 					sprintf(
 						/* translators: 1: title, 2: status */ __(
 							'"%1$s" is now %2$s.',
-							'yourwordpressad'
+							'yoursiteads'
 						),
 						ad.title,
 						STATUS_LABELS[ status ].toLowerCase()
@@ -87,10 +87,7 @@ function useAdActions( reload ) {
 			.post( `/ads/${ ad.id }/duplicate` )
 			.then( ( copy ) => {
 				notify(
-					__(
-						'Advertisement duplicated as a draft.',
-						'yourwordpressad'
-					)
+					__( 'Advertisement duplicated as a draft.', 'yoursiteads' )
 				);
 				go( { view: 'edit', id: copy.id } );
 			} )
@@ -98,15 +95,15 @@ function useAdActions( reload ) {
 
 	const remove = async ( ad, after ) => {
 		const ok = await confirm( {
-			title: __( 'Delete advertisement permanently?', 'yourwordpressad' ),
+			title: __( 'Delete advertisement permanently?', 'yoursiteads' ),
 			message: sprintf(
 				/* translators: %s: title */ __(
 					'"%s" and all of its statistics will be deleted. Archive it instead if you want to keep its reports.',
-					'yourwordpressad'
+					'yoursiteads'
 				),
 				ad.title
 			),
-			confirmLabel: __( 'Delete permanently', 'yourwordpressad' ),
+			confirmLabel: __( 'Delete permanently', 'yoursiteads' ),
 			destructive: true,
 		} );
 		if ( ! ok ) {
@@ -114,7 +111,7 @@ function useAdActions( reload ) {
 		}
 		api.del( `/ads/${ ad.id }` )
 			.then( () => {
-				notify( __( 'Advertisement deleted.', 'yourwordpressad' ) );
+				notify( __( 'Advertisement deleted.', 'yoursiteads' ) );
 				( after || reload )();
 			} )
 			.catch( ( e ) => notify( api.errorMessage( e ), 'error' ) );
@@ -172,7 +169,7 @@ function AdList() {
 	const tabs = [
 		{
 			key: '',
-			label: __( 'Current', 'yourwordpressad' ),
+			label: __( 'Current', 'yoursiteads' ),
 			count:
 				( counts.data?.active || 0 ) +
 				( counts.data?.paused || 0 ) +
@@ -207,13 +204,13 @@ function AdList() {
 							? sprintf(
 									/* translators: 1: updated count, 2: failed count, 3: error messages */ __(
 										'%1$d updated, %2$d failed: %3$s',
-										'yourwordpressad'
+										'yoursiteads'
 									),
 									r.results.length - failed.length,
 									failed.length,
 									failed.map( ( f ) => f.message ).join( ' ' )
 							  )
-							: __( 'Bulk action completed.', 'yourwordpressad' ),
+							: __( 'Bulk action completed.', 'yoursiteads' ),
 						failed.length ? 'error' : 'success'
 					);
 					setSelected( [] );
@@ -228,13 +225,13 @@ function AdList() {
 				.confirm( {
 					title: __(
 						'Delete selected advertisements?',
-						'yourwordpressad'
+						'yoursiteads'
 					),
 					message: __(
 						'They will be permanently deleted together with their statistics.',
-						'yourwordpressad'
+						'yoursiteads'
 					),
-					confirmLabel: __( 'Delete permanently', 'yourwordpressad' ),
+					confirmLabel: __( 'Delete permanently', 'yoursiteads' ),
 					destructive: true,
 				} )
 				.then( ( ok ) => ok && run() );
@@ -249,10 +246,10 @@ function AdList() {
 	return (
 		<>
 			<PageHeader
-				title={ __( 'Advertisements', 'yourwordpressad' ) }
+				title={ __( 'Advertisements', 'yoursiteads' ) }
 				subtitle={ __(
 					'Create, schedule and manage every advertisement on your site.',
-					'yourwordpressad'
+					'yoursiteads'
 				) }
 				actions={
 					canManage() && (
@@ -260,12 +257,12 @@ function AdList() {
 							variant="primary"
 							onClick={ () => go( { view: 'new' } ) }
 						>
-							{ __( 'Create advertisement', 'yourwordpressad' ) }
+							{ __( 'Create advertisement', 'yoursiteads' ) }
 						</Button>
 					)
 				}
 			/>
-			<div className="ywa-subnav">
+			<div className="ysa-subnav">
 				{ tabs.map( ( t ) => (
 					<button
 						key={ t.key }
@@ -275,15 +272,15 @@ function AdList() {
 					>
 						{ t.label }{ ' ' }
 						{ t.count !== undefined && (
-							<span className="ywa-count">{ t.count }</span>
+							<span className="ysa-count">{ t.count }</span>
 						) }
 					</button>
 				) ) }
 			</div>
 			<Card flush>
-				<div className="ywa-toolbar ywa-pad">
+				<div className="ysa-toolbar ysa-pad">
 					<form
-						className="ywa-search"
+						className="ysa-search"
 						onSubmit={ ( e ) => {
 							e.preventDefault();
 							set( { s: search } );
@@ -293,49 +290,49 @@ function AdList() {
 							type="search"
 							label={ __(
 								'Search advertisements',
-								'yourwordpressad'
+								'yoursiteads'
 							) }
 							hideLabelFromVision
-							placeholder={ __( 'Search…', 'yourwordpressad' ) }
+							placeholder={ __( 'Search…', 'yoursiteads' ) }
 							value={ search }
 							onChange={ setSearch }
 							__nextHasNoMarginBottom
 						/>
 					</form>
 					<SelectControl
-						label={ __( 'Type', 'yourwordpressad' ) }
+						label={ __( 'Type', 'yoursiteads' ) }
 						hideLabelFromVision
 						value={ route.type || '' }
 						options={ [
 							{
 								value: '',
-								label: __( 'All types', 'yourwordpressad' ),
+								label: __( 'All types', 'yoursiteads' ),
 							},
 							{
 								value: 'image',
-								label: __( 'Image', 'yourwordpressad' ),
+								label: __( 'Image', 'yoursiteads' ),
 							},
 							{
 								value: 'text',
-								label: __( 'Text', 'yourwordpressad' ),
+								label: __( 'Text', 'yoursiteads' ),
 							},
 							{ value: 'html', label: 'HTML' },
 							{
 								value: 'responsive',
-								label: __( 'Responsive', 'yourwordpressad' ),
+								label: __( 'Responsive', 'yoursiteads' ),
 							},
 						] }
 						onChange={ ( type ) => set( { type } ) }
 						__nextHasNoMarginBottom
 					/>
 					<SelectControl
-						label={ __( 'Campaign', 'yourwordpressad' ) }
+						label={ __( 'Campaign', 'yoursiteads' ) }
 						hideLabelFromVision
 						value={ route.campaign_id || '' }
 						options={ [
 							{
 								value: '',
-								label: __( 'All campaigns', 'yourwordpressad' ),
+								label: __( 'All campaigns', 'yoursiteads' ),
 							},
 							...( campaigns.data || [] ).map( ( c ) => ( {
 								value: String( c.id ),
@@ -345,14 +342,14 @@ function AdList() {
 						onChange={ ( campaign_id ) => set( { campaign_id } ) }
 						__nextHasNoMarginBottom
 					/>
-					<span className="ywa-spacer" />
+					<span className="ysa-spacer" />
 					{ canManage() && selected.length > 0 && (
-						<div className="ywa-buttons">
-							<span className="ywa-muted">
+						<div className="ysa-buttons">
+							<span className="ysa-muted">
 								{ sprintf(
 									/* translators: %d: count */ __(
 										'%d selected',
-										'yourwordpressad'
+										'yoursiteads'
 									),
 									selected.length
 								) }
@@ -362,21 +359,21 @@ function AdList() {
 								size="small"
 								onClick={ () => bulk( 'activate' ) }
 							>
-								{ __( 'Activate', 'yourwordpressad' ) }
+								{ __( 'Activate', 'yoursiteads' ) }
 							</Button>
 							<Button
 								variant="secondary"
 								size="small"
 								onClick={ () => bulk( 'pause' ) }
 							>
-								{ __( 'Pause', 'yourwordpressad' ) }
+								{ __( 'Pause', 'yoursiteads' ) }
 							</Button>
 							<Button
 								variant="secondary"
 								size="small"
 								onClick={ () => bulk( 'archive' ) }
 							>
-								{ __( 'Archive', 'yourwordpressad' ) }
+								{ __( 'Archive', 'yoursiteads' ) }
 							</Button>
 							<Button
 								variant="secondary"
@@ -384,7 +381,7 @@ function AdList() {
 								isDestructive
 								onClick={ () => bulk( 'delete' ) }
 							>
-								{ __( 'Delete', 'yourwordpressad' ) }
+								{ __( 'Delete', 'yoursiteads' ) }
 							</Button>
 						</div>
 					) }
@@ -410,11 +407,11 @@ function AdList() {
 										route.campaign_id
 											? __(
 													'No advertisements match these filters',
-													'yourwordpressad'
+													'yoursiteads'
 											  )
 											: __(
 													'No advertisements yet',
-													'yourwordpressad'
+													'yoursiteads'
 											  )
 									}
 									action={
@@ -427,7 +424,7 @@ function AdList() {
 											>
 												{ __(
 													'Create advertisement',
-													'yourwordpressad'
+													'yoursiteads'
 												) }
 											</Button>
 										)
@@ -435,20 +432,17 @@ function AdList() {
 								>
 									{ __(
 										'Image banners, text ads, HTML snippets and responsive creatives are supported.',
-										'yourwordpressad'
+										'yoursiteads'
 									) }
 								</EmptyState>
 							}
 							columns={ [
 								{
 									key: 'title',
-									label: __(
-										'Advertisement',
-										'yourwordpressad'
-									),
+									label: __( 'Advertisement', 'yoursiteads' ),
 									sort: 'title',
 									render: ( ad ) => (
-										<div className="ywa-cell-title">
+										<div className="ysa-cell-title">
 											<a
 												href={ pageUrl( 'ads', {
 													view: 'view',
@@ -464,7 +458,7 @@ function AdList() {
 											>
 												<strong>{ ad.title }</strong>
 											</a>
-											<span className="ywa-muted">
+											<span className="ysa-muted">
 												{ ad.type }{ ' ' }
 												{ ad.width && ad.height
 													? `· ${ ad.width }×${ ad.height }`
@@ -476,7 +470,7 @@ function AdList() {
 													: '' }
 											</span>
 											{ canManage() && (
-												<span className="ywa-row-actions">
+												<span className="ysa-row-actions">
 													<button
 														type="button"
 														onClick={ () =>
@@ -488,7 +482,7 @@ function AdList() {
 													>
 														{ __(
 															'Edit',
-															'yourwordpressad'
+															'yoursiteads'
 														) }
 													</button>
 													<button
@@ -502,7 +496,7 @@ function AdList() {
 													>
 														{ __(
 															'Performance',
-															'yourwordpressad'
+															'yoursiteads'
 														) }
 													</button>
 													{ ad.status === 'active' ? (
@@ -517,7 +511,7 @@ function AdList() {
 														>
 															{ __(
 																'Pause',
-																'yourwordpressad'
+																'yoursiteads'
 															) }
 														</button>
 													) : (
@@ -534,7 +528,7 @@ function AdList() {
 															>
 																{ __(
 																	'Activate',
-																	'yourwordpressad'
+																	'yoursiteads'
 																) }
 															</button>
 														)
@@ -549,7 +543,7 @@ function AdList() {
 													>
 														{ __(
 															'Duplicate',
-															'yourwordpressad'
+															'yoursiteads'
 														) }
 													</button>
 													{ ad.status !==
@@ -565,7 +559,7 @@ function AdList() {
 														>
 															{ __(
 																'Archive',
-																'yourwordpressad'
+																'yoursiteads'
 															) }
 														</button>
 													) : (
@@ -580,7 +574,7 @@ function AdList() {
 														>
 															{ __(
 																'Restore',
-																'yourwordpressad'
+																'yoursiteads'
 															) }
 														</button>
 													) }
@@ -593,7 +587,7 @@ function AdList() {
 													>
 														{ __(
 															'Delete',
-															'yourwordpressad'
+															'yoursiteads'
 														) }
 													</button>
 												</span>
@@ -603,7 +597,7 @@ function AdList() {
 								},
 								{
 									key: 'status',
-									label: __( 'Status', 'yourwordpressad' ),
+									label: __( 'Status', 'yoursiteads' ),
 									sort: 'status',
 									render: ( ad ) => (
 										<Badge status={ ad.status } />
@@ -611,7 +605,7 @@ function AdList() {
 								},
 								{
 									key: 'schedule',
-									label: __( 'Schedule', 'yourwordpressad' ),
+									label: __( 'Schedule', 'yoursiteads' ),
 									sort: 'end_at',
 									render: ( ad ) =>
 										ad.start_at || ad.end_at ? (
@@ -625,10 +619,10 @@ function AdList() {
 													: '…'
 											}`
 										) : (
-											<span className="ywa-muted">
+											<span className="ysa-muted">
 												{ __(
 													'Always',
-													'yourwordpressad'
+													'yoursiteads'
 												) }
 											</span>
 										),
@@ -637,7 +631,7 @@ function AdList() {
 									key: 'priority',
 									label: __(
 										'Priority / weight',
-										'yourwordpressad'
+										'yoursiteads'
 									),
 									sort: 'priority',
 									render: ( ad ) =>
@@ -645,10 +639,7 @@ function AdList() {
 								},
 								{
 									key: 'total_impressions',
-									label: __(
-										'Impressions',
-										'yourwordpressad'
-									),
+									label: __( 'Impressions', 'yoursiteads' ),
 									sort: 'total_impressions',
 									align: 'right',
 									render: ( ad ) =>
@@ -656,14 +647,14 @@ function AdList() {
 								},
 								{
 									key: 'total_clicks',
-									label: __( 'Clicks', 'yourwordpressad' ),
+									label: __( 'Clicks', 'yoursiteads' ),
 									sort: 'total_clicks',
 									align: 'right',
 									render: ( ad ) => num( ad.total_clicks ),
 								},
 								{
 									key: 'ctr',
-									label: __( 'CTR', 'yourwordpressad' ),
+									label: __( 'CTR', 'yoursiteads' ),
 									align: 'right',
 									render: ( ad ) => pct( ad.ctr ),
 								},
@@ -741,37 +732,37 @@ const EMPTY_AD = {
 };
 
 const SIZES = [
-	{ value: '', label: __( 'Custom size', 'yourwordpressad' ) },
-	{ value: '728x90', label: __( 'Leaderboard 728×90', 'yourwordpressad' ) },
-	{ value: '970x250', label: __( 'Billboard 970×250', 'yourwordpressad' ) },
+	{ value: '', label: __( 'Custom size', 'yoursiteads' ) },
+	{ value: '728x90', label: __( 'Leaderboard 728×90', 'yoursiteads' ) },
+	{ value: '970x250', label: __( 'Billboard 970×250', 'yoursiteads' ) },
 	{
 		value: '300x250',
-		label: __( 'Medium rectangle 300×250', 'yourwordpressad' ),
+		label: __( 'Medium rectangle 300×250', 'yoursiteads' ),
 	},
 	{
 		value: '336x280',
-		label: __( 'Large rectangle 336×280', 'yourwordpressad' ),
+		label: __( 'Large rectangle 336×280', 'yoursiteads' ),
 	},
-	{ value: '300x600', label: __( 'Half page 300×600', 'yourwordpressad' ) },
+	{ value: '300x600', label: __( 'Half page 300×600', 'yoursiteads' ) },
 	{
 		value: '160x600',
-		label: __( 'Wide skyscraper 160×600', 'yourwordpressad' ),
+		label: __( 'Wide skyscraper 160×600', 'yoursiteads' ),
 	},
 	{
 		value: '320x100',
-		label: __( 'Large mobile banner 320×100', 'yourwordpressad' ),
+		label: __( 'Large mobile banner 320×100', 'yoursiteads' ),
 	},
-	{ value: '320x50', label: __( 'Mobile banner 320×50', 'yourwordpressad' ) },
+	{ value: '320x50', label: __( 'Mobile banner 320×50', 'yoursiteads' ) },
 ];
 
 const DAYS = [
-	__( 'Sun', 'yourwordpressad' ),
-	__( 'Mon', 'yourwordpressad' ),
-	__( 'Tue', 'yourwordpressad' ),
-	__( 'Wed', 'yourwordpressad' ),
-	__( 'Thu', 'yourwordpressad' ),
-	__( 'Fri', 'yourwordpressad' ),
-	__( 'Sat', 'yourwordpressad' ),
+	__( 'Sun', 'yoursiteads' ),
+	__( 'Mon', 'yoursiteads' ),
+	__( 'Tue', 'yoursiteads' ),
+	__( 'Wed', 'yoursiteads' ),
+	__( 'Thu', 'yoursiteads' ),
+	__( 'Fri', 'yoursiteads' ),
+	__( 'Sat', 'yoursiteads' ),
 ];
 
 function Preview( { ad } ) {
@@ -812,13 +803,13 @@ function Preview( { ad } ) {
 	const widths = { desktop: '100%', tablet: '768px', mobile: '375px' };
 	return (
 		<Card
-			title={ __( 'Live preview', 'yourwordpressad' ) }
-			className="ywa-preview-card"
+			title={ __( 'Live preview', 'yoursiteads' ) }
+			className="ysa-preview-card"
 		>
 			<div
-				className="ywa-segmented"
+				className="ysa-segmented"
 				role="group"
-				aria-label={ __( 'Preview device', 'yourwordpressad' ) }
+				aria-label={ __( 'Preview device', 'yoursiteads' ) }
 			>
 				{ [ 'desktop', 'tablet', 'mobile' ].map( ( d ) => (
 					<button
@@ -829,33 +820,33 @@ function Preview( { ad } ) {
 					>
 						{
 							{
-								desktop: __( 'Desktop', 'yourwordpressad' ),
-								tablet: __( 'Tablet', 'yourwordpressad' ),
-								mobile: __( 'Mobile', 'yourwordpressad' ),
+								desktop: __( 'Desktop', 'yoursiteads' ),
+								tablet: __( 'Tablet', 'yoursiteads' ),
+								mobile: __( 'Mobile', 'yoursiteads' ),
 							}[ d ]
 						}
 					</button>
 				) ) }
 			</div>
-			<div className="ywa-preview">
+			<div className="ysa-preview">
 				<div
-					className="ywa-preview__frame"
+					className="ysa-preview__frame"
 					style={ { maxWidth: widths[ device ] } }
 				>
 					{ error ? (
-						<p className="ywa-muted">{ error }</p>
+						<p className="ysa-muted">{ error }</p>
 					) : (
 						<div
-							className="ywa-slot ywa-align-center"
+							className="ysa-slot ysa-align-center"
 							dangerouslySetInnerHTML={ { __html: html } }
 						/>
 					) }
 				</div>
 			</div>
-			<p className="ywa-muted">
+			<p className="ysa-muted">
 				{ __(
 					'Clicks in the preview are not tracked. Device-specific images switch at your configured breakpoints on the live site.',
-					'yourwordpressad'
+					'yoursiteads'
 				) }
 			</p>
 		</Card>
@@ -955,8 +946,8 @@ function AdEditor( { id } ) {
 		req.then( ( saved ) => {
 			notify(
 				id
-					? __( 'Advertisement saved.', 'yourwordpressad' )
-					: __( 'Advertisement created.', 'yourwordpressad' )
+					? __( 'Advertisement saved.', 'yoursiteads' )
+					: __( 'Advertisement created.', 'yoursiteads' )
 			);
 			if ( ! id ) {
 				go( { view: 'edit', id: saved.id }, { replace: true } );
@@ -980,16 +971,16 @@ function AdEditor( { id } ) {
 	const isImage = ad.type === 'image' || ad.type === 'responsive';
 	const postTypes = meta.data?.post_types || [];
 	const contentRules = ( group, title ) => (
-		<fieldset className="ywa-fieldset">
+		<fieldset className="ysa-fieldset">
 			<legend>{ title }</legend>
 			<ToggleControl
-				label={ __( 'Home page', 'yourwordpressad' ) }
+				label={ __( 'Home page', 'yoursiteads' ) }
 				checked={ !! ad.targeting[ group ].home }
 				onChange={ ( home ) => setGroup( group, { home } ) }
 				__nextHasNoMarginBottom
 			/>
-			<Field label={ __( 'Post types', 'yourwordpressad' ) }>
-				<div className="ywa-checks">
+			<Field label={ __( 'Post types', 'yoursiteads' ) }>
+				<div className="ysa-checks">
 					{ postTypes.map( ( pt ) => (
 						<CheckboxControl
 							key={ pt.id }
@@ -1012,18 +1003,18 @@ function AdEditor( { id } ) {
 			</Field>
 			<TermPicker
 				taxonomy="categories"
-				label={ __( 'Categories', 'yourwordpressad' ) }
+				label={ __( 'Categories', 'yoursiteads' ) }
 				value={ ad.targeting[ group ].categories }
 				onChange={ ( categories ) => setGroup( group, { categories } ) }
 			/>
 			<TermPicker
 				taxonomy="tags"
-				label={ __( 'Tags', 'yourwordpressad' ) }
+				label={ __( 'Tags', 'yoursiteads' ) }
 				value={ ad.targeting[ group ].tags }
 				onChange={ ( tags ) => setGroup( group, { tags } ) }
 			/>
 			<PostPicker
-				label={ __( 'Specific posts and pages', 'yourwordpressad' ) }
+				label={ __( 'Specific posts and pages', 'yoursiteads' ) }
 				value={ ad.targeting[ group ].post_ids }
 				onChange={ ( post_ids ) => setGroup( group, { post_ids } ) }
 			/>
@@ -1034,7 +1025,7 @@ function AdEditor( { id } ) {
 		<>
 			<PageHeader
 				back={ {
-					label: __( 'All advertisements', 'yourwordpressad' ),
+					label: __( 'All advertisements', 'yoursiteads' ),
 					onClick: () => go( {} ),
 				} }
 				title={
@@ -1042,12 +1033,11 @@ function AdEditor( { id } ) {
 						? sprintf(
 								/* translators: %s: title */ __(
 									'Edit: %s',
-									'yourwordpressad'
+									'yoursiteads'
 								),
-								ad.title ||
-									__( '(untitled)', 'yourwordpressad' )
+								ad.title || __( '(untitled)', 'yoursiteads' )
 						  )
-						: __( 'Create advertisement', 'yourwordpressad' )
+						: __( 'Create advertisement', 'yoursiteads' )
 				}
 				actions={
 					<>
@@ -1056,7 +1046,7 @@ function AdEditor( { id } ) {
 								variant="tertiary"
 								onClick={ () => go( { view: 'view', id } ) }
 							>
-								{ __( 'View performance', 'yourwordpressad' ) }
+								{ __( 'View performance', 'yoursiteads' ) }
 							</Button>
 						) }
 						<Button
@@ -1066,8 +1056,8 @@ function AdEditor( { id } ) {
 							onClick={ () => save() }
 						>
 							{ ad.status === 'active'
-								? __( 'Save', 'yourwordpressad' )
-								: __( 'Save draft', 'yourwordpressad' ) }
+								? __( 'Save', 'yoursiteads' )
+								: __( 'Save draft', 'yoursiteads' ) }
 						</Button>
 						{ ad.status !== 'active' && (
 							<Button
@@ -1076,7 +1066,7 @@ function AdEditor( { id } ) {
 								disabled={ saving || ! canManage() }
 								onClick={ () => save( 'active' ) }
 							>
-								{ __( 'Save & activate', 'yourwordpressad' ) }
+								{ __( 'Save & activate', 'yoursiteads' ) }
 							</Button>
 						) }
 					</>
@@ -1086,19 +1076,19 @@ function AdEditor( { id } ) {
 				<Notice status="error" isDismissible={ false }>
 					{ __(
 						'Please fix the highlighted fields.',
-						'yourwordpressad'
+						'yoursiteads'
 					) }
 				</Notice>
 			) }
-			<div className="ywa-editor">
-				<div className="ywa-editor__main">
-					<Card title={ __( '1. Basics', 'yourwordpressad' ) }>
+			<div className="ysa-editor">
+				<div className="ysa-editor__main">
+					<Card title={ __( '1. Basics', 'yoursiteads' ) }>
 						<Field error={ err( 'title' ) }>
 							<TextControl
-								label={ __( 'Title', 'yourwordpressad' ) }
+								label={ __( 'Title', 'yoursiteads' ) }
 								help={ __(
 									'Internal name, also used as image alt text if none is set.',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 								value={ ad.title }
 								onChange={ ( title ) => set( { title } ) }
@@ -1106,10 +1096,10 @@ function AdEditor( { id } ) {
 							/>
 						</Field>
 						<Field
-							label={ __( 'Type', 'yourwordpressad' ) }
+							label={ __( 'Type', 'yoursiteads' ) }
 							error={ err( 'type' ) }
 						>
-							<div className="ywa-typecards">
+							<div className="ysa-typecards">
 								{ ( meta.data?.types || [] ).map( ( t ) => (
 									<button
 										key={ t.id }
@@ -1133,9 +1123,9 @@ function AdEditor( { id } ) {
 								) ) }
 							</div>
 						</Field>
-						<div className="ywa-cols">
+						<div className="ysa-cols">
 							<SelectControl
-								label={ __( 'Status', 'yourwordpressad' ) }
+								label={ __( 'Status', 'yoursiteads' ) }
 								value={ ad.status }
 								options={ (
 									meta.data?.ad_statuses || [
@@ -1152,15 +1142,12 @@ function AdEditor( { id } ) {
 								__nextHasNoMarginBottom
 							/>
 							<SelectControl
-								label={ __( 'Advertiser', 'yourwordpressad' ) }
+								label={ __( 'Advertiser', 'yoursiteads' ) }
 								value={ ad.advertiser_id }
 								options={ [
 									{
 										value: 0,
-										label: __(
-											'— None —',
-											'yourwordpressad'
-										),
+										label: __( '— None —', 'yoursiteads' ),
 									},
 									...( advertisers.data || [] ).map(
 										( a ) => ( {
@@ -1176,15 +1163,12 @@ function AdEditor( { id } ) {
 								__nextHasNoMarginBottom
 							/>
 							<SelectControl
-								label={ __( 'Campaign', 'yourwordpressad' ) }
+								label={ __( 'Campaign', 'yoursiteads' ) }
 								value={ ad.campaign_id }
 								options={ [
 									{
 										value: 0,
-										label: __(
-											'— None —',
-											'yourwordpressad'
-										),
+										label: __( '— None —', 'yoursiteads' ),
 									},
 									...( campaigns.data || [] ).map(
 										( c ) => ( {
@@ -1200,7 +1184,7 @@ function AdEditor( { id } ) {
 									err( 'campaign_id' ) ||
 									__(
 										'Campaign schedules and limits also apply.',
-										'yourwordpressad'
+										'yoursiteads'
 									)
 								}
 								__nextHasNoMarginBottom
@@ -1209,10 +1193,7 @@ function AdEditor( { id } ) {
 						<Field error={ err( 'destination_url' ) }>
 							<TextControl
 								type="url"
-								label={ __(
-									'Destination URL',
-									'yourwordpressad'
-								) }
+								label={ __( 'Destination URL', 'yoursiteads' ) }
 								placeholder="https://"
 								value={ ad.destination_url }
 								onChange={ ( destination_url ) =>
@@ -1222,10 +1203,7 @@ function AdEditor( { id } ) {
 							/>
 						</Field>
 						<ToggleControl
-							label={ __(
-								'Open in a new tab',
-								'yourwordpressad'
-							) }
+							label={ __( 'Open in a new tab', 'yoursiteads' ) }
 							checked={ !! ad.open_new_tab }
 							onChange={ ( open_new_tab ) =>
 								set( { open_new_tab } )
@@ -1235,7 +1213,7 @@ function AdEditor( { id } ) {
 						<TextareaControl
 							label={ __(
 								'Description (internal)',
-								'yourwordpressad'
+								'yoursiteads'
 							) }
 							value={ ad.description }
 							onChange={ ( description ) =>
@@ -1246,7 +1224,7 @@ function AdEditor( { id } ) {
 						/>
 					</Card>
 
-					<Card title={ __( '2. Creative', 'yourwordpressad' ) }>
+					<Card title={ __( '2. Creative', 'yoursiteads' ) }>
 						{ isImage && (
 							<>
 								<Field
@@ -1254,9 +1232,9 @@ function AdEditor( { id } ) {
 										ad.type === 'responsive'
 											? __(
 													'Desktop image',
-													'yourwordpressad'
+													'yoursiteads'
 											  )
-											: __( 'Image', 'yourwordpressad' )
+											: __( 'Image', 'yoursiteads' )
 									}
 									error={ err( 'image_url' ) }
 								>
@@ -1282,7 +1260,7 @@ function AdEditor( { id } ) {
 									<TextControl
 										label={ __(
 											'or image URL',
-											'yourwordpressad'
+											'yoursiteads'
 										) }
 										value={ ad.image_url }
 										onChange={ ( image_url ) =>
@@ -1292,11 +1270,11 @@ function AdEditor( { id } ) {
 									/>
 								</Field>
 								{ ad.type === 'responsive' && (
-									<div className="ywa-cols">
+									<div className="ysa-cols">
 										<Field
 											label={ __(
 												'Tablet image (optional)',
-												'yourwordpressad'
+												'yoursiteads'
 											) }
 											error={ err( 'image_tablet_url' ) }
 										>
@@ -1312,7 +1290,7 @@ function AdEditor( { id } ) {
 										<Field
 											label={ __(
 												'Mobile image (optional)',
-												'yourwordpressad'
+												'yoursiteads'
 											) }
 											error={ err( 'image_mobile_url' ) }
 										>
@@ -1330,11 +1308,11 @@ function AdEditor( { id } ) {
 								<TextControl
 									label={ __(
 										'Alternative text',
-										'yourwordpressad'
+										'yoursiteads'
 									) }
 									help={ __(
 										'Describes the image for screen readers.',
-										'yourwordpressad'
+										'yoursiteads'
 									) }
 									value={ ad.alt_text }
 									onChange={ ( alt_text ) =>
@@ -1350,7 +1328,7 @@ function AdEditor( { id } ) {
 									<TextControl
 										label={ __(
 											'Headline',
-											'yourwordpressad'
+											'yoursiteads'
 										) }
 										value={ ad.headline }
 										onChange={ ( headline ) =>
@@ -1360,24 +1338,21 @@ function AdEditor( { id } ) {
 									/>
 								</Field>
 								<TextareaControl
-									label={ __(
-										'Body text',
-										'yourwordpressad'
-									) }
+									label={ __( 'Body text', 'yoursiteads' ) }
 									value={ ad.body }
 									onChange={ ( body ) => set( { body } ) }
 									rows={ 3 }
 									__nextHasNoMarginBottom
 								/>
-								<div className="ywa-cols">
+								<div className="ysa-cols">
 									<TextControl
 										label={ __(
 											'Display URL',
-											'yourwordpressad'
+											'yoursiteads'
 										) }
 										help={ __(
 											'Defaults to the destination domain.',
-											'yourwordpressad'
+											'yoursiteads'
 										) }
 										value={ ad.display_url }
 										onChange={ ( display_url ) =>
@@ -1388,11 +1363,11 @@ function AdEditor( { id } ) {
 									<TextControl
 										label={ __(
 											'Call to action',
-											'yourwordpressad'
+											'yoursiteads'
 										) }
 										placeholder={ __(
 											'Learn more',
-											'yourwordpressad'
+											'yoursiteads'
 										) }
 										value={ ad.cta_text }
 										onChange={ ( cta_text ) =>
@@ -1408,7 +1383,7 @@ function AdEditor( { id } ) {
 								error={ err( 'html' ) }
 								help={ __(
 									'Use {{click_url}} in links to route clicks through tracking. Other links inside the ad are tracked automatically.',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 							>
 								{ ! meta.data?.unfiltered_html && (
@@ -1418,16 +1393,13 @@ function AdEditor( { id } ) {
 									>
 										{ __(
 											'Your account cannot save unfiltered HTML, so scripts and unsafe markup will be removed.',
-											'yourwordpressad'
+											'yoursiteads'
 										) }
 									</Notice>
 								) }
 								<TextareaControl
-									className="ywa-code"
-									label={ __(
-										'HTML code',
-										'yourwordpressad'
-									) }
+									className="ysa-code"
+									label={ __( 'HTML code', 'yoursiteads' ) }
 									value={ ad.html }
 									onChange={ ( html ) => set( { html } ) }
 									rows={ 8 }
@@ -1436,12 +1408,9 @@ function AdEditor( { id } ) {
 							</Field>
 						) }
 						{ ad.type !== 'responsive' && (
-							<div className="ywa-cols">
+							<div className="ysa-cols">
 								<SelectControl
-									label={ __(
-										'Size preset',
-										'yourwordpressad'
-									) }
+									label={ __( 'Size preset', 'yoursiteads' ) }
 									value={
 										SIZES.some(
 											( s ) => s.value === sizeValue
@@ -1463,10 +1432,7 @@ function AdEditor( { id } ) {
 								<TextControl
 									type="number"
 									min={ 0 }
-									label={ __(
-										'Width (px)',
-										'yourwordpressad'
-									) }
+									label={ __( 'Width (px)', 'yoursiteads' ) }
 									value={ ad.width || '' }
 									onChange={ ( v ) =>
 										set( { width: parseInt( v || 0, 10 ) } )
@@ -1476,10 +1442,7 @@ function AdEditor( { id } ) {
 								<TextControl
 									type="number"
 									min={ 0 }
-									label={ __(
-										'Height (px)',
-										'yourwordpressad'
-									) }
+									label={ __( 'Height (px)', 'yoursiteads' ) }
 									value={ ad.height || '' }
 									onChange={ ( v ) =>
 										set( {
@@ -1493,17 +1456,14 @@ function AdEditor( { id } ) {
 					</Card>
 
 					<Card
-						title={ __(
-							'3. Delivery & schedule',
-							'yourwordpressad'
-						) }
+						title={ __( '3. Delivery & schedule', 'yoursiteads' ) }
 					>
-						<div className="ywa-cols">
+						<div className="ysa-cols">
 							<RangeControl
-								label={ __( 'Priority', 'yourwordpressad' ) }
+								label={ __( 'Priority', 'yoursiteads' ) }
 								help={ __(
 									'10 = most important. Used by the "Highest priority" and "Performance" strategies.',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 								min={ 1 }
 								max={ 10 }
@@ -1512,10 +1472,10 @@ function AdEditor( { id } ) {
 								__nextHasNoMarginBottom
 							/>
 							<RangeControl
-								label={ __( 'Weight', 'yourwordpressad' ) }
+								label={ __( 'Weight', 'yoursiteads' ) }
 								help={ __(
 									'Relative share in weighted rotation. Weight 20 is shown twice as often as 10.',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 								min={ 1 }
 								max={ 100 }
@@ -1524,14 +1484,14 @@ function AdEditor( { id } ) {
 								__nextHasNoMarginBottom
 							/>
 						</div>
-						<div className="ywa-cols">
+						<div className="ysa-cols">
 							<Field error={ err( 'start_at' ) }>
 								<TextControl
 									type="datetime-local"
-									label={ __( 'Start', 'yourwordpressad' ) }
+									label={ __( 'Start', 'yoursiteads' ) }
 									help={ __(
 										'Leave empty to start immediately.',
-										'yourwordpressad'
+										'yoursiteads'
 									) }
 									value={ toInput( ad.start_at ) }
 									onChange={ ( v ) =>
@@ -1543,10 +1503,10 @@ function AdEditor( { id } ) {
 							<Field error={ err( 'end_at' ) }>
 								<TextControl
 									type="datetime-local"
-									label={ __( 'End', 'yourwordpressad' ) }
+									label={ __( 'End', 'yoursiteads' ) }
 									help={ __(
 										'Leave empty to run until paused.',
-										'yourwordpressad'
+										'yoursiteads'
 									) }
 									value={ toInput( ad.end_at ) }
 									onChange={ ( v ) =>
@@ -1556,18 +1516,18 @@ function AdEditor( { id } ) {
 								/>
 							</Field>
 						</div>
-						<div className="ywa-cols">
+						<div className="ysa-cols">
 							<Field error={ err( 'daily_impression_limit' ) }>
 								<TextControl
 									type="number"
 									min={ 0 }
 									label={ __(
 										'Daily impression limit',
-										'yourwordpressad'
+										'yoursiteads'
 									) }
 									help={ __(
 										'0 = unlimited',
-										'yourwordpressad'
+										'yoursiteads'
 									) }
 									value={ ad.daily_impression_limit }
 									onChange={ ( v ) =>
@@ -1586,12 +1546,9 @@ function AdEditor( { id } ) {
 								min={ 0 }
 								label={ __(
 									'Total impression limit',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
-								help={ __(
-									'0 = unlimited',
-									'yourwordpressad'
-								) }
+								help={ __( '0 = unlimited', 'yoursiteads' ) }
 								value={ ad.total_impression_limit }
 								onChange={ ( v ) =>
 									set( {
@@ -1608,9 +1565,9 @@ function AdEditor( { id } ) {
 								min={ 0 }
 								label={ __(
 									'Frequency cap (per visitor per day)',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
-								help={ __( '0 = no cap', 'yourwordpressad' ) }
+								help={ __( '0 = no cap', 'yoursiteads' ) }
 								value={ ad.frequency_cap }
 								onChange={ ( v ) =>
 									set( {
@@ -1622,22 +1579,22 @@ function AdEditor( { id } ) {
 						</div>
 					</Card>
 
-					<Card title={ __( '4. Targeting', 'yourwordpressad' ) }>
-						<p className="ywa-muted">
+					<Card title={ __( '4. Targeting', 'yoursiteads' ) }>
+						<p className="ysa-muted">
 							{ __(
 								'All rules must match. Leave a rule empty to target everyone. Inside "Show only on", matching any one item is enough.',
-								'yourwordpressad'
+								'yoursiteads'
 							) }
 						</p>
-						<div className="ywa-cols">
+						<div className="ysa-cols">
 							<Field
-								label={ __( 'Devices', 'yourwordpressad' ) }
+								label={ __( 'Devices', 'yoursiteads' ) }
 								help={ __(
 									'None selected = all devices.',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 							>
-								<div className="ywa-checks">
+								<div className="ysa-checks">
 									{ [ 'desktop', 'tablet', 'mobile' ].map(
 										( d ) => (
 											<CheckboxControl
@@ -1646,15 +1603,15 @@ function AdEditor( { id } ) {
 													{
 														desktop: __(
 															'Desktop',
-															'yourwordpressad'
+															'yoursiteads'
 														),
 														tablet: __(
 															'Tablet',
-															'yourwordpressad'
+															'yoursiteads'
 														),
 														mobile: __(
 															'Mobile',
-															'yourwordpressad'
+															'yoursiteads'
 														),
 													}[ d ]
 												}
@@ -1677,28 +1634,25 @@ function AdEditor( { id } ) {
 								</div>
 							</Field>
 							<SelectControl
-								label={ __( 'Visitors', 'yourwordpressad' ) }
+								label={ __( 'Visitors', 'yoursiteads' ) }
 								value={ ad.targeting.visitor }
 								options={ [
 									{
 										value: 'all',
-										label: __(
-											'Everyone',
-											'yourwordpressad'
-										),
+										label: __( 'Everyone', 'yoursiteads' ),
 									},
 									{
 										value: 'logged_out',
 										label: __(
 											'Logged-out visitors only',
-											'yourwordpressad'
+											'yoursiteads'
 										),
 									},
 									{
 										value: 'logged_in',
 										label: __(
 											'Logged-in users only',
-											'yourwordpressad'
+											'yoursiteads'
 										),
 									},
 								] }
@@ -1706,28 +1660,28 @@ function AdEditor( { id } ) {
 								__nextHasNoMarginBottom
 							/>
 						</div>
-						<div className="ywa-cols">
+						<div className="ysa-cols">
 							{ contentRules(
 								'include',
-								__( 'Show only on', 'yourwordpressad' )
+								__( 'Show only on', 'yoursiteads' )
 							) }
 							{ contentRules(
 								'exclude',
-								__( 'Never show on', 'yourwordpressad' )
+								__( 'Never show on', 'yoursiteads' )
 							) }
 						</div>
-						<div className="ywa-cols">
+						<div className="ysa-cols">
 							<Field
 								label={ __(
 									'Days of the week',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 								help={ __(
 									'None selected = every day.',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 							>
-								<div className="ywa-checks ywa-checks--inline">
+								<div className="ysa-checks ysa-checks--inline">
 									{ DAYS.map( ( label, i ) => (
 										<CheckboxControl
 											key={ i }
@@ -1751,26 +1705,23 @@ function AdEditor( { id } ) {
 							<Field
 								label={ __(
 									'Hours of the day (site time)',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 								help={ __(
 									'For example 22 → 6 for night-time only.',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 							>
-								<div className="ywa-inline">
+								<div className="ysa-inline">
 									<SelectControl
-										label={ __(
-											'From',
-											'yourwordpressad'
-										) }
+										label={ __( 'From', 'yoursiteads' ) }
 										value={ ad.targeting.hours.from ?? '' }
 										options={ [
 											{
 												value: '',
 												label: __(
 													'Any',
-													'yourwordpressad'
+													'yoursiteads'
 												),
 											},
 											...Array.from(
@@ -1800,14 +1751,14 @@ function AdEditor( { id } ) {
 										__nextHasNoMarginBottom
 									/>
 									<SelectControl
-										label={ __( 'To', 'yourwordpressad' ) }
+										label={ __( 'To', 'yoursiteads' ) }
 										value={ ad.targeting.hours.to ?? '' }
 										options={ [
 											{
 												value: '',
 												label: __(
 													'Any',
-													'yourwordpressad'
+													'yoursiteads'
 												),
 											},
 											...Array.from(
@@ -1840,15 +1791,15 @@ function AdEditor( { id } ) {
 							</Field>
 						</div>
 						<Field
-							label={ __( 'Countries', 'yourwordpressad' ) }
+							label={ __( 'Countries', 'yoursiteads' ) }
 							help={ __(
 								'Requires "Geographic targeting" in Settings and a host or CDN that sends a country header (e.g. Cloudflare). No IP lookups are performed.',
-								'yourwordpressad'
+								'yoursiteads'
 							) }
 						>
-							<div className="ywa-inline">
+							<div className="ysa-inline">
 								<SelectControl
-									label={ __( 'Mode', 'yourwordpressad' ) }
+									label={ __( 'Mode', 'yoursiteads' ) }
 									hideLabelFromVision
 									value={ ad.targeting.countries.mode }
 									options={ [
@@ -1856,21 +1807,21 @@ function AdEditor( { id } ) {
 											value: 'off',
 											label: __(
 												'All countries',
-												'yourwordpressad'
+												'yoursiteads'
 											),
 										},
 										{
 											value: 'include',
 											label: __(
 												'Only these countries',
-												'yourwordpressad'
+												'yoursiteads'
 											),
 										},
 										{
 											value: 'exclude',
 											label: __(
 												'All except these',
-												'yourwordpressad'
+												'yoursiteads'
 											),
 										},
 									] }
@@ -1888,7 +1839,7 @@ function AdEditor( { id } ) {
 									<TextControl
 										label={ __(
 											'Country codes',
-											'yourwordpressad'
+											'yoursiteads'
 										) }
 										hideLabelFromVision
 										placeholder="US, CA, GB"
@@ -1913,13 +1864,10 @@ function AdEditor( { id } ) {
 						</Field>
 					</Card>
 
-					<Card title={ __( '5. Placements', 'yourwordpressad' ) }>
+					<Card title={ __( '5. Placements', 'yoursiteads' ) }>
 						{ ( placements.data || [] ).length === 0 ? (
-							<p className="ywa-muted">
-								{ __(
-									'No placements yet.',
-									'yourwordpressad'
-								) }{ ' ' }
+							<p className="ysa-muted">
+								{ __( 'No placements yet.', 'yoursiteads' ) }{ ' ' }
 								<a
 									href={ pageUrl( 'placements', {
 										view: 'new',
@@ -1927,12 +1875,12 @@ function AdEditor( { id } ) {
 								>
 									{ __(
 										'Create a placement',
-										'yourwordpressad'
+										'yoursiteads'
 									) }
 								</a>
 							</p>
 						) : (
-							<div className="ywa-checks">
+							<div className="ysa-checks">
 								{ placements.data.map( ( p ) => (
 									<CheckboxControl
 										key={ p.id }
@@ -1959,28 +1907,25 @@ function AdEditor( { id } ) {
 							</div>
 						) }
 						{ id > 0 && (
-							<div className="ywa-embed">
+							<div className="ysa-embed">
 								<CopyField
 									label={ __(
 										'Embed this ad directly with a shortcode',
-										'yourwordpressad'
+										'yoursiteads'
 									) }
-									value={ `[yourwordpressad ad="${ id }"]` }
+									value={ `[yoursiteads ad="${ id }"]` }
 								/>
 								<CopyField
 									label={ __(
 										'or in a theme template',
-										'yourwordpressad'
+										'yoursiteads'
 									) }
-									value={ `<?php ywa_ad( ${ id } ); ?>` }
+									value={ `<?php yoursiteads_ad( ${ id } ); ?>` }
 								/>
 							</div>
 						) }
 						<TextareaControl
-							label={ __(
-								'Notes (internal)',
-								'yourwordpressad'
-							) }
+							label={ __( 'Notes (internal)', 'yoursiteads' ) }
 							value={ ad.notes }
 							onChange={ ( notes ) => set( { notes } ) }
 							rows={ 2 }
@@ -1988,7 +1933,7 @@ function AdEditor( { id } ) {
 						/>
 					</Card>
 				</div>
-				<aside className="ywa-editor__side">
+				<aside className="ysa-editor__side">
 					<Preview ad={ ad } />
 				</aside>
 			</div>
@@ -2025,7 +1970,7 @@ function AdDetail( { id } ) {
 		<>
 			<PageHeader
 				back={ {
-					label: __( 'All advertisements', 'yourwordpressad' ),
+					label: __( 'All advertisements', 'yoursiteads' ),
 					onClick: () => go( {} ),
 				} }
 				title={ ad.title }
@@ -2035,7 +1980,7 @@ function AdDetail( { id } ) {
 						{ sprintf(
 							/* translators: 1: priority, 2: weight */ __(
 								'priority %1$d, weight %2$d',
-								'yourwordpressad'
+								'yoursiteads'
 							),
 							ad.priority,
 							ad.weight
@@ -2045,12 +1990,12 @@ function AdDetail( { id } ) {
 							? `${ ad.start_at ? date( ad.start_at ) : '…' } – ${
 									ad.end_at ? date( ad.end_at ) : '…'
 							  }`
-							: __( 'always on', 'yourwordpressad' ) }{ ' ' }
+							: __( 'always on', 'yoursiteads' ) }{ ' ' }
 						·{ ' ' }
 						{ sprintf(
 							/* translators: 1: impressions, 2: clicks */ __(
 								'lifetime %1$s impressions, %2$s clicks',
-								'yourwordpressad'
+								'yoursiteads'
 							),
 							num( ad.total_impressions ),
 							num( ad.total_clicks )
@@ -2067,7 +2012,7 @@ function AdDetail( { id } ) {
 										actions.setStatus( ad, 'paused' )
 									}
 								>
-									{ __( 'Pause', 'yourwordpressad' ) }
+									{ __( 'Pause', 'yoursiteads' ) }
 								</Button>
 							) : (
 								<Button
@@ -2076,14 +2021,14 @@ function AdDetail( { id } ) {
 										actions.setStatus( ad, 'active' )
 									}
 								>
-									{ __( 'Activate', 'yourwordpressad' ) }
+									{ __( 'Activate', 'yoursiteads' ) }
 								</Button>
 							) }
 							<Button
 								variant="secondary"
 								onClick={ () => actions.duplicate( ad ) }
 							>
-								{ __( 'Duplicate', 'yourwordpressad' ) }
+								{ __( 'Duplicate', 'yoursiteads' ) }
 							</Button>
 							<Button
 								variant="secondary"
@@ -2092,13 +2037,13 @@ function AdDetail( { id } ) {
 									actions.remove( ad, () => go( {} ) )
 								}
 							>
-								{ __( 'Delete', 'yourwordpressad' ) }
+								{ __( 'Delete', 'yoursiteads' ) }
 							</Button>
 							<Button
 								variant="primary"
 								onClick={ () => go( { view: 'edit', id } ) }
 							>
-								{ __( 'Edit', 'yourwordpressad' ) }
+								{ __( 'Edit', 'yoursiteads' ) }
 							</Button>
 						</>
 					)
@@ -2109,9 +2054,9 @@ function AdDetail( { id } ) {
 				id={ id }
 				extra={
 					preview.data?.html ? (
-						<Card title={ __( 'Creative', 'yourwordpressad' ) }>
+						<Card title={ __( 'Creative', 'yoursiteads' ) }>
 							<div
-								className="ywa-slot ywa-align-center"
+								className="ysa-slot ysa-align-center"
 								dangerouslySetInnerHTML={ {
 									__html: preview.data.html,
 								} }

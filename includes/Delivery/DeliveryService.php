@@ -2,19 +2,19 @@
 /**
  * Fills slots with ads: runs the engine and renders tokens + markup.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Delivery;
+namespace YourSiteAds\Delivery;
 
-use YourWordpressAd\Ads\AdRenderer;
-use YourWordpressAd\Settings\Settings;
-use YourWordpressAd\Targeting\Context;
-use YourWordpressAd\Targeting\DeviceDetector;
-use YourWordpressAd\Targeting\GeoResolver;
-use YourWordpressAd\Tracking\FrequencyCap;
-use YourWordpressAd\Tracking\Token;
-use YourWordpressAd\Tracking\Visitor;
+use YourSiteAds\Ads\AdRenderer;
+use YourSiteAds\Settings\Settings;
+use YourSiteAds\Targeting\Context;
+use YourSiteAds\Targeting\DeviceDetector;
+use YourSiteAds\Targeting\GeoResolver;
+use YourSiteAds\Tracking\FrequencyCap;
+use YourSiteAds\Tracking\Token;
+use YourSiteAds\Tracking\Visitor;
 
 defined( 'ABSPATH' ) || exit;
 

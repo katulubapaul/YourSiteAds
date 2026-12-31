@@ -2,13 +2,13 @@
 /**
  * Read models over aggregated daily statistics.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Analytics;
+namespace YourSiteAds\Analytics;
 
-use YourWordpressAd\Database\Tables;
-use YourWordpressAd\Targeting\DeviceDetector;
+use YourSiteAds\Database\Tables;
+use YourSiteAds\Targeting\DeviceDetector;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -188,7 +188,7 @@ class StatsQuery {
 			static function ( $r ) {
 				$r                 = Metrics::decorate( $r );
 				$r['placement_id'] = (int) $r['placement_id'];
-				$r['name']         = $r['name'] ?? ( 0 === $r['placement_id'] ? __( 'Direct (no placement)', 'yourwordpressad' ) : sprintf( '#%d', $r['placement_id'] ) );
+				$r['name']         = $r['name'] ?? ( 0 === $r['placement_id'] ? __( 'Direct (no placement)', 'yoursiteads' ) : sprintf( '#%d', $r['placement_id'] ) );
 				return $r;
 			},
 			(array) $rows
@@ -239,7 +239,7 @@ class StatsQuery {
 				$r         = Metrics::decorate( $r );
 				$r['id']   = (int) $r['id'];
 				$r['ads']  = (int) $r['ads'];
-				$r['name'] = $r['name'] ?? __( '(none)', 'yourwordpressad' );
+				$r['name'] = $r['name'] ?? __( '(none)', 'yoursiteads' );
 				return $r;
 			},
 			(array) $rows

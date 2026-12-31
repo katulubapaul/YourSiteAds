@@ -1,21 +1,21 @@
 <?php
 /**
- * /ywa/v1/reports and /ywa/v1/share-links
+ * /yoursiteads/v1/reports and /yoursiteads/v1/share-links
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Rest;
+namespace YourSiteAds\Rest;
 
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
-use YourWordpressAd\Analytics\Aggregator;
-use YourWordpressAd\Reports\ReportBuilder;
-use YourWordpressAd\Reports\ReportController;
-use YourWordpressAd\Reports\ShareLinks;
-use YourWordpressAd\Settings\Settings;
+use YourSiteAds\Analytics\Aggregator;
+use YourSiteAds\Reports\ReportBuilder;
+use YourSiteAds\Reports\ReportController;
+use YourSiteAds\Reports\ShareLinks;
+use YourSiteAds\Settings\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -137,7 +137,7 @@ class ReportsController extends BaseController {
 	 */
 	public function delete_link( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		if ( ! $this->links->delete( (int) $request['id'] ) ) {
-			return new WP_Error( 'ywa_not_found', __( 'Share link not found.', 'yourwordpressad' ), array( 'status' => 404 ) );
+			return new WP_Error( 'yoursiteads_not_found', __( 'Share link not found.', 'yoursiteads' ), array( 'status' => 404 ) );
 		}
 		return new WP_REST_Response( array( 'deleted' => true ) );
 	}
@@ -149,7 +149,7 @@ class ReportsController extends BaseController {
 	 */
 	public function revoke_link( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		if ( ! $this->links->find( (int) $request['id'] ) ) {
-			return new WP_Error( 'ywa_not_found', __( 'Share link not found.', 'yourwordpressad' ), array( 'status' => 404 ) );
+			return new WP_Error( 'yoursiteads_not_found', __( 'Share link not found.', 'yoursiteads' ), array( 'status' => 404 ) );
 		}
 		$this->links->revoke( (int) $request['id'] );
 		return new WP_REST_Response( $this->links->find( (int) $request['id'] ) );

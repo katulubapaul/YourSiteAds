@@ -2,10 +2,10 @@
 /**
  * Metric helpers.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Analytics;
+namespace YourSiteAds\Analytics;
 
 defined( 'ABSPATH' ) || exit;
 

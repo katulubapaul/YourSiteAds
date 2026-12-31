@@ -2,10 +2,10 @@
 /**
  * Database schema definitions (dbDelta compatible).
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Database;
+namespace YourSiteAds\Database;
 
 defined( 'ABSPATH' ) || exit;
 

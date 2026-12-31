@@ -7,16 +7,16 @@
  * otherwise transients). Writes invalidate the cache; counters are refreshed
  * after each aggregation run and at least once per day.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Delivery;
+namespace YourSiteAds\Delivery;
 
-use YourWordpressAd\Ads\AdRepository;
-use YourWordpressAd\Campaigns\CampaignRepository;
-use YourWordpressAd\Core\Clock;
-use YourWordpressAd\Database\Tables;
-use YourWordpressAd\Placements\PlacementRepository;
+use YourSiteAds\Ads\AdRepository;
+use YourSiteAds\Campaigns\CampaignRepository;
+use YourSiteAds\Core\Clock;
+use YourSiteAds\Database\Tables;
+use YourSiteAds\Placements\PlacementRepository;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -25,8 +25,8 @@ defined( 'ABSPATH' ) || exit;
  */
 class DeliveryIndex {
 
-	public const INDEX_KEY    = 'ywa_delivery_index';
-	public const COUNTERS_KEY = 'ywa_delivery_counters';
+	public const INDEX_KEY    = 'yoursiteads_delivery_index';
+	public const COUNTERS_KEY = 'yoursiteads_delivery_counters';
 
 	/**
 	 * Per-request memo.
@@ -52,10 +52,10 @@ class DeliveryIndex {
 	 * Register invalidation hooks.
 	 */
 	public function register(): void {
-		foreach ( array( 'ywa_ad_saved', 'ywa_ad_deleted', 'ywa_campaign_saved', 'ywa_campaign_deleted', 'ywa_placement_saved', 'ywa_placement_deleted', 'ywa_settings_updated', 'ywa_optimization_applied' ) as $hook ) {
+		foreach ( array( 'yoursiteads_ad_saved', 'yoursiteads_ad_deleted', 'yoursiteads_campaign_saved', 'yoursiteads_campaign_deleted', 'yoursiteads_placement_saved', 'yoursiteads_placement_deleted', 'yoursiteads_settings_updated', 'yoursiteads_optimization_applied' ) as $hook ) {
 			add_action( $hook, array( $this, 'invalidate' ) );
 		}
-		add_action( 'ywa_aggregated', array( $this, 'invalidate_counters' ) );
+		add_action( 'yoursiteads_aggregated', array( $this, 'invalidate_counters' ) );
 	}
 
 	/**

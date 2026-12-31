@@ -2,10 +2,10 @@
 /**
  * Server-side SVG charts for HTML / print reports (work without JavaScript).
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Reports;
+namespace YourSiteAds\Reports;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -35,7 +35,7 @@ final class SvgChart {
 		$slot   = $cw / $n;
 		$bar_w  = max( 1.5, $slot * 0.62 );
 
-		$svg = sprintf( '<svg class="ywa-chart" viewBox="0 0 %d %d" role="img" aria-label="%s" xmlns="http://www.w3.org/2000/svg">', $w, $h, esc_attr__( 'Impressions and clicks over time', 'yourwordpressad' ) );
+		$svg = sprintf( '<svg class="ysa-chart" viewBox="0 0 %d %d" role="img" aria-label="%s" xmlns="http://www.w3.org/2000/svg">', $w, $h, esc_attr__( 'Impressions and clicks over time', 'yoursiteads' ) );
 		for ( $g = 0; $g <= 4; $g++ ) {
 			$y    = $top + $ch - $ch * $g / 4;
 			$svg .= sprintf( '<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="#e5e7eb"/>', $left, $y, $left + $cw, $y );
@@ -58,8 +58,8 @@ final class SvgChart {
 		if ( count( $points ) > 1 ) {
 			$svg .= '<polyline fill="none" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round" points="' . esc_attr( implode( ' ', $points ) ) . '"/>';
 		}
-		$svg .= sprintf( '<rect x="%d" y="%d" width="9" height="9" fill="#93c5fd"/><text x="%d" y="%d" font-size="10" fill="#374151">%s</text>', $left, $h - 9, $left + 13, $h - 1, esc_html__( 'Impressions (left axis)', 'yourwordpressad' ) );
-		$svg .= sprintf( '<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#f59e0b" stroke-width="2"/><text x="%d" y="%d" font-size="10" fill="#374151">%s</text>', $left + 150, $h - 4, $left + 165, $h - 4, $left + 170, $h - 1, esc_html__( 'Clicks (right axis)', 'yourwordpressad' ) );
+		$svg .= sprintf( '<rect x="%d" y="%d" width="9" height="9" fill="#93c5fd"/><text x="%d" y="%d" font-size="10" fill="#374151">%s</text>', $left, $h - 9, $left + 13, $h - 1, esc_html__( 'Impressions (left axis)', 'yoursiteads' ) );
+		$svg .= sprintf( '<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#f59e0b" stroke-width="2"/><text x="%d" y="%d" font-size="10" fill="#374151">%s</text>', $left + 150, $h - 4, $left + 165, $h - 4, $left + 170, $h - 1, esc_html__( 'Clicks (right axis)', 'yoursiteads' ) );
 		return $svg . '</svg>';
 	}
 }

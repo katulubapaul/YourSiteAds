@@ -22,7 +22,7 @@ export default function Overview() {
 		() => api.get( '/dashboard' ),
 		[]
 	);
-	const canManage = window.ywaAdmin?.canManage;
+	const canManage = window.yourSiteAdsAdmin?.canManage;
 
 	if ( loading && ! data ) {
 		return <Loading />;
@@ -41,10 +41,10 @@ export default function Overview() {
 	return (
 		<>
 			<PageHeader
-				title={ __( 'Overview', 'yourwordpressad' ) }
+				title={ __( 'Overview', 'yoursiteads' ) }
 				subtitle={ __(
 					'Performance of your advertising over the last 30 days.',
-					'yourwordpressad'
+					'yoursiteads'
 				) }
 				actions={
 					canManage && (
@@ -55,16 +55,13 @@ export default function Overview() {
 									view: 'new',
 								} ) }
 							>
-								{ __( 'New placement', 'yourwordpressad' ) }
+								{ __( 'New placement', 'yoursiteads' ) }
 							</Button>
 							<Button
 								variant="primary"
 								href={ pageUrl( 'ads', { view: 'new' } ) }
 							>
-								{ __(
-									'Create advertisement',
-									'yourwordpressad'
-								) }
+								{ __( 'Create advertisement', 'yoursiteads' ) }
 							</Button>
 						</>
 					)
@@ -75,13 +72,10 @@ export default function Overview() {
 				<Card>
 					<EmptyState
 						icon="🚀"
-						title={ __(
-							'Welcome to YourWordpressAd',
-							'yourwordpressad'
-						) }
+						title={ __( 'Welcome to YourSiteAds', 'yoursiteads' ) }
 						action={
 							canManage && (
-								<div className="ywa-steps">
+								<div className="ysa-steps">
 									<Button
 										variant="primary"
 										href={ pageUrl( 'ads', {
@@ -90,7 +84,7 @@ export default function Overview() {
 									>
 										{ __(
 											'1. Create your first advertisement',
-											'yourwordpressad'
+											'yoursiteads'
 										) }
 									</Button>
 									<Button
@@ -101,7 +95,7 @@ export default function Overview() {
 									>
 										{ __(
 											'2. Choose where it appears',
-											'yourwordpressad'
+											'yoursiteads'
 										) }
 									</Button>
 									<Button
@@ -110,7 +104,7 @@ export default function Overview() {
 									>
 										{ __(
 											'Read the quick start guide',
-											'yourwordpressad'
+											'yoursiteads'
 										) }
 									</Button>
 								</div>
@@ -118,16 +112,16 @@ export default function Overview() {
 						}
 					>
 						{ __(
-							'Create an advertisement, add it to a placement such as "After content", and YourWordpressAd will start delivering and measuring it.',
-							'yourwordpressad'
+							'Create an advertisement, add it to a placement such as "After content", and YourSiteAds will start delivering and measuring it.',
+							'yoursiteads'
 						) }
 					</EmptyState>
 				</Card>
 			) }
 
-			<div className="ywa-stats">
+			<div className="ysa-stats">
 				<StatCard
-					label={ __( 'Impressions (30 days)', 'yourwordpressad' ) }
+					label={ __( 'Impressions (30 days)', 'yoursiteads' ) }
 					value={ num( data.last30.impressions ) }
 					delta={ change(
 						data.last30.impressions,
@@ -136,49 +130,49 @@ export default function Overview() {
 					hint={ sprintf(
 						/* translators: %s: number */ __(
 							'Today: %s',
-							'yourwordpressad'
+							'yoursiteads'
 						),
 						num( data.today.impressions )
 					) }
 				/>
 				<StatCard
-					label={ __( 'Clicks (30 days)', 'yourwordpressad' ) }
+					label={ __( 'Clicks (30 days)', 'yoursiteads' ) }
 					value={ num( data.last30.clicks ) }
 					delta={ change( data.last30.clicks, data.prev30.clicks ) }
 					hint={ sprintf(
 						/* translators: %s: number */ __(
 							'Today: %s',
-							'yourwordpressad'
+							'yoursiteads'
 						),
 						num( data.today.clicks )
 					) }
 				/>
 				<StatCard
 					accent
-					label={ __( 'CTR (30 days)', 'yourwordpressad' ) }
+					label={ __( 'CTR (30 days)', 'yoursiteads' ) }
 					value={ pct( data.last30.ctr ) }
 					delta={
 						data.prev30.impressions
 							? data.last30.ctr - data.prev30.ctr
 							: null
 					}
-					deltaUnit={ __( 'pts', 'yourwordpressad' ) }
+					deltaUnit={ __( 'pts', 'yoursiteads' ) }
 					deltaDigits={ 2 }
 					hint={ sprintf(
 						/* translators: %s: percent */ __(
 							'Today: %s',
-							'yourwordpressad'
+							'yoursiteads'
 						),
 						pct( data.today.ctr )
 					) }
 				/>
 				<StatCard
-					label={ __( 'Active advertisements', 'yourwordpressad' ) }
+					label={ __( 'Active advertisements', 'yoursiteads' ) }
 					value={ num( data.counts.ads.active || 0 ) }
 					hint={ sprintf(
 						/* translators: 1: total ads, 2: placements */ __(
 							'%1$s total · %2$s placements',
-							'yourwordpressad'
+							'yoursiteads'
 						),
 						num( totalAds ),
 						num( data.counts.placements )
@@ -186,29 +180,29 @@ export default function Overview() {
 				/>
 			</div>
 
-			<div className="ywa-grid ywa-grid--2-1">
+			<div className="ysa-grid ysa-grid--2-1">
 				<Card
-					title={ __( 'Impressions and clicks', 'yourwordpressad' ) }
+					title={ __( 'Impressions and clicks', 'yoursiteads' ) }
 					actions={
 						<a href={ pageUrl( 'analytics' ) }>
-							{ __( 'Open analytics →', 'yourwordpressad' ) }
+							{ __( 'Open analytics →', 'yoursiteads' ) }
 						</a>
 					}
 				>
 					<PerformanceChart data={ data.series } />
 					{ data.pending > 0 && (
-						<p className="ywa-muted">
+						<p className="ysa-muted">
 							{ sprintf(
 								/* translators: %d: events */ __(
 									'%d recent events are still being processed.',
-									'yourwordpressad'
+									'yoursiteads'
 								),
 								data.pending
 							) }
 						</p>
 					) }
 				</Card>
-				<Card title={ __( 'Devices', 'yourwordpressad' ) }>
+				<Card title={ __( 'Devices', 'yoursiteads' ) }>
 					<ShareBars
 						rows={ data.devices }
 						labelKey="device"
@@ -217,26 +211,23 @@ export default function Overview() {
 				</Card>
 			</div>
 
-			<div className="ywa-grid ywa-grid--2">
-				<Card
-					title={ __( 'Top advertisements', 'yourwordpressad' ) }
-					flush
-				>
+			<div className="ysa-grid ysa-grid--2">
+				<Card title={ __( 'Top advertisements', 'yoursiteads' ) } flush>
 					<Table
 						rowKey="ad_id"
 						rows={ data.top_ads }
 						empty={
-							<p className="ywa-muted ywa-pad">
+							<p className="ysa-muted ysa-pad">
 								{ __(
 									'No impressions recorded in the last 30 days.',
-									'yourwordpressad'
+									'yoursiteads'
 								) }
 							</p>
 						}
 						columns={ [
 							{
 								key: 'title',
-								label: __( 'Advertisement', 'yourwordpressad' ),
+								label: __( 'Advertisement', 'yoursiteads' ),
 								render: ( r ) => (
 									<a
 										href={ pageUrl( 'ads', {
@@ -250,24 +241,24 @@ export default function Overview() {
 							},
 							{
 								key: 'status',
-								label: __( 'Status', 'yourwordpressad' ),
+								label: __( 'Status', 'yoursiteads' ),
 								render: ( r ) => <Badge status={ r.status } />,
 							},
 							{
 								key: 'impressions',
-								label: __( 'Impr.', 'yourwordpressad' ),
+								label: __( 'Impr.', 'yoursiteads' ),
 								align: 'right',
 								render: ( r ) => num( r.impressions ),
 							},
 							{
 								key: 'clicks',
-								label: __( 'Clicks', 'yourwordpressad' ),
+								label: __( 'Clicks', 'yoursiteads' ),
 								align: 'right',
 								render: ( r ) => num( r.clicks ),
 							},
 							{
 								key: 'ctr',
-								label: __( 'CTR', 'yourwordpressad' ),
+								label: __( 'CTR', 'yoursiteads' ),
 								align: 'right',
 								render: ( r ) =>
 									pct( ctr( r.clicks, r.impressions ) ),
@@ -276,10 +267,10 @@ export default function Overview() {
 					/>
 				</Card>
 				<Card
-					title={ __( 'Recommendations', 'yourwordpressad' ) }
+					title={ __( 'Recommendations', 'yoursiteads' ) }
 					actions={
 						<a href={ pageUrl( 'optimization' ) }>
-							{ __( 'All recommendations →', 'yourwordpressad' ) }
+							{ __( 'All recommendations →', 'yoursiteads' ) }
 						</a>
 					}
 				>
@@ -288,10 +279,10 @@ export default function Overview() {
 							<Recommendation key={ r.id } rec={ r } compact />
 						) )
 					) : (
-						<p className="ywa-muted">
+						<p className="ysa-muted">
 							{ __(
 								'Nothing to act on right now. Recommendations appear once ads have collected enough impressions.',
-								'yourwordpressad'
+								'yoursiteads'
 							) }
 						</p>
 					) }

@@ -7,12 +7,12 @@
  *   (Tools → Export / Erase Personal Data). Visitor events contain no
  *   personal data, so there is nothing to export for visitors.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Core;
+namespace YourSiteAds\Core;
 
-use YourWordpressAd\Database\Tables;
+use YourSiteAds\Database\Tables;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -37,10 +37,10 @@ class Privacy {
 		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
 			return;
 		}
-		$content  = '<p class="privacy-policy-tutorial">' . esc_html__( 'YourWordpressAd does not store IP addresses, user agents or other personal data about visitors. Adjust the text below if you enabled "Respect Do Not Track" or geographic targeting.', 'yourwordpressad' ) . '</p>';
-		$content .= '<p><strong class="privacy-policy-tutorial">' . esc_html__( 'Suggested text:', 'yourwordpressad' ) . ' </strong>';
-		$content .= esc_html__( 'This site shows its own advertisements. To count how often ads are seen and clicked, and to filter automated traffic, a temporary anonymous code is calculated from your IP address and browser. The code changes every day and cannot be used to identify you. Your IP address is not stored. A cookie named ywa_fc may record how many times you have seen each ad today so that the same ad is not shown too often; it expires at midnight and contains no identifier.', 'yourwordpressad' ) . '</p>';
-		wp_add_privacy_policy_content( 'YourWordpressAd', wp_kses_post( wpautop( $content, false ) ) );
+		$content  = '<p class="privacy-policy-tutorial">' . esc_html__( 'YourSiteAds does not store IP addresses, user agents or other personal data about visitors. Adjust the text below if you enabled "Respect Do Not Track" or geographic targeting.', 'yoursiteads' ) . '</p>';
+		$content .= '<p><strong class="privacy-policy-tutorial">' . esc_html__( 'Suggested text:', 'yoursiteads' ) . ' </strong>';
+		$content .= esc_html__( 'This site shows its own advertisements. To count how often ads are seen and clicked, and to filter automated traffic, a temporary anonymous code is calculated from your IP address and browser. The code changes every day and cannot be used to identify you. Your IP address is not stored. A cookie named yoursiteads_fc may record how many times you have seen each ad today so that the same ad is not shown too often; it expires at midnight and contains no identifier.', 'yoursiteads' ) . '</p>';
+		wp_add_privacy_policy_content( 'YourSiteAds', wp_kses_post( wpautop( $content, false ) ) );
 	}
 
 	/**
@@ -50,9 +50,9 @@ class Privacy {
 	 * @return array<string,array<string,mixed>>
 	 */
 	public function exporters( $exporters ): array {
-		$exporters                    = (array) $exporters;
-		$exporters['yourwordpressad'] = array(
-			'exporter_friendly_name' => __( 'YourWordpressAd advertiser records', 'yourwordpressad' ),
+		$exporters                = (array) $exporters;
+		$exporters['yoursiteads'] = array(
+			'exporter_friendly_name' => __( 'YourSiteAds advertiser records', 'yoursiteads' ),
 			'callback'               => array( $this, 'export' ),
 		);
 		return $exporters;
@@ -65,9 +65,9 @@ class Privacy {
 	 * @return array<string,array<string,mixed>>
 	 */
 	public function erasers( $erasers ): array {
-		$erasers                    = (array) $erasers;
-		$erasers['yourwordpressad'] = array(
-			'eraser_friendly_name' => __( 'YourWordpressAd advertiser records', 'yourwordpressad' ),
+		$erasers                = (array) $erasers;
+		$erasers['yoursiteads'] = array(
+			'eraser_friendly_name' => __( 'YourSiteAds advertiser records', 'yoursiteads' ),
 			'callback'             => array( $this, 'erase' ),
 		);
 		return $erasers;
@@ -99,12 +99,12 @@ class Privacy {
 		foreach ( $this->rows( (string) $email ) as $row ) {
 			$fields = array();
 			foreach ( array(
-				'name'         => __( 'Advertiser', 'yourwordpressad' ),
-				'contact_name' => __( 'Contact person', 'yourwordpressad' ),
-				'email'        => __( 'Email', 'yourwordpressad' ),
-				'phone'        => __( 'Phone', 'yourwordpressad' ),
-				'website'      => __( 'Website', 'yourwordpressad' ),
-				'notes'        => __( 'Notes', 'yourwordpressad' ),
+				'name'         => __( 'Advertiser', 'yoursiteads' ),
+				'contact_name' => __( 'Contact person', 'yoursiteads' ),
+				'email'        => __( 'Email', 'yoursiteads' ),
+				'phone'        => __( 'Phone', 'yoursiteads' ),
+				'website'      => __( 'Website', 'yoursiteads' ),
+				'notes'        => __( 'Notes', 'yoursiteads' ),
 			) as $key => $label ) {
 				if ( '' !== (string) $row[ $key ] ) {
 					$fields[] = array(
@@ -114,9 +114,9 @@ class Privacy {
 				}
 			}
 			$data[] = array(
-				'group_id'    => 'yourwordpressad-advertisers',
-				'group_label' => __( 'Advertiser records', 'yourwordpressad' ),
-				'item_id'     => 'ywa-advertiser-' . (int) $row['id'],
+				'group_id'    => 'yoursiteads-advertisers',
+				'group_label' => __( 'Advertiser records', 'yoursiteads' ),
+				'item_id'     => 'ysa-advertiser-' . (int) $row['id'],
 				'data'        => $fields,
 			);
 		}
@@ -154,7 +154,7 @@ class Privacy {
 		return array(
 			'items_removed'  => $removed,
 			'items_retained' => false,
-			'messages'       => $removed ? array( __( 'Advertiser contact details were removed. The advertiser name and its advertising statistics were kept.', 'yourwordpressad' ) ) : array(),
+			'messages'       => $removed ? array( __( 'Advertiser contact details were removed. The advertiser name and its advertising statistics were kept.', 'yoursiteads' ) ) : array(),
 			'done'           => true,
 		);
 	}

@@ -2,10 +2,10 @@
 /**
  * Random number source (injectable for deterministic tests).
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Delivery;
+namespace YourSiteAds\Delivery;
 
 defined( 'ABSPATH' ) || exit;
 

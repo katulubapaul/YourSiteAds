@@ -5,10 +5,10 @@
  * All plugin datetimes are stored in the site's timezone (like post_date), so
  * daily statistics line up with the days the site owner sees.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Core;
+namespace YourSiteAds\Core;
 
 defined( 'ABSPATH' ) || exit;
 

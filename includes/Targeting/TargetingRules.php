@@ -6,10 +6,10 @@
  * (the page must match at least one of them), and any content exclusion rule
  * that matches rejects the ad.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Targeting;
+namespace YourSiteAds\Targeting;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -194,7 +194,7 @@ final class TargetingRules {
 		 * @param array       $rules   Rules.
 		 * @param Context     $context Context.
 		 */
-		$reason = apply_filters( 'ywa_targeting_match', null, $rules, $context );
+		$reason = apply_filters( 'yoursiteads_targeting_match', null, $rules, $context );
 		return is_string( $reason ) && '' !== $reason ? $reason : null;
 	}
 

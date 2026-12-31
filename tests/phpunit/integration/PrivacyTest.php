@@ -2,27 +2,27 @@
 /**
  * Privacy tools and Site Health.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Tests\Integration;
+namespace YourSiteAds\Tests\Integration;
 
-use YourWordpressAd\Core\Privacy;
-use YourWordpressAd\Tests\TestCase;
+use YourSiteAds\Core\Privacy;
+use YourSiteAds\Tests\TestCase;
 
 /**
- * @covers \YourWordpressAd\Core\Privacy
- * @covers \YourWordpressAd\Core\SiteHealth
+ * @covers \YourSiteAds\Core\Privacy
+ * @covers \YourSiteAds\Core\SiteHealth
  */
 class PrivacyTest extends TestCase {
 
 	public function test_exporter_and_eraser_are_registered(): void {
-		$this->assertArrayHasKey( 'yourwordpressad', apply_filters( 'wp_privacy_personal_data_exporters', array() ) );
-		$this->assertArrayHasKey( 'yourwordpressad', apply_filters( 'wp_privacy_personal_data_erasers', array() ) );
+		$this->assertArrayHasKey( 'yoursiteads', apply_filters( 'wp_privacy_personal_data_exporters', array() ) );
+		$this->assertArrayHasKey( 'yoursiteads', apply_filters( 'wp_privacy_personal_data_erasers', array() ) );
 	}
 
 	public function test_export_and_erase_advertiser_contact_data(): void {
-		$adv = ywa()->advertiser_service->create(
+		$adv = yoursiteads()->advertiser_service->create(
 			array(
 				'name'         => 'Acme',
 				'contact_name' => 'Jane Doe',
@@ -38,7 +38,7 @@ class PrivacyTest extends TestCase {
 
 		$erase = $privacy->erase( 'jane@example.com' );
 		$this->assertTrue( $erase['items_removed'] );
-		$row = ywa()->advertisers->find( $adv['id'] );
+		$row = yoursiteads()->advertisers->find( $adv['id'] );
 		$this->assertSame( '', $row['email'] );
 		$this->assertSame( '', $row['contact_name'] );
 		$this->assertSame( 'Acme', $row['name'], 'The business name and statistics are kept.' );
@@ -46,10 +46,10 @@ class PrivacyTest extends TestCase {
 
 	public function test_site_health_section_and_test(): void {
 		$info = apply_filters( 'debug_information', array() );
-		$this->assertSame( YWA_VERSION, $info['yourwordpressad']['fields']['version']['value'] );
+		$this->assertSame( YOURSITEADS_VERSION, $info['yoursiteads']['fields']['version']['value'] );
 		$tests = apply_filters( 'site_status_tests', array( 'direct' => array() ) );
-		$this->assertArrayHasKey( 'yourwordpressad_cron', $tests['direct'] );
-		$result = call_user_func( $tests['direct']['yourwordpressad_cron']['test'] );
+		$this->assertArrayHasKey( 'yoursiteads_cron', $tests['direct'] );
+		$result = call_user_func( $tests['direct']['yoursiteads_cron']['test'] );
 		$this->assertContains( $result['status'], array( 'good', 'recommended' ) );
 	}
 }

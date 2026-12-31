@@ -7,13 +7,13 @@
  * cannot be reversed to an IP or linked across days. IP addresses and user
  * agents are never stored.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Tracking;
+namespace YourSiteAds\Tracking;
 
-use YourWordpressAd\Core\Clock;
-use YourWordpressAd\Settings\Settings;
+use YourSiteAds\Core\Clock;
+use YourSiteAds\Settings\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Visitor {
 
-	public const SALT_OPTION = 'ywa_daily_salt';
+	public const SALT_OPTION = 'yoursiteads_daily_salt';
 
 	public function __construct( private Settings $settings ) {}
 
@@ -63,7 +63,7 @@ class Visitor {
 		 *
 		 * @param string $ip IP.
 		 */
-		return (string) apply_filters( 'ywa_visitor_ip', $ip );
+		return (string) apply_filters( 'yoursiteads_visitor_ip', $ip );
 	}
 
 	/**

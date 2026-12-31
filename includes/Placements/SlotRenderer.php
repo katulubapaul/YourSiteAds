@@ -2,15 +2,15 @@
 /**
  * Renders placement slots (client-side or server-side delivery).
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Placements;
+namespace YourSiteAds\Placements;
 
-use YourWordpressAd\Delivery\DeliveryService;
-use YourWordpressAd\Frontend\Assets;
-use YourWordpressAd\Settings\Settings;
-use YourWordpressAd\Targeting\Context;
+use YourSiteAds\Delivery\DeliveryService;
+use YourSiteAds\Frontend\Assets;
+use YourSiteAds\Settings\Settings;
+use YourSiteAds\Targeting\Context;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -54,7 +54,7 @@ class SlotRenderer {
 		 *
 		 * @param bool $can Whether to render.
 		 */
-		return (bool) apply_filters( 'ywa_can_render', $can );
+		return (bool) apply_filters( 'yoursiteads_can_render', $can );
 	}
 
 	/**
@@ -91,7 +91,7 @@ class SlotRenderer {
 			return '';
 		}
 		$align   = $args['align'] ?? $placement['alignment'];
-		$classes = array( 'ywa-slot', 'ywa-slot--' . sanitize_html_class( $placement['location'] ), 'ywa-align-' . sanitize_html_class( $align ) );
+		$classes = array( 'ysa-slot', 'ysa-slot--' . sanitize_html_class( $placement['location'] ), 'ysa-align-' . sanitize_html_class( $align ) );
 		if ( ! empty( $placement['settings']['css_class'] ) ) {
 			$classes[] = $placement['settings']['css_class'];
 		}
@@ -111,7 +111,7 @@ class SlotRenderer {
 		if ( $ad_id <= 0 ) {
 			return '';
 		}
-		$classes = array( 'ywa-slot', 'ywa-slot--direct', 'ywa-align-' . sanitize_html_class( $args['align'] ?? 'none' ) );
+		$classes = array( 'ysa-slot', 'ysa-slot--direct', 'ysa-align-' . sanitize_html_class( $args['align'] ?? 'none' ) );
 		if ( ! empty( $args['class'] ) ) {
 			$classes[] = implode( ' ', array_map( 'sanitize_html_class', explode( ' ', (string) $args['class'] ) ) );
 		}
@@ -133,7 +133,7 @@ class SlotRenderer {
 		$page  = $this->page();
 		$attrs = '';
 		foreach ( $ref as $k => $v ) {
-			$attrs .= sprintf( ' data-ywa-%s="%d"', esc_attr( $k ), (int) $v );
+			$attrs .= sprintf( ' data-ysa-%s="%d"', esc_attr( $k ), (int) $v );
 		}
 
 		if ( 'server' === $this->settings->get( 'delivery_mode' ) ) {
@@ -143,12 +143,12 @@ class SlotRenderer {
 				return '';
 			}
 			$this->rendered_ads = array_merge( $this->rendered_ads, $result['ads'] );
-			$classes[]          = 'ywa-slot--filled';
-			return sprintf( '<div class="%s"%s data-ywa-mode="server">%s</div>', esc_attr( implode( ' ', $classes ) ), $attrs, $result['html'] );
+			$classes[]          = 'ysa-slot--filled';
+			return sprintf( '<div class="%s"%s data-ysa-mode="server">%s</div>', esc_attr( implode( ' ', $classes ) ), $attrs, $result['html'] );
 		}
 
 		return sprintf(
-			'<div class="%s"%s data-ywa-ctx="%s"></div>',
+			'<div class="%s"%s data-ysa-ctx="%s"></div>',
 			esc_attr( implode( ' ', $classes ) ),
 			$attrs,
 			esc_attr( (string) wp_json_encode( $page ) )

@@ -2,19 +2,19 @@
 /**
  * Plugin settings.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Settings;
+namespace YourSiteAds\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Typed access to the `ywa_settings` option.
+ * Typed access to the `yoursiteads_settings` option.
  */
 final class Settings {
 
-	public const OPTION = 'ywa_settings';
+	public const OPTION = 'yoursiteads_settings';
 
 	/**
 	 * Cached values.
@@ -35,7 +35,7 @@ final class Settings {
 			'default_strategy'         => 'weighted',
 			'pacing'                   => true,
 			'show_label'               => true,
-			'label_text'               => __( 'Advertisement', 'yourwordpressad' ),
+			'label_text'               => __( 'Advertisement', 'yoursiteads' ),
 			'tablet_breakpoint'        => 1024,
 			'mobile_breakpoint'        => 768,
 			'viewable_impressions'     => true,
@@ -147,7 +147,7 @@ final class Settings {
 		$clean = $this->sanitize( $input, $this->all() );
 		update_option( self::OPTION, $clean, true );
 		$this->values = null;
-		do_action( 'ywa_settings_updated', $clean );
+		do_action( 'yoursiteads_settings_updated', $clean );
 		return $this->all();
 	}
 

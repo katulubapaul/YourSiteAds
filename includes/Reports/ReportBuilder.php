@@ -2,19 +2,19 @@
 /**
  * Builds report data for an ad, campaign or advertiser.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Reports;
+namespace YourSiteAds\Reports;
 
 use WP_Error;
-use YourWordpressAd\Ads\AdRepository;
-use YourWordpressAd\Advertisers\AdvertiserRepository;
-use YourWordpressAd\Analytics\Metrics;
-use YourWordpressAd\Analytics\StatsQuery;
-use YourWordpressAd\Campaigns\CampaignRepository;
-use YourWordpressAd\Core\Clock;
-use YourWordpressAd\Support\Sanitize;
+use YourSiteAds\Ads\AdRepository;
+use YourSiteAds\Advertisers\AdvertiserRepository;
+use YourSiteAds\Analytics\Metrics;
+use YourSiteAds\Analytics\StatsQuery;
+use YourSiteAds\Campaigns\CampaignRepository;
+use YourSiteAds\Core\Clock;
+use YourSiteAds\Support\Sanitize;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -60,7 +60,7 @@ class ReportBuilder {
 	 */
 	public function build( string $scope, int $id, string $from, string $to ) {
 		if ( ! in_array( $scope, self::SCOPES, true ) ) {
-			return new WP_Error( 'ywa_invalid_scope', __( 'Invalid report scope.', 'yourwordpressad' ), array( 'status' => 400 ) );
+			return new WP_Error( 'yoursiteads_invalid_scope', __( 'Invalid report scope.', 'yoursiteads' ), array( 'status' => 400 ) );
 		}
 		[ $from, $to ] = self::range( $from, $to );
 
@@ -75,13 +75,13 @@ class ReportBuilder {
 					$campaign = $entity['campaign_id'] ? $this->campaigns->find( $entity['campaign_id'] ) : null;
 					$adv      = $entity['advertiser_id'] ? $this->advertisers->find( $entity['advertiser_id'] ) : null;
 					$details  = array(
-						__( 'Type', 'yourwordpressad' )   => ucfirst( $entity['type'] ),
-						__( 'Status', 'yourwordpressad' ) => ucfirst( $entity['status'] ),
-						__( 'Advertiser', 'yourwordpressad' ) => $adv['name'] ?? '—',
-						__( 'Campaign', 'yourwordpressad' ) => $campaign['name'] ?? '—',
-						__( 'Destination', 'yourwordpressad' ) => $entity['destination_url'] ?: '—',
-						__( 'Campaign period', 'yourwordpressad' ) => self::period_label( $entity['start_at'] ?? ( $campaign['start_at'] ?? null ), $entity['end_at'] ?? ( $campaign['end_at'] ?? null ) ),
-						__( 'Size', 'yourwordpressad' )   => $entity['width'] && $entity['height'] ? $entity['width'] . ' × ' . $entity['height'] : __( 'Responsive', 'yourwordpressad' ),
+						__( 'Type', 'yoursiteads' )        => ucfirst( $entity['type'] ),
+						__( 'Status', 'yoursiteads' )      => ucfirst( $entity['status'] ),
+						__( 'Advertiser', 'yoursiteads' )  => $adv['name'] ?? '—',
+						__( 'Campaign', 'yoursiteads' )    => $campaign['name'] ?? '—',
+						__( 'Destination', 'yoursiteads' ) => $entity['destination_url'] ?: '—',
+						__( 'Campaign period', 'yoursiteads' ) => self::period_label( $entity['start_at'] ?? ( $campaign['start_at'] ?? null ), $entity['end_at'] ?? ( $campaign['end_at'] ?? null ) ),
+						__( 'Size', 'yoursiteads' )        => $entity['width'] && $entity['height'] ? $entity['width'] . ' × ' . $entity['height'] : __( 'Responsive', 'yoursiteads' ),
 					);
 				}
 				break;
@@ -91,11 +91,11 @@ class ReportBuilder {
 					$filters = array( 'campaign_id' => $id );
 					$adv     = $entity['advertiser_id'] ? $this->advertisers->find( $entity['advertiser_id'] ) : null;
 					$details = array(
-						__( 'Status', 'yourwordpressad' ) => ucfirst( $entity['status'] ),
-						__( 'Objective', 'yourwordpressad' ) => ucfirst( $entity['objective'] ),
-						__( 'Advertiser', 'yourwordpressad' ) => $adv['name'] ?? '—',
-						__( 'Campaign period', 'yourwordpressad' ) => self::period_label( $entity['start_at'], $entity['end_at'] ),
-						__( 'Advertisements', 'yourwordpressad' ) => (string) $this->ads->count( array( 'campaign_id' => $id ) ),
+						__( 'Status', 'yoursiteads' )     => ucfirst( $entity['status'] ),
+						__( 'Objective', 'yoursiteads' )  => ucfirst( $entity['objective'] ),
+						__( 'Advertiser', 'yoursiteads' ) => $adv['name'] ?? '—',
+						__( 'Campaign period', 'yoursiteads' ) => self::period_label( $entity['start_at'], $entity['end_at'] ),
+						__( 'Advertisements', 'yoursiteads' ) => (string) $this->ads->count( array( 'campaign_id' => $id ) ),
 					);
 				}
 				break;
@@ -104,16 +104,16 @@ class ReportBuilder {
 				if ( $entity ) {
 					$filters = array( 'advertiser_id' => $id );
 					$details = array(
-						__( 'Contact', 'yourwordpressad' ) => $entity['contact_name'] ?: '—',
-						__( 'Website', 'yourwordpressad' ) => $entity['website'] ?: '—',
-						__( 'Campaigns', 'yourwordpressad' ) => (string) $this->campaigns->count( array( 'advertiser_id' => $id ) ),
-						__( 'Advertisements', 'yourwordpressad' ) => (string) $this->ads->count( array( 'advertiser_id' => $id ) ),
+						__( 'Contact', 'yoursiteads' )   => $entity['contact_name'] ?: '—',
+						__( 'Website', 'yoursiteads' )   => $entity['website'] ?: '—',
+						__( 'Campaigns', 'yoursiteads' ) => (string) $this->campaigns->count( array( 'advertiser_id' => $id ) ),
+						__( 'Advertisements', 'yoursiteads' ) => (string) $this->ads->count( array( 'advertiser_id' => $id ) ),
 					);
 				}
 				break;
 		}
 		if ( ! $entity ) {
-			return new WP_Error( 'ywa_not_found', __( 'The report subject was not found.', 'yourwordpressad' ), array( 'status' => 404 ) );
+			return new WP_Error( 'yoursiteads_not_found', __( 'The report subject was not found.', 'yoursiteads' ), array( 'status' => 404 ) );
 		}
 
 		[ $pfrom, $pto ] = StatsQuery::previous_period( $from, $to );
@@ -161,7 +161,7 @@ class ReportBuilder {
 		 * @param string $scope Scope.
 		 * @param int    $id    ID.
 		 */
-		return (array) apply_filters( 'ywa_report_data', $data, $scope, $id );
+		return (array) apply_filters( 'yoursiteads_report_data', $data, $scope, $id );
 	}
 
 	/**
@@ -175,9 +175,9 @@ class ReportBuilder {
 		$s   = $fmt( $start );
 		$e   = $fmt( $end );
 		if ( ! $s && ! $e ) {
-			return __( 'Always on', 'yourwordpressad' );
+			return __( 'Always on', 'yoursiteads' );
 		}
-		return ( $s ?? __( 'Start', 'yourwordpressad' ) ) . ' – ' . ( $e ?? __( 'Ongoing', 'yourwordpressad' ) );
+		return ( $s ?? __( 'Start', 'yoursiteads' ) ) . ' – ' . ( $e ?? __( 'Ongoing', 'yoursiteads' ) );
 	}
 
 	/**
@@ -188,6 +188,6 @@ class ReportBuilder {
 	 */
 	public static function filename( array $data, string $ext ): string {
 		$slug = sanitize_title( (string) $data['title'] );
-		return sprintf( 'yourwordpressad-%s-%d-%s-%s-to-%s.%s', $data['scope'], $data['id'], $slug ?: 'report', $data['period']['from'], $data['period']['to'], $ext );
+		return sprintf( 'yoursiteads-%s-%d-%s-%s-to-%s.%s', $data['scope'], $data['id'], $slug ?: 'report', $data['period']['from'], $data['period']['to'], $ext );
 	}
 }

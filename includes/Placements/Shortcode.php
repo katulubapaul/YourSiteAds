@@ -1,16 +1,16 @@
 <?php
 /**
- * [yourwordpressad] shortcode.
+ * [yoursiteads] shortcode.
  *
  * Usage:
- *   [yourwordpressad placement="sidebar-banner"]
- *   [yourwordpressad placement="12" align="left" class="my-ad"]
- *   [yourwordpressad ad="34"]
+ *   [yoursiteads placement="sidebar-banner"]
+ *   [yoursiteads placement="12" align="left" class="my-ad"]
+ *   [yoursiteads ad="34"]
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Placements;
+namespace YourSiteAds\Placements;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Shortcode {
 
-	public const TAG = 'yourwordpressad';
+	public const TAG = 'yoursiteads';
 
 	public function __construct( private SlotRenderer $slots ) {}
 

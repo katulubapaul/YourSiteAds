@@ -2,12 +2,12 @@
 /**
  * Advertisement markup.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Ads;
+namespace YourSiteAds\Ads;
 
-use YourWordpressAd\Settings\Settings;
+use YourSiteAds\Settings\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -43,9 +43,9 @@ class AdRenderer {
 	 */
 	public static function click_url( string $token, bool $ajax = false ): string {
 		if ( $ajax || self::$ajax_clicks ) {
-			return add_query_arg( 't', rawurlencode( $token ), \YourWordpressAd\Frontend\AjaxEndpoints::url( \YourWordpressAd\Frontend\AjaxEndpoints::CLICK ) );
+			return add_query_arg( 't', rawurlencode( $token ), \YourSiteAds\Frontend\AjaxEndpoints::url( \YourSiteAds\Frontend\AjaxEndpoints::CLICK ) );
 		}
-		return rest_url( 'ywa/v1/click/' . rawurlencode( $token ) );
+		return rest_url( 'yoursiteads/v1/click/' . rawurlencode( $token ) );
 	}
 
 	/**
@@ -66,7 +66,7 @@ class AdRenderer {
 		switch ( $ad['type'] ) {
 			case 'image':
 				$inner = sprintf(
-					'<a class="ywa-ad__link" href="%1$s"%2$s%3$s><img class="ywa-ad__img" src="%4$s" alt="%5$s"%6$s loading="lazy" decoding="async"></a>',
+					'<a class="ysa-ad__link" href="%1$s"%2$s%3$s><img class="ysa-ad__img" src="%4$s" alt="%5$s"%6$s loading="lazy" decoding="async"></a>',
 					esc_url( $href ),
 					$target,
 					$rel,
@@ -87,7 +87,7 @@ class AdRenderer {
 					$sources .= sprintf( '<source media="(max-width: %dpx)" srcset="%s">', $tablet, esc_url( $ad['image_tablet_url'] ) );
 				}
 				$inner = sprintf(
-					'<a class="ywa-ad__link" href="%1$s"%2$s%3$s><picture>%4$s<img class="ywa-ad__img" src="%5$s" alt="%6$s" loading="lazy" decoding="async"></picture></a>',
+					'<a class="ysa-ad__link" href="%1$s"%2$s%3$s><picture>%4$s<img class="ysa-ad__img" src="%5$s" alt="%6$s" loading="lazy" decoding="async"></picture></a>',
 					esc_url( $href ),
 					$target,
 					$rel,
@@ -100,39 +100,39 @@ class AdRenderer {
 			case 'text':
 				$display = '' !== $ad['display_url'] ? $ad['display_url'] : (string) wp_parse_url( (string) $ad['destination_url'], PHP_URL_HOST );
 				$inner   = sprintf(
-					'<a class="ywa-ad__text" href="%1$s"%2$s%3$s><span class="ywa-ad__headline">%4$s</span>%5$s%6$s%7$s</a>',
+					'<a class="ysa-ad__text" href="%1$s"%2$s%3$s><span class="ysa-ad__headline">%4$s</span>%5$s%6$s%7$s</a>',
 					esc_url( $href ),
 					$target,
 					$rel,
 					esc_html( $ad['headline'] ),
-					'' !== $ad['body'] ? '<span class="ywa-ad__body">' . esc_html( $ad['body'] ) . '</span>' : '',
-					'' !== $display ? '<span class="ywa-ad__url">' . esc_html( $display ) . '</span>' : '',
-					'' !== $ad['cta_text'] ? '<span class="ywa-ad__cta">' . esc_html( $ad['cta_text'] ) . '</span>' : ''
+					'' !== $ad['body'] ? '<span class="ysa-ad__body">' . esc_html( $ad['body'] ) . '</span>' : '',
+					'' !== $display ? '<span class="ysa-ad__url">' . esc_html( $display ) . '</span>' : '',
+					'' !== $ad['cta_text'] ? '<span class="ysa-ad__cta">' . esc_html( $ad['cta_text'] ) . '</span>' : ''
 				);
 				break;
 
 			case 'html':
 				// HTML creatives are stored either unfiltered (authored by users with unfiltered_html) or kses-filtered.
-				$inner = '<div class="ywa-ad__html">' . str_replace( array( '{{click_url}}', '%%CLICK_URL%%' ), esc_url( $href ), (string) $ad['html'] ) . '</div>';
+				$inner = '<div class="ysa-ad__html">' . str_replace( array( '{{click_url}}', '%%CLICK_URL%%' ), esc_url( $href ), (string) $ad['html'] ) . '</div>';
 				break;
 
 			default:
 				/**
-				 * Render a custom ad type registered via `ywa_ad_types`.
+				 * Render a custom ad type registered via `yoursiteads_ad_types`.
 				 *
 				 * @param string      $html  Markup.
 				 * @param array       $ad    Ad.
 				 * @param string      $href  Click URL.
 				 * @param string|null $token Token.
 				 */
-				$inner = (string) apply_filters( 'ywa_render_ad_type_' . sanitize_key( $ad['type'] ), '', $ad, $href, $token );
+				$inner = (string) apply_filters( 'yoursiteads_render_ad_type_' . sanitize_key( $ad['type'] ), '', $ad, $href, $token );
 		}
 
 		$html = sprintf(
-			'<div class="ywa-ad ywa-ad--%1$s" data-ywa-ad="%2$d"%3$s%4$s>%5$s</div>',
+			'<div class="ysa-ad ysa-ad--%1$s" data-ysa-ad="%2$d"%3$s%4$s>%5$s</div>',
 			esc_attr( sanitize_html_class( $ad['type'] ) ),
 			(int) $ad['id'],
-			$token ? ' data-ywa-token="' . esc_attr( $token ) . '"' : '',
+			$token ? ' data-ysa-token="' . esc_attr( $token ) . '"' : '',
 			$style,
 			$inner
 		);
@@ -144,7 +144,7 @@ class AdRenderer {
 		 * @param array       $ad    Ad.
 		 * @param string|null $token Token (null in preview).
 		 */
-		return (string) apply_filters( 'ywa_render_ad', $html, $ad, $token );
+		return (string) apply_filters( 'yoursiteads_render_ad', $html, $ad, $token );
 	}
 
 	/**
@@ -171,6 +171,6 @@ class AdRenderer {
 			return '';
 		}
 		$text = (string) $this->settings->get( 'label_text' );
-		return '' === $text ? '' : '<div class="ywa-label">' . esc_html( $text ) . '</div>';
+		return '' === $text ? '' : '<div class="ysa-label">' . esc_html( $text ) . '</div>';
 	}
 }

@@ -3,17 +3,17 @@
  * Optimization engine: analyses performance and produces transparent,
  * reversible recommendations.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Optimization;
+namespace YourSiteAds\Optimization;
 
-use YourWordpressAd\Ads\AdRepository;
-use YourWordpressAd\Analytics\Metrics;
-use YourWordpressAd\Analytics\StatsQuery;
-use YourWordpressAd\Core\Clock;
-use YourWordpressAd\Placements\PlacementRepository;
-use YourWordpressAd\Settings\Settings;
+use YourSiteAds\Ads\AdRepository;
+use YourSiteAds\Analytics\Metrics;
+use YourSiteAds\Analytics\StatsQuery;
+use YourSiteAds\Core\Clock;
+use YourSiteAds\Placements\PlacementRepository;
+use YourSiteAds\Settings\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -73,8 +73,8 @@ class Optimizer {
 					'no_active_ads',
 					'warning',
 					/* translators: %s: placement name. */
-					sprintf( __( '"%s" has no active ads', 'yourwordpressad' ), $placement['name'] ),
-					__( 'This placement is published but nothing can be shown in it. Assign or activate at least one advertisement.', 'yourwordpressad' ),
+					sprintf( __( '"%s" has no active ads', 'yoursiteads' ), $placement['name'] ),
+					__( 'This placement is published but nothing can be shown in it. Assign or activate at least one advertisement.', 'yoursiteads' ),
 					array( 'placement_id' => $pid ),
 					null
 				);
@@ -100,9 +100,9 @@ class Optimizer {
 						'collecting',
 						'info',
 						/* translators: 1: ad title, 2: placement name. */
-						sprintf( __( 'Collecting data for "%1$s" in "%2$s"', 'yourwordpressad' ), $ad['title'], $placement['name'] ),
+						sprintf( __( 'Collecting data for "%1$s" in "%2$s"', 'yoursiteads' ), $ad['title'], $placement['name'] ),
 						/* translators: 1: impressions, 2: minimum. */
-						sprintf( __( '%1$s of %2$s impressions needed before performance can be judged.', 'yourwordpressad' ), number_format_i18n( $r['impressions'] ), number_format_i18n( $min ) ),
+						sprintf( __( '%1$s of %2$s impressions needed before performance can be judged.', 'yoursiteads' ), number_format_i18n( $r['impressions'] ), number_format_i18n( $min ) ),
 						array(
 							'placement_id' => $pid,
 							'ad_id'        => $ad_id,
@@ -140,9 +140,9 @@ class Optimizer {
 						'increase_weight',
 						'success',
 						/* translators: 1: ad title, 2: placement. */
-						sprintf( __( 'Give "%1$s" more delivery in "%2$s"', 'yourwordpressad' ), $ad['title'], $placement['name'] ),
+						sprintf( __( 'Give "%1$s" more delivery in "%2$s"', 'yoursiteads' ), $ad['title'], $placement['name'] ),
 						/* translators: 1: ad CTR, 2: others CTR, 3: confidence, 4: old weight, 5: new weight. */
-						sprintf( __( 'CTR %1$s%% vs %2$s%% for the other ads in this placement (%3$s%% confidence). Raise its weight here from %4$d to %5$d.', 'yourwordpressad' ), number_format_i18n( $r['ctr'], 2 ), number_format_i18n( $rest_ctr, 2 ), number_format_i18n( $evidence['confidence'], 1 ), $weight, $new ),
+						sprintf( __( 'CTR %1$s%% vs %2$s%% for the other ads in this placement (%3$s%% confidence). Raise its weight here from %4$d to %5$d.', 'yoursiteads' ), number_format_i18n( $r['ctr'], 2 ), number_format_i18n( $rest_ctr, 2 ), number_format_i18n( $evidence['confidence'], 1 ), $weight, $new ),
 						$evidence,
 						array(
 							'kind'         => 'weight_override',
@@ -159,9 +159,9 @@ class Optimizer {
 							'pause_ad',
 							'warning',
 							/* translators: %s: ad title. */
-							sprintf( __( 'Consider pausing "%s"', 'yourwordpressad' ), $ad['title'] ),
+							sprintf( __( 'Consider pausing "%s"', 'yoursiteads' ), $ad['title'] ),
 							/* translators: 1: impressions, 2: placement. */
-							sprintf( __( 'No clicks after %1$s impressions in "%2$s". Try a new creative or pause it.', 'yourwordpressad' ), number_format_i18n( $r['impressions'] ), $placement['name'] ),
+							sprintf( __( 'No clicks after %1$s impressions in "%2$s". Try a new creative or pause it.', 'yoursiteads' ), number_format_i18n( $r['impressions'] ), $placement['name'] ),
 							$evidence,
 							array(
 								'kind'  => 'ad_status',
@@ -177,9 +177,9 @@ class Optimizer {
 							'decrease_weight',
 							'warning',
 							/* translators: 1: ad title, 2: placement. */
-							sprintf( __( '"%1$s" underperforms in "%2$s"', 'yourwordpressad' ), $ad['title'], $placement['name'] ),
+							sprintf( __( '"%1$s" underperforms in "%2$s"', 'yoursiteads' ), $ad['title'], $placement['name'] ),
 							/* translators: 1: ad CTR, 2: others CTR, 3: confidence, 4: old weight, 5: new weight. */
-							sprintf( __( 'CTR %1$s%% vs %2$s%% for the other ads (%3$s%% confidence). Lower its weight here from %4$d to %5$d.', 'yourwordpressad' ), number_format_i18n( $r['ctr'], 2 ), number_format_i18n( $rest_ctr, 2 ), number_format_i18n( $evidence['confidence'], 1 ), $weight, $new ),
+							sprintf( __( 'CTR %1$s%% vs %2$s%% for the other ads (%3$s%% confidence). Lower its weight here from %4$d to %5$d.', 'yoursiteads' ), number_format_i18n( $r['ctr'], 2 ), number_format_i18n( $rest_ctr, 2 ), number_format_i18n( $evidence['confidence'], 1 ), $weight, $new ),
 							$evidence,
 							array(
 								'kind'         => 'weight_override',
@@ -199,8 +199,8 @@ class Optimizer {
 					'switch_strategy',
 					'info',
 					/* translators: %s: placement name. */
-					sprintf( __( 'Let "%s" favour better ads automatically', 'yourwordpressad' ), $placement['name'] ),
-					__( 'This placement has a statistically clear winner, but its strategy ignores weights. Switch to "Performance optimized" so better-performing ads are shown more often.', 'yourwordpressad' ),
+					sprintf( __( 'Let "%s" favour better ads automatically', 'yoursiteads' ), $placement['name'] ),
+					__( 'This placement has a statistically clear winner, but its strategy ignores weights. Switch to "Performance optimized" so better-performing ads are shown more often.', 'yoursiteads' ),
 					array( 'placement_id' => $pid ),
 					array(
 						'kind'         => 'placement_strategy',
@@ -223,8 +223,8 @@ class Optimizer {
 					'unassigned',
 					'warning',
 					/* translators: %s: ad title. */
-					sprintf( __( '"%s" is active but not in any placement', 'yourwordpressad' ), $ad['title'] ),
-					__( 'Assign it to a placement, or embed it with its shortcode, so it can be shown.', 'yourwordpressad' ),
+					sprintf( __( '"%s" is active but not in any placement', 'yoursiteads' ), $ad['title'] ),
+					__( 'Assign it to a placement, or embed it with its shortcode, so it can be shown.', 'yoursiteads' ),
 					array( 'ad_id' => $ad['id'] ),
 					null
 				);
@@ -234,9 +234,9 @@ class Optimizer {
 					'ending_soon',
 					'info',
 					/* translators: %s: ad title. */
-					sprintf( __( '"%s" ends soon', 'yourwordpressad' ), $ad['title'] ),
+					sprintf( __( '"%s" ends soon', 'yoursiteads' ), $ad['title'] ),
 					/* translators: %s: end date. */
-					sprintf( __( 'The schedule ends on %s. Extend it or prepare a replacement.', 'yourwordpressad' ), mysql2date( get_option( 'date_format', 'Y-m-d' ), $ad['end_at'] ) ),
+					sprintf( __( 'The schedule ends on %s. Extend it or prepare a replacement.', 'yoursiteads' ), mysql2date( get_option( 'date_format', 'Y-m-d' ), $ad['end_at'] ) ),
 					array( 'ad_id' => $ad['id'] ),
 					null
 				);
@@ -246,9 +246,9 @@ class Optimizer {
 					'limit_nearly_reached',
 					'info',
 					/* translators: %s: ad title. */
-					sprintf( __( '"%s" has nearly reached its impression limit', 'yourwordpressad' ), $ad['title'] ),
+					sprintf( __( '"%s" has nearly reached its impression limit', 'yoursiteads' ), $ad['title'] ),
 					/* translators: 1: delivered, 2: limit. */
-					sprintf( __( '%1$s of %2$s impressions delivered.', 'yourwordpressad' ), number_format_i18n( $ad['total_impressions'] ), number_format_i18n( $ad['total_impression_limit'] ) ),
+					sprintf( __( '%1$s of %2$s impressions delivered.', 'yoursiteads' ), number_format_i18n( $ad['total_impressions'] ), number_format_i18n( $ad['total_impression_limit'] ) ),
 					array( 'ad_id' => $ad['id'] ),
 					null
 				);
@@ -260,7 +260,7 @@ class Optimizer {
 		 *
 		 * @param array $out Recommendations.
 		 */
-		$out   = (array) apply_filters( 'ywa_optimization_rules', $out );
+		$out   = (array) apply_filters( 'yoursiteads_optimization_rules', $out );
 		$order = array(
 			'success' => 0,
 			'warning' => 1,

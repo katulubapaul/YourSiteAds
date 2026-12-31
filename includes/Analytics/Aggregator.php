@@ -2,12 +2,12 @@
 /**
  * Incremental aggregation of raw events into daily statistics.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Analytics;
+namespace YourSiteAds\Analytics;
 
-use YourWordpressAd\Database\Tables;
+use YourSiteAds\Database\Tables;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -16,8 +16,8 @@ defined( 'ABSPATH' ) || exit;
  */
 class Aggregator {
 
-	public const CURSOR_OPTION = 'ywa_last_aggregated_event';
-	public const LOCK_OPTION   = 'ywa_aggregation_lock';
+	public const CURSOR_OPTION = 'yoursiteads_last_aggregated_event';
+	public const LOCK_OPTION   = 'yoursiteads_aggregation_lock';
 
 	/**
 	 * Max events per batch, to keep each run short.
@@ -52,7 +52,7 @@ class Aggregator {
 			 *
 			 * @param int $total Number of events.
 			 */
-			do_action( 'ywa_aggregated', $total );
+			do_action( 'yoursiteads_aggregated', $total );
 		}
 		return $total;
 	}
@@ -76,8 +76,8 @@ class Aggregator {
 		 *
 		 * @param int $seconds Seconds.
 		 */
-		$settle = max( 0, (int) apply_filters( 'ywa_aggregation_settle_seconds', 10 ) );
-		$cutoff = gmdate( 'Y-m-d H:i:s', \YourWordpressAd\Core\Clock::local_ts() - $settle );
+		$settle = max( 0, (int) apply_filters( 'yoursiteads_aggregation_settle_seconds', 10 ) );
+		$cutoff = gmdate( 'Y-m-d H:i:s', \YourSiteAds\Core\Clock::local_ts() - $settle );
 
 		$max = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT MAX(id) FROM (SELECT id FROM %i WHERE id > %d AND created_at <= %s ORDER BY id LIMIT %d) t', $events, $last, $cutoff, self::BATCH ) );
 		if ( $max <= $last ) {
@@ -90,7 +90,7 @@ class Aggregator {
 		 *
 		 * @param bool $use Use a transaction.
 		 */
-		$use_tx = (bool) apply_filters( 'ywa_aggregation_use_transaction', true );
+		$use_tx = (bool) apply_filters( 'yoursiteads_aggregation_use_transaction', true );
 		if ( $use_tx ) {
 			$wpdb->query( 'START TRANSACTION' );
 		}

@@ -2,12 +2,12 @@
 /**
  * Base repository with whitelisted columns and typed hydration.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Database;
+namespace YourSiteAds\Database;
 
-use YourWordpressAd\Core\Clock;
+use YourSiteAds\Core\Clock;
 
 defined( 'ABSPATH' ) || exit;
 

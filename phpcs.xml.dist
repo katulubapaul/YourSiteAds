@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
-<ruleset name="YourWordpressAd">
-	<description>WordPress Coding Standards for YourWordpressAd.</description>
-	<file>./yourwordpressad.php</file>
+<ruleset name="YourSiteAds">
+	<description>WordPress Coding Standards for YourSiteAds.</description>
+	<file>./yoursiteads.php</file>
 	<file>./uninstall.php</file>
 	<file>./includes</file>
 	<arg name="extensions" value="php"/>
@@ -20,12 +20,16 @@
 	</rule>
 	<rule ref="WordPress.WP.I18n">
 		<properties>
-			<property name="text_domain" type="array"><element value="yourwordpressad"/></property>
+			<property name="text_domain" type="array"><element value="yoursiteads"/></property>
 		</properties>
 	</rule>
-	<!-- All globals use the documented "ywa" / "YWA_" prefix, which WPCS considers too short to verify automatically. -->
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
-		<severity>0</severity>
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="yoursiteads"/>
+				<element value="YourSiteAds"/>
+			</property>
+		</properties>
 	</rule>
 	<!-- Style preferences. -->
 	<rule ref="Universal.Operators.DisallowShortTernary"><severity>0</severity></rule>

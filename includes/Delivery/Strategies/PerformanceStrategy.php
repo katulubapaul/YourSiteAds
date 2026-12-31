@@ -2,12 +2,12 @@
 /**
  * Performance-based optimization (auction-inspired scoring).
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Delivery\Strategies;
+namespace YourSiteAds\Delivery\Strategies;
 
-use YourWordpressAd\Delivery\RandomSource;
+use YourSiteAds\Delivery\RandomSource;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,11 +32,11 @@ class PerformanceStrategy extends AbstractStrategy {
 	}
 
 	public function label(): string {
-		return __( 'Performance optimized', 'yourwordpressad' );
+		return __( 'Performance optimized', 'yoursiteads' );
 	}
 
 	public function description(): string {
-		return __( 'Ranks ads by weight × expected click-through rate × priority, similar to an auction score. Ads with better CTR win more often; a small share of traffic keeps testing every ad.', 'yourwordpressad' );
+		return __( 'Ranks ads by weight × expected click-through rate × priority, similar to an auction score. Ads with better CTR win more often; a small share of traffic keeps testing every ad.', 'yoursiteads' );
 	}
 
 	/**

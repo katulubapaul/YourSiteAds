@@ -1,26 +1,26 @@
 <?php
 /**
- * /ywa/v1/analytics and /ywa/v1/dashboard
+ * /yoursiteads/v1/analytics and /yoursiteads/v1/dashboard
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Rest;
+namespace YourSiteAds\Rest;
 
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
-use YourWordpressAd\Ads\AdRepository;
-use YourWordpressAd\Analytics\Aggregator;
-use YourWordpressAd\Analytics\Metrics;
-use YourWordpressAd\Analytics\StatsQuery;
-use YourWordpressAd\Core\Clock;
-use YourWordpressAd\Optimization\Optimizer;
-use YourWordpressAd\Placements\PlacementRepository;
-use YourWordpressAd\Campaigns\CampaignRepository;
-use YourWordpressAd\Advertisers\AdvertiserRepository;
-use YourWordpressAd\Reports\ReportBuilder;
-use YourWordpressAd\Support\Sanitize;
+use YourSiteAds\Ads\AdRepository;
+use YourSiteAds\Analytics\Aggregator;
+use YourSiteAds\Analytics\Metrics;
+use YourSiteAds\Analytics\StatsQuery;
+use YourSiteAds\Core\Clock;
+use YourSiteAds\Optimization\Optimizer;
+use YourSiteAds\Placements\PlacementRepository;
+use YourSiteAds\Campaigns\CampaignRepository;
+use YourSiteAds\Advertisers\AdvertiserRepository;
+use YourSiteAds\Reports\ReportBuilder;
+use YourSiteAds\Support\Sanitize;
 
 defined( 'ABSPATH' ) || exit;
 

@@ -2,24 +2,24 @@
 /**
  * Aggregation, CTR and analytics queries.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Tests\Integration;
+namespace YourSiteAds\Tests\Integration;
 
-use YourWordpressAd\Analytics\Metrics;
-use YourWordpressAd\Analytics\StatsQuery;
-use YourWordpressAd\Core\Clock;
-use YourWordpressAd\Database\Tables;
-use YourWordpressAd\Tests\TestCase;
-use YourWordpressAd\Tracking\Token;
-use YourWordpressAd\Tracking\Tracker;
+use YourSiteAds\Analytics\Metrics;
+use YourSiteAds\Analytics\StatsQuery;
+use YourSiteAds\Core\Clock;
+use YourSiteAds\Database\Tables;
+use YourSiteAds\Tests\TestCase;
+use YourSiteAds\Tracking\Token;
+use YourSiteAds\Tracking\Tracker;
 
 /**
- * @covers \YourWordpressAd\Analytics\Aggregator
- * @covers \YourWordpressAd\Analytics\StatsQuery
- * @covers \YourWordpressAd\Analytics\Metrics
- * @covers \YourWordpressAd\Analytics\Retention
+ * @covers \YourSiteAds\Analytics\Aggregator
+ * @covers \YourSiteAds\Analytics\StatsQuery
+ * @covers \YourSiteAds\Analytics\Metrics
+ * @covers \YourSiteAds\Analytics\Retention
  */
 class AnalyticsTest extends TestCase {
 
@@ -28,7 +28,7 @@ class AnalyticsTest extends TestCase {
 		$this->assertSame( 0.0, Metrics::ctr( 3, 0 ), 'No division by zero.' );
 		$this->assertSame( 33.33, Metrics::ctr( 1, 3 ) );
 		$this->assertSame( 100.0, Metrics::ctr( 7, 7 ) );
-		$this->assertSame( 2.5, ywa_ctr( 5, 200 ) );
+		$this->assertSame( 2.5, yoursiteads_ctr( 5, 200 ) );
 		$this->assertSame( 50.0, Metrics::change( 150, 100 ) );
 		$this->assertSame( -25.0, Metrics::change( 75, 100 ) );
 		$this->assertNull( Metrics::change( 10, 0 ) );
@@ -42,42 +42,42 @@ class AnalyticsTest extends TestCase {
 		$tokens = array();
 		for ( $i = 0; $i < 5; $i++ ) {
 			$tokens[] = Token::create( $ad['id'], $p['id'] );
-			ywa()->tracker->record( Tracker::TYPE_IMPRESSION, end( $tokens ), $i < 3 ? 'desktop' : 'mobile' );
+			yoursiteads()->tracker->record( Tracker::TYPE_IMPRESSION, end( $tokens ), $i < 3 ? 'desktop' : 'mobile' );
 		}
-		ywa()->tracker->record( Tracker::TYPE_CLICK, $tokens[0], 'desktop' );
-		ywa()->tracker->record( Tracker::TYPE_CLICK, Token::create( $ad['id'], $p['id'] ), 'desktop' ); // invalid (no impression).
+		yoursiteads()->tracker->record( Tracker::TYPE_CLICK, $tokens[0], 'desktop' );
+		yoursiteads()->tracker->record( Tracker::TYPE_CLICK, Token::create( $ad['id'], $p['id'] ), 'desktop' ); // invalid (no impression).
 
-		$this->assertSame( 7, ywa()->aggregator->pending() );
-		$this->assertSame( 7, ywa()->aggregator->run() );
-		$this->assertSame( 0, ywa()->aggregator->run(), 'Nothing is counted twice.' );
+		$this->assertSame( 7, yoursiteads()->aggregator->pending() );
+		$this->assertSame( 7, yoursiteads()->aggregator->run() );
+		$this->assertSame( 0, yoursiteads()->aggregator->run(), 'Nothing is counted twice.' );
 
-		$totals = ywa()->stats->totals( Clock::today(), Clock::today(), array( 'ad_ids' => array( $ad['id'] ) ) );
+		$totals = yoursiteads()->stats->totals( Clock::today(), Clock::today(), array( 'ad_ids' => array( $ad['id'] ) ) );
 		$this->assertSame( 5, $totals['impressions'] );
 		$this->assertSame( 1, $totals['unique_impressions'], 'Same visitor all day: one unique impression.' );
 		$this->assertSame( 1, $totals['clicks'], 'Invalid clicks are excluded.' );
 		$this->assertSame( 20.0, $totals['ctr'] );
 
-		$ad_row = ywa()->ads->find( $ad['id'] );
+		$ad_row = yoursiteads()->ads->find( $ad['id'] );
 		$this->assertSame( 5, $ad_row['total_impressions'] );
 		$this->assertSame( 1, $ad_row['total_clicks'] );
 
-		$devices = array_column( ywa()->stats->by_device( Clock::today(), Clock::today() ), null, 'device' );
+		$devices = array_column( yoursiteads()->stats->by_device( Clock::today(), Clock::today() ), null, 'device' );
 		$this->assertSame( 3, $devices['desktop']['impressions'] );
 		$this->assertSame( 2, $devices['mobile']['impressions'] );
 
 		// New events after aggregation are added on top.
-		ywa()->tracker->record( Tracker::TYPE_IMPRESSION, Token::create( $ad['id'], $p['id'] ), 'tablet' );
-		$this->assertSame( 1, ywa()->aggregator->run() );
-		$this->assertSame( 6, ywa()->stats->totals( Clock::today(), Clock::today() )['impressions'] );
+		yoursiteads()->tracker->record( Tracker::TYPE_IMPRESSION, Token::create( $ad['id'], $p['id'] ), 'tablet' );
+		$this->assertSame( 1, yoursiteads()->aggregator->run() );
+		$this->assertSame( 6, yoursiteads()->stats->totals( Clock::today(), Clock::today() )['impressions'] );
 	}
 
 	public function test_aggregation_lock_prevents_concurrent_runs(): void {
-		add_option( 'ywa_aggregation_lock', time() );
+		add_option( 'yoursiteads_aggregation_lock', time() );
 		$ad = $this->ad();
-		ywa()->tracker->record( Tracker::TYPE_IMPRESSION, Token::create( $ad['id'], 0 ), 'desktop' );
-		$this->assertSame( 0, ywa()->aggregator->run() );
-		update_option( 'ywa_aggregation_lock', time() - 3600 );
-		$this->assertSame( 1, ywa()->aggregator->run(), 'Stale locks expire.' );
+		yoursiteads()->tracker->record( Tracker::TYPE_IMPRESSION, Token::create( $ad['id'], 0 ), 'desktop' );
+		$this->assertSame( 0, yoursiteads()->aggregator->run() );
+		update_option( 'yoursiteads_aggregation_lock', time() - 3600 );
+		$this->assertSame( 1, yoursiteads()->aggregator->run(), 'Stale locks expire.' );
 	}
 
 	public function test_timeseries_zero_fill_and_intervals(): void {
@@ -85,21 +85,21 @@ class AnalyticsTest extends TestCase {
 		$this->stats( $ad['id'], 0, 100, 2, '2030-03-02' ); // Saturday.
 		$this->stats( $ad['id'], 0, 50, 1, '2030-03-04' );  // Monday.
 
-		$daily = ywa()->stats->timeseries( '2030-03-01', '2030-03-05' );
+		$daily = yoursiteads()->stats->timeseries( '2030-03-01', '2030-03-05' );
 		$this->assertCount( 5, $daily );
 		$this->assertSame( array( 0, 100, 0, 50, 0 ), array_column( $daily, 'impressions' ) );
 		$this->assertSame( 2.0, $daily[1]['ctr'] );
 
-		$weekly = ywa()->stats->timeseries( '2030-03-01', '2030-03-05', array(), 'week' );
+		$weekly = yoursiteads()->stats->timeseries( '2030-03-01', '2030-03-05', array(), 'week' );
 		$this->assertSame( array( '2030-02-25', '2030-03-04' ), array_column( $weekly, 'period' ) );
 		$this->assertSame( array( 100, 50 ), array_column( $weekly, 'impressions' ) );
 
-		$monthly = ywa()->stats->timeseries( '2030-02-27', '2030-03-05', array(), 'month' );
+		$monthly = yoursiteads()->stats->timeseries( '2030-02-27', '2030-03-05', array(), 'month' );
 		$this->assertSame( array( '2030-02', '2030-03' ), array_column( $monthly, 'period' ) );
 	}
 
 	public function test_breakdowns_and_filters(): void {
-		$campaign = ywa()->campaign_service->create( array( 'name' => 'C' ) );
+		$campaign = yoursiteads()->campaign_service->create( array( 'name' => 'C' ) );
 		$a        = $this->ad(
 			array(
 				'title'       => 'A',
@@ -111,17 +111,17 @@ class AnalyticsTest extends TestCase {
 		$this->stats( $a['id'], $p['id'], 1000, 30 );
 		$this->stats( $b['id'], $p['id'], 1000, 5, null, 3 );
 
-		$by_ad = ywa()->stats->by_ad( Clock::today(), Clock::today() );
+		$by_ad = yoursiteads()->stats->by_ad( Clock::today(), Clock::today() );
 		$this->assertSame( array( 'A', 'B' ), array_column( $by_ad, 'title' ) );
 		$this->assertSame( 3.0, $by_ad[0]['ctr'] );
 
-		$by_campaign = ywa()->stats->by_group( 'campaign', Clock::today(), Clock::today() );
+		$by_campaign = yoursiteads()->stats->by_group( 'campaign', Clock::today(), Clock::today() );
 		$this->assertContains( 'C', array_column( $by_campaign, 'name' ) );
 		$this->assertSame( 1000, array_column( $by_campaign, 'impressions', 'name' )['C'] );
 
-		$this->assertSame( 1000, ywa()->stats->totals( Clock::today(), Clock::today(), array( 'campaign_id' => $campaign['id'] ) )['impressions'] );
-		$this->assertSame( 1000, ywa()->stats->totals( Clock::today(), Clock::today(), array( 'device' => 'mobile' ) )['impressions'] );
-		$this->assertSame( 'Sidebar', ywa()->stats->by_placement( Clock::today(), Clock::today() )[0]['name'] );
+		$this->assertSame( 1000, yoursiteads()->stats->totals( Clock::today(), Clock::today(), array( 'campaign_id' => $campaign['id'] ) )['impressions'] );
+		$this->assertSame( 1000, yoursiteads()->stats->totals( Clock::today(), Clock::today(), array( 'device' => 'mobile' ) )['impressions'] );
+		$this->assertSame( 'Sidebar', yoursiteads()->stats->by_placement( Clock::today(), Clock::today() )[0]['name'] );
 
 		$rank = StatsQuery::rank( $by_ad, 100, 1 );
 		$this->assertSame( $a['id'], $rank['top'][0]['ad_id'] );
@@ -161,18 +161,18 @@ class AnalyticsTest extends TestCase {
 		);
 		$ad = $this->ad();
 		Clock::freeze( Clock::date_offset( -10 ) . ' 12:00:00' );
-		ywa()->tracker->record( Tracker::TYPE_IMPRESSION, Token::create( $ad['id'], 0 ), 'desktop' );
-		ywa()->tracker->record( Tracker::TYPE_IMPRESSION, Token::create( $ad['id'], 0 ), 'desktop' );
+		yoursiteads()->tracker->record( Tracker::TYPE_IMPRESSION, Token::create( $ad['id'], 0 ), 'desktop' );
+		yoursiteads()->tracker->record( Tracker::TYPE_IMPRESSION, Token::create( $ad['id'], 0 ), 'desktop' );
 		Clock::freeze( null );
 
-		$this->assertSame( 0, ywa()->retention->run()['events'], 'Unaggregated events are never deleted.' );
-		ywa()->aggregator->run();
-		$this->assertSame( 2, ywa()->retention->run()['events'] );
+		$this->assertSame( 0, yoursiteads()->retention->run()['events'], 'Unaggregated events are never deleted.' );
+		yoursiteads()->aggregator->run();
+		$this->assertSame( 2, yoursiteads()->retention->run()['events'] );
 		$this->assertSame( 0, $this->event_count() );
-		$this->assertSame( 2, ywa()->stats->totals( Clock::date_offset( -30 ), Clock::today() )['impressions'], 'Daily stats survive raw pruning.' );
+		$this->assertSame( 2, yoursiteads()->stats->totals( Clock::date_offset( -30 ), Clock::today() )['impressions'], 'Daily stats survive raw pruning.' );
 
 		$this->stats( $ad['id'], 0, 9, 0, Clock::date_offset( -40 ) );
-		$this->assertSame( 1, ywa()->retention->run()['stats'] );
+		$this->assertSame( 1, yoursiteads()->retention->run()['stats'] );
 		$this->assertSame( '0', $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM ' . Tables::stats_daily() . ' WHERE stat_date < %s', Clock::date_offset( -30 ) ) ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 	}
 }

@@ -1,6 +1,6 @@
 # Compatibility
 
-YourWordpressAd is built to work on any standard WordPress site. This page lists what was tested and what to know for unusual setups.
+YourSiteAds is built to work on any standard WordPress site. This page lists what was tested and what to know for unusual setups.
 
 ## Tested
 
@@ -22,15 +22,15 @@ YourWordpressAd is built to work on any standard WordPress site. This page lists
 
 ## Themes
 
-- **Header placements** need a theme that calls `wp_body_open()`. All default themes since 2019 do. For older themes, use a *Manual* placement with `ywa_placement()` in `header.php`.
-- **Sidebar placements** use classic widget areas. Block themes have none, so use the YourWordpressAd block in a template part instead.
+- **Header placements** need a theme that calls `wp_body_open()`. All default themes since 2019 do. For older themes, use a *Manual* placement with `yoursiteads_placement()` in `header.php`.
+- **Sidebar placements** use classic widget areas. Block themes have none, so use the YourSiteAds block in a template part instead.
 - **Content placements** use `the_content` on the main query only, so they never appear in excerpts, feeds, widgets or nested queries.
 
 ## Caching and performance plugins
 
 - No exclusions are needed for page caches (WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, Cloudflare, Varnish) in the default client-side mode.
-- If a plugin delays JavaScript until user interaction, exclude `yourwordpressad/assets/js/front.js`, otherwise ads appear only after the first scroll or tap.
-- Never cache `/wp-json/ywa/v1/*` or `admin-ajax.php`. Both send `no-store` headers.
+- If a plugin delays JavaScript until user interaction, exclude `yoursiteads/assets/js/front.js`, otherwise ads appear only after the first scroll or tap.
+- Never cache `/wp-json/yoursiteads/v1/*` or `admin-ajax.php`. Both send `no-store` headers.
 
 ## Security plugins
 

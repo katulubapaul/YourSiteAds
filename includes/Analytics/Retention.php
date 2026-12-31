@@ -2,14 +2,14 @@
 /**
  * Data retention.
  *
- * @package YourWordpressAd
+ * @package YourSiteAds
  */
 
-namespace YourWordpressAd\Analytics;
+namespace YourSiteAds\Analytics;
 
-use YourWordpressAd\Core\Clock;
-use YourWordpressAd\Database\Tables;
-use YourWordpressAd\Settings\Settings;
+use YourSiteAds\Core\Clock;
+use YourSiteAds\Database\Tables;
+use YourSiteAds\Settings\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -56,7 +56,7 @@ class Retention {
 		$pruned['share_links'] = (int) $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE expires_at IS NOT NULL AND expires_at < %s', $share, gmdate( 'Y-m-d H:i:s', Clock::local_ts() - 30 * DAY_IN_SECONDS ) ) );
 		// phpcs:enable
 
-		do_action( 'ywa_retention_completed', $pruned );
+		do_action( 'yoursiteads_retention_completed', $pruned );
 		return $pruned;
 	}
 }
