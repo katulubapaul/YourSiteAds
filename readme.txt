@@ -4,7 +4,7 @@ Tags: ads, advertising, banner, ad manager, ad rotation
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,10 +86,16 @@ YourSiteAds is © 2026 Katuluba Paul and licensed under the GPLv2 or later.
 
 == Changelog ==
 
+= 1.0.1 =
+* Links in the plugin header, Documentation page and docs now point to the new repository address, github.com/katulubapaul/YourSiteAds.
+
 = 1.0.0 =
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Updates links to the new repository address. No functional changes.
 
 = 1.0.0 =
 First release.
