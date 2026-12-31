@@ -12,6 +12,8 @@
 
 namespace YourSiteAds\Core;
 
+use YourSiteAds\Database\Db;
+
 use YourSiteAds\Database\Tables;
 
 defined( 'ABSPATH' ) || exit;
@@ -80,11 +82,10 @@ class Privacy {
 	 * @return array<int,array<string,mixed>>
 	 */
 	private function rows( string $email ): array {
-		global $wpdb;
 		if ( ! is_email( $email ) ) {
 			return array();
 		}
-		return (array) $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE email = %s', Tables::advertisers(), $email ), ARRAY_A );
+		return (array) Db::results( 'SELECT * FROM %i WHERE email = %s', array( Tables::advertisers(), $email ) );
 	}
 
 	/**
@@ -134,10 +135,9 @@ class Privacy {
 	 * @return array{items_removed: bool, items_retained: bool, messages: string[], done: bool}
 	 */
 	public function erase( $email, $page = 1 ): array {
-		global $wpdb;
 		$removed = false;
 		foreach ( $this->rows( (string) $email ) as $row ) {
-			$wpdb->update(
+			Db::update(
 				Tables::advertisers(),
 				array(
 					'contact_name' => '',

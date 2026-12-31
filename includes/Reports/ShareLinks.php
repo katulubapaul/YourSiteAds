@@ -11,6 +11,8 @@
 
 namespace YourSiteAds\Reports;
 
+use YourSiteAds\Database\Db;
+
 use WP_Error;
 use YourSiteAds\Core\Clock;
 use YourSiteAds\Database\Tables;
@@ -55,7 +57,6 @@ class ShareLinks {
 	 * @return array<string,mixed>|WP_Error Row plus `token` and `url`.
 	 */
 	public function create( array $input ) {
-		global $wpdb;
 		$scope = (string) ( $input['scope'] ?? 'ad' );
 		if ( ! in_array( $scope, ReportBuilder::SCOPES, true ) ) {
 			return new WP_Error( 'yoursiteads_invalid_scope', __( 'Invalid report scope.', 'yoursiteads' ), array( 'status' => 400 ) );
@@ -87,11 +88,11 @@ class ShareLinks {
 			'created_at' => Clock::now(),
 			'expires_at' => $expires_days > 0 ? gmdate( 'Y-m-d H:i:s', Clock::local_ts() + $expires_days * DAY_IN_SECONDS ) : null,
 		);
-		$ok    = $wpdb->insert( Tables::share_links(), $row );
+		$ok    = Db::insert( Tables::share_links(), $row );
 		if ( ! $ok ) {
 			return new WP_Error( 'yoursiteads_db_error', __( 'The share link could not be created.', 'yoursiteads' ), array( 'status' => 500 ) );
 		}
-		$link          = $this->find( (int) $wpdb->insert_id );
+		$link          = $this->find( $ok );
 		$link['token'] = $token;
 		$link['url']   = self::url( $token );
 		return $link;
@@ -104,9 +105,8 @@ class ShareLinks {
 	 * @return array<string,mixed>|null
 	 */
 	public function find( int $id ): ?array {
-		global $wpdb;
 		$table = Tables::share_links();
-		$row   = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $table, $id ), ARRAY_A );
+		$row   = Db::row( 'SELECT * FROM %i WHERE id = %d', array( $table, $id ) );
 		return $row ? $this->format( $row ) : null;
 	}
 
@@ -118,12 +118,11 @@ class ShareLinks {
 	 * @return array<int,array<string,mixed>>
 	 */
 	public function all( ?string $scope = null, ?int $scope_id = null ): array {
-		global $wpdb;
 		$table = Tables::share_links();
 		if ( $scope && $scope_id ) {
-			$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE scope = %s AND scope_id = %d ORDER BY id DESC LIMIT 200', $table, $scope, $scope_id ), ARRAY_A );
+			$rows = Db::results( 'SELECT * FROM %i WHERE scope = %s AND scope_id = %d ORDER BY id DESC LIMIT 200', array( $table, $scope, $scope_id ) );
 		} else {
-			$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i ORDER BY id DESC LIMIT 200', $table ), ARRAY_A );
+			$rows = Db::results( 'SELECT * FROM %i ORDER BY id DESC LIMIT 200', array( $table ) );
 		}
 		return array_map( array( $this, 'format' ), (array) $rows );
 	}
@@ -134,8 +133,7 @@ class ShareLinks {
 	 * @param int $id ID.
 	 */
 	public function revoke( int $id ): bool {
-		global $wpdb;
-		return (bool) $wpdb->update( Tables::share_links(), array( 'revoked_at' => Clock::now() ), array( 'id' => $id ), array( '%s' ), array( '%d' ) );
+		return (bool) Db::update( Tables::share_links(), array( 'revoked_at' => Clock::now() ), array( 'id' => $id ), array( '%s' ), array( '%d' ) );
 	}
 
 	/**
@@ -144,8 +142,7 @@ class ShareLinks {
 	 * @param int $id ID.
 	 */
 	public function delete( int $id ): bool {
-		global $wpdb;
-		return (bool) $wpdb->delete( Tables::share_links(), array( 'id' => $id ), array( '%d' ) );
+		return (bool) Db::delete( Tables::share_links(), array( 'id' => $id ), array( '%d' ) );
 	}
 
 	/**
@@ -155,13 +152,12 @@ class ShareLinks {
 	 * @return array<string,mixed>|WP_Error
 	 */
 	public function resolve( string $token ) {
-		global $wpdb;
 		if ( ! preg_match( '/^[A-Za-z0-9_-]{40,64}$/', $token ) ) {
 			return new WP_Error( 'yoursiteads_invalid_link', __( 'This report link is invalid.', 'yoursiteads' ), array( 'status' => 404 ) );
 		}
 		$hash  = self::hash( $token );
 		$table = Tables::share_links();
-		$row   = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE token_hash = %s', $table, $hash ), ARRAY_A );
+		$row   = Db::row( 'SELECT * FROM %i WHERE token_hash = %s', array( $table, $hash ) );
 		if ( ! $row || ! hash_equals( (string) $row['token_hash'], $hash ) ) {
 			return new WP_Error( 'yoursiteads_invalid_link', __( 'This report link is invalid.', 'yoursiteads' ), array( 'status' => 404 ) );
 		}
@@ -178,9 +174,8 @@ class ShareLinks {
 	 * @param int $id ID.
 	 */
 	public function touch( int $id ): void {
-		global $wpdb;
 		$table = Tables::share_links();
-		$wpdb->query( $wpdb->prepare( 'UPDATE %i SET views = views + 1, last_viewed_at = %s WHERE id = %d', $table, Clock::now(), $id ) );
+		Db::execute( 'UPDATE %i SET views = views + 1, last_viewed_at = %s WHERE id = %d', array( $table, Clock::now(), $id ) );
 	}
 
 	/**

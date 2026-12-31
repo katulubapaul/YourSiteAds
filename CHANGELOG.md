@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-31
+
+### Changed
+- All queries on the plugin's own tables go through one class, `YourSiteAds\Database\Db`. It always uses `$wpdb->prepare()` placeholders (`%i` for table and column names, `%s`/`%d` for values), so no query is built by joining strings with data.
+- Read queries are cached in the object cache (group `yoursiteads`) and invalidated on every write, the same "last changed" pattern WordPress core uses. Raw tracking events, rate limits and duplicate checks are never cached.
+- Uninstall uses the same gateway to remove the plugin's tables.
+- The local coding-standards check now flags direct database calls anywhere outside the gateway.
+
+### Fixed
+- WordPress.org Plugin Check: 155 warnings reduced to 0.
+
 ## [1.0.1] - 2026-12-31
 
 ### Changed
@@ -49,6 +60,7 @@ First public release.
 - Optimization engine with statistically tested recommendations, apply/revert, audit history and optional daily automatic optimization.
 - REST API (`yoursiteads/v1`), hooks and filters, documentation, PHPUnit integration test suite.
 
-[Unreleased]: https://github.com/katulubapaul/YourSiteAds/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/katulubapaul/YourSiteAds/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/katulubapaul/YourSiteAds/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/katulubapaul/YourSiteAds/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/katulubapaul/YourSiteAds/releases/tag/v1.0.0

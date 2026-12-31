@@ -7,6 +7,8 @@
 
 namespace YourSiteAds\Placements;
 
+use YourSiteAds\Database\Db;
+
 use YourSiteAds\Database\Repository;
 use YourSiteAds\Database\Tables;
 
@@ -82,8 +84,7 @@ class PlacementRepository extends Repository {
 	 * @return array<string,mixed>|null
 	 */
 	public function find_by_slug( string $slug ): ?array {
-		global $wpdb;
-		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE slug = %s', $this->table(), $slug ), ARRAY_A );
+		$row = Db::row( 'SELECT * FROM %i WHERE slug = %s', array( $this->table(), $slug ) );
 		return $row ? $this->hydrate( $row ) : null;
 	}
 
@@ -127,9 +128,8 @@ class PlacementRepository extends Repository {
 	 * @return array<int,int|null> ad_id => weight override.
 	 */
 	public function pool( int $placement_id ): array {
-		global $wpdb;
 		$table = Tables::placement_ads();
-		$rows  = $wpdb->get_results( $wpdb->prepare( 'SELECT ad_id, weight_override FROM %i WHERE placement_id = %d ORDER BY ad_id', $table, $placement_id ), ARRAY_A );
+		$rows  = Db::results( 'SELECT ad_id, weight_override FROM %i WHERE placement_id = %d ORDER BY ad_id', array( $table, $placement_id ) );
 		$out   = array();
 		foreach ( (array) $rows as $row ) {
 			$out[ (int) $row['ad_id'] ] = null === $row['weight_override'] ? null : (int) $row['weight_override'];
@@ -143,9 +143,8 @@ class PlacementRepository extends Repository {
 	 * @return array<int,array<int,int|null>> placement_id => (ad_id => override).
 	 */
 	public function all_pools(): array {
-		global $wpdb;
 		$table = Tables::placement_ads();
-		$rows  = $wpdb->get_results( $wpdb->prepare( 'SELECT placement_id, ad_id, weight_override FROM %i', $table ), ARRAY_A );
+		$rows  = Db::results( 'SELECT placement_id, ad_id, weight_override FROM %i', array( $table ) );
 		$out   = array();
 		foreach ( (array) $rows as $row ) {
 			$out[ (int) $row['placement_id'] ][ (int) $row['ad_id'] ] = null === $row['weight_override'] ? null : (int) $row['weight_override'];
@@ -160,15 +159,14 @@ class PlacementRepository extends Repository {
 	 * @param array<int,int|null> $pool         ad_id => override (null for none).
 	 */
 	public function set_pool( int $placement_id, array $pool ): void {
-		global $wpdb;
 		$table = Tables::placement_ads();
-		$wpdb->delete( $table, array( 'placement_id' => $placement_id ), array( '%d' ) );
+		Db::delete( $table, array( 'placement_id' => $placement_id ), array( '%d' ) );
 		foreach ( $pool as $ad_id => $override ) {
 			$ad_id = (int) $ad_id;
 			if ( $ad_id <= 0 ) {
 				continue;
 			}
-			$wpdb->insert(
+			Db::insert(
 				$table,
 				array(
 					'placement_id'    => $placement_id,
@@ -188,8 +186,7 @@ class PlacementRepository extends Repository {
 	 * @param int|null $override     Weight override or null.
 	 */
 	public function set_override( int $placement_id, int $ad_id, ?int $override ): void {
-		global $wpdb;
-		$wpdb->update(
+		Db::update(
 			Tables::placement_ads(),
 			array( 'weight_override' => $override ),
 			array(
@@ -208,9 +205,8 @@ class PlacementRepository extends Repository {
 	 * @return int[]
 	 */
 	public function placements_for_ad( int $ad_id ): array {
-		global $wpdb;
 		$table = Tables::placement_ads();
-		return array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( 'SELECT placement_id FROM %i WHERE ad_id = %d ORDER BY placement_id', $table, $ad_id ) ) );
+		return array_map( 'intval', (array) Db::col( 'SELECT placement_id FROM %i WHERE ad_id = %d ORDER BY placement_id', array( $table, $ad_id ) ) );
 	}
 
 	/**
@@ -220,14 +216,13 @@ class PlacementRepository extends Repository {
 	 * @param int[] $placement_ids Placement IDs.
 	 */
 	public function set_placements_for_ad( int $ad_id, array $placement_ids ): void {
-		global $wpdb;
 		$table    = Tables::placement_ads();
 		$current  = $this->placements_for_ad( $ad_id );
 		$wanted   = array_values( array_unique( array_filter( array_map( 'intval', $placement_ids ) ) ) );
 		$existing = $wanted ? array_keys( $this->find_many( $wanted ) ) : array();
 
 		foreach ( array_diff( $current, $wanted ) as $pid ) {
-			$wpdb->delete(
+			Db::delete(
 				$table,
 				array(
 					'placement_id' => $pid,
@@ -237,7 +232,7 @@ class PlacementRepository extends Repository {
 			);
 		}
 		foreach ( array_diff( $existing, $current ) as $pid ) {
-			$wpdb->insert(
+			Db::insert(
 				$table,
 				array(
 					'placement_id' => $pid,
@@ -254,8 +249,7 @@ class PlacementRepository extends Repository {
 	 * @param int $ad_id Ad ID.
 	 */
 	public function remove_ad( int $ad_id ): void {
-		global $wpdb;
-		$wpdb->delete( Tables::placement_ads(), array( 'ad_id' => $ad_id ), array( '%d' ) );
+		Db::delete( Tables::placement_ads(), array( 'ad_id' => $ad_id ), array( '%d' ) );
 	}
 
 	/**
@@ -264,8 +258,7 @@ class PlacementRepository extends Repository {
 	 * @param int $id Placement ID.
 	 */
 	public function delete( int $id ): bool {
-		global $wpdb;
-		$wpdb->delete( Tables::placement_ads(), array( 'placement_id' => $id ), array( '%d' ) );
+		Db::delete( Tables::placement_ads(), array( 'placement_id' => $id ), array( '%d' ) );
 		return parent::delete( $id );
 	}
 
@@ -275,9 +268,8 @@ class PlacementRepository extends Repository {
 	 * @return array<int,int>
 	 */
 	public function pool_counts(): array {
-		global $wpdb;
 		$table = Tables::placement_ads();
-		$rows  = $wpdb->get_results( $wpdb->prepare( 'SELECT placement_id, COUNT(*) AS n FROM %i GROUP BY placement_id', $table ), ARRAY_A );
+		$rows  = Db::results( 'SELECT placement_id, COUNT(*) AS n FROM %i GROUP BY placement_id', array( $table ) );
 		$out   = array();
 		foreach ( (array) $rows as $row ) {
 			$out[ (int) $row['placement_id'] ] = (int) $row['n'];

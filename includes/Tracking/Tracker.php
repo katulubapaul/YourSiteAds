@@ -7,6 +7,8 @@
 
 namespace YourSiteAds\Tracking;
 
+use YourSiteAds\Database\Db;
+
 use YourSiteAds\Ads\AdRepository;
 use YourSiteAds\Core\Capabilities;
 use YourSiteAds\Core\Clock;
@@ -191,7 +193,6 @@ class Tracker {
 	 * @param string $visitor Visitor hash.
 	 */
 	private function rate_limited( int $type, string $visitor ): bool {
-		global $wpdb;
 		$table = Tables::events();
 		if ( self::TYPE_CLICK === $type ) {
 			$limit  = $this->settings->int( 'click_rate_limit' );
@@ -203,7 +204,7 @@ class Tracker {
 			$types  = array( self::TYPE_IMPRESSION );
 		}
 		$since = gmdate( 'Y-m-d H:i:s', Clock::local_ts() - $window );
-		$count = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE visitor_hash = %s AND created_at >= %s AND type IN (' . implode( ',', array_fill( 0, count( $types ), '%d' ) ) . ')', array_merge( array( $table, $visitor, $since ), $types ) ) );
+		$count = (int) Db::value( 'SELECT COUNT(*) FROM %i WHERE visitor_hash = %s AND created_at >= %s AND type IN (' . implode( ',', array_fill( 0, count( $types ), '%d' ) ) . ')', array_merge( array( $table, $visitor, $since ), $types ), false );
 		return $count >= $limit;
 	}
 
@@ -216,10 +217,9 @@ class Tracker {
 	 * @param int    $window       Seconds.
 	 */
 	private function recent_impression( string $visitor, int $ad_id, int $placement_id, int $window ): bool {
-		global $wpdb;
 		$table = Tables::events();
 		$since = gmdate( 'Y-m-d H:i:s', Clock::local_ts() - $window );
-		return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT 1 FROM %i WHERE visitor_hash = %s AND ad_id = %d AND created_at >= %s AND placement_id = %d AND type = 1 LIMIT 1', $table, $visitor, $ad_id, $since, $placement_id ) );
+		return (bool) Db::value( 'SELECT 1 FROM %i WHERE visitor_hash = %s AND ad_id = %d AND created_at >= %s AND placement_id = %d AND type = 1 LIMIT 1', array( $table, $visitor, $ad_id, $since, $placement_id ), false );
 	}
 
 	/**
@@ -229,9 +229,8 @@ class Tracker {
 	 * @param int    $ad_id   Ad.
 	 */
 	private function seen_today( string $visitor, int $ad_id ): bool {
-		global $wpdb;
 		$table = Tables::events();
-		return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT 1 FROM %i WHERE visitor_hash = %s AND ad_id = %d AND created_at >= %s AND type = 1 LIMIT 1', $table, $visitor, $ad_id, Clock::today() . ' 00:00:00' ) );
+		return (bool) Db::value( 'SELECT 1 FROM %i WHERE visitor_hash = %s AND ad_id = %d AND created_at >= %s AND type = 1 LIMIT 1', array( $table, $visitor, $ad_id, Clock::today() . ' 00:00:00' ), false );
 	}
 
 	/**
@@ -241,9 +240,8 @@ class Tracker {
 	 * @param string $visitor  Visitor.
 	 */
 	private function impression_exists( string $token_id, string $visitor ): bool {
-		global $wpdb;
 		$table = Tables::events();
-		return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT 1 FROM %i WHERE dedupe_key = %s LIMIT 1', $table, self::dedupe_key( self::TYPE_IMPRESSION, $token_id, $visitor ) ) );
+		return (bool) Db::value( 'SELECT 1 FROM %i WHERE dedupe_key = %s LIMIT 1', array( $table, self::dedupe_key( self::TYPE_IMPRESSION, $token_id, $visitor ) ), false );
 	}
 
 	/**
@@ -252,21 +250,12 @@ class Tracker {
 	 * @param array<string,mixed> $row Row.
 	 */
 	private function insert( array $row ): bool {
-		global $wpdb;
-		$table = Tables::events();
-		$sql   = $wpdb->prepare(
+		// Raw events are never read through the cache, so inserting one does not invalidate it.
+		$inserted = Db::execute(
 			'INSERT IGNORE INTO %i (type, ad_id, placement_id, campaign_id, device, visitor_hash, dedupe_key, is_unique, created_at) VALUES (%d, %d, %d, %d, %d, %s, %s, %d, %s)',
-			$table,
-			$row['type'],
-			$row['ad_id'],
-			$row['placement_id'],
-			$row['campaign_id'],
-			$row['device'],
-			$row['visitor_hash'],
-			$row['dedupe_key'],
-			$row['is_unique'],
-			$row['created_at']
+			array( Tables::events(), $row['type'], $row['ad_id'], $row['placement_id'], $row['campaign_id'], $row['device'], $row['visitor_hash'], $row['dedupe_key'], $row['is_unique'], $row['created_at'] ),
+			false
 		);
-		return 1 === (int) $wpdb->query( $sql ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+		return 1 === $inserted;
 	}
 }

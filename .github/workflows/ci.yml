@@ -66,8 +66,23 @@ jobs:
       - run: npm ci
       - run: npm run lint:js
 
+  plugin-check:
+    # The same checks WordPress.org reviewers run, against the packaged plugin.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: bash bin/build-zip.sh && cd dist && unzip -q *.zip
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: dist/yoursiteads
+
   package:
-    needs: test
+    needs: [ test, plugin-check ]
     runs-on: ubuntu-latest
     permissions:
       contents: write   # needed to attach the ZIP to the GitHub release

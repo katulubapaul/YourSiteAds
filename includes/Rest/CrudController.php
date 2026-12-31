@@ -7,6 +7,8 @@
 
 namespace YourSiteAds\Rest;
 
+use YourSiteAds\Database\Db;
+
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -92,34 +94,27 @@ class CrudController extends BaseController {
 	 * @return array<int,array<string,mixed>>
 	 */
 	private function enrich( array $items ): array {
-		global $wpdb;
 		if ( ! $items ) {
 			return $items;
 		}
 		$ids  = array_map( static fn ( $i ) => (int) $i['id'], $items );
-		$in   = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+		$in   = Db::in( $ids );
 		$col  = $this->group_col; // Fixed per controller: campaign_id or advertiser_id.
-		$rows = $wpdb->get_results(
-			$wpdb->prepare( // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- replacements are passed as one array.
-				"SELECT %i AS gid, COUNT(*) AS ads, SUM(status = 'active') AS active_ads, SUM(total_impressions) AS impressions, SUM(total_clicks) AS clicks FROM %i WHERE %i IN ({$in}) GROUP BY %i", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $in only contains %d placeholders.
-				array_merge( array( $col, Tables::ads(), $col ), $ids, array( $col ) )
-			),
-			ARRAY_A
+		$rows = Db::results(
+			"SELECT %i AS gid, COUNT(*) AS ads, SUM(status = 'active') AS active_ads, SUM(total_impressions) AS impressions, SUM(total_clicks) AS clicks FROM %i WHERE %i IN (" . $in . ') GROUP BY %i',
+			array_merge( array( $col, Tables::ads(), $col ), $ids, array( $col ) )
 		);
 		$map  = array();
-		foreach ( (array) $rows as $r ) {
+		foreach ( $rows as $r ) {
 			$map[ (int) $r['gid'] ] = $r;
 		}
 		$campaign_counts = array();
 		if ( 'advertiser_id' === $col ) {
-			$camps = $wpdb->get_results(
-				$wpdb->prepare(
-					"SELECT advertiser_id AS gid, COUNT(*) AS n FROM %i WHERE advertiser_id IN ({$in}) GROUP BY advertiser_id", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $in only contains %d placeholders.
-					array_merge( array( Tables::campaigns() ), $ids )
-				),
-				ARRAY_A
+			$camps = Db::results(
+				'SELECT advertiser_id AS gid, COUNT(*) AS n FROM %i WHERE advertiser_id IN (' . $in . ') GROUP BY advertiser_id',
+				array_merge( array( Tables::campaigns() ), $ids )
 			);
-			foreach ( (array) $camps as $r ) {
+			foreach ( $camps as $r ) {
 				$campaign_counts[ (int) $r['gid'] ] = (int) $r['n'];
 			}
 		}

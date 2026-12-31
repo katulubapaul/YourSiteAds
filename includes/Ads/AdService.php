@@ -7,6 +7,8 @@
 
 namespace YourSiteAds\Ads;
 
+use YourSiteAds\Database\Db;
+
 use WP_Error;
 use YourSiteAds\Campaigns\CampaignRepository;
 use YourSiteAds\Advertisers\AdvertiserRepository;
@@ -187,16 +189,15 @@ class AdService {
 	 * @param int $id Ad ID.
 	 */
 	public function delete( int $id ): bool {
-		global $wpdb;
 		$ad = $this->ads->find( $id );
 		if ( ! $ad ) {
 			return false;
 		}
 		$this->placements->remove_ad( $id );
-		$wpdb->delete( Tables::events(), array( 'ad_id' => $id ), array( '%d' ) );
-		$wpdb->delete( Tables::stats_daily(), array( 'ad_id' => $id ), array( '%d' ) );
-		$wpdb->delete( Tables::opt_log(), array( 'ad_id' => $id ), array( '%d' ) );
-		$wpdb->delete(
+		Db::delete( Tables::events(), array( 'ad_id' => $id ), array( '%d' ) );
+		Db::delete( Tables::stats_daily(), array( 'ad_id' => $id ), array( '%d' ) );
+		Db::delete( Tables::opt_log(), array( 'ad_id' => $id ), array( '%d' ) );
+		Db::delete(
 			Tables::share_links(),
 			array(
 				'scope'    => 'ad',

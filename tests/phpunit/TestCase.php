@@ -9,6 +9,7 @@ namespace YourSiteAds\Tests;
 
 use WP_UnitTestCase;
 use YourSiteAds\Core\Clock;
+use YourSiteAds\Database\Db;
 use YourSiteAds\Database\Tables;
 use YourSiteAds\Settings\Settings;
 
@@ -120,8 +121,7 @@ abstract class TestCase extends WP_UnitTestCase {
 	 * @param int    $device       Device code.
 	 */
 	protected function stats( int $ad_id, int $placement_id, int $impressions, int $clicks, ?string $date = null, int $device = 1 ): void {
-		global $wpdb;
-		$wpdb->insert(
+		Db::insert(
 			Tables::stats_daily(),
 			array(
 				'stat_date'          => $date ?? Clock::today(),
@@ -133,7 +133,7 @@ abstract class TestCase extends WP_UnitTestCase {
 				'clicks'             => $clicks,
 			)
 		);
-		$wpdb->query( $wpdb->prepare( 'UPDATE ' . Tables::ads() . ' SET total_impressions = total_impressions + %d, total_clicks = total_clicks + %d WHERE id = %d', $impressions, $clicks, $ad_id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+		Db::execute( 'UPDATE %i SET total_impressions = total_impressions + %d, total_clicks = total_clicks + %d WHERE id = %d', array( Tables::ads(), $impressions, $clicks, $ad_id ) );
 		yoursiteads()->index->invalidate_counters();
 	}
 

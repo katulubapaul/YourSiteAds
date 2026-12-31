@@ -12,6 +12,8 @@
 
 namespace YourSiteAds\Delivery;
 
+use YourSiteAds\Database\Db;
+
 use YourSiteAds\Ads\AdRepository;
 use YourSiteAds\Campaigns\CampaignRepository;
 use YourSiteAds\Core\Clock;
@@ -129,7 +131,6 @@ class DeliveryIndex {
 	 * @return array<string,mixed>
 	 */
 	public function compute_counters(): array {
-		global $wpdb;
 		$stats = Tables::stats_daily();
 		$ads   = Tables::ads();
 		$today = Clock::today();
@@ -147,10 +148,7 @@ class DeliveryIndex {
 		);
 
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		$rows = $wpdb->get_results(
-			$wpdb->prepare( 'SELECT s.ad_id, s.placement_id, SUM(s.impressions) AS impr, a.campaign_id FROM %i s LEFT JOIN %i a ON a.id = s.ad_id WHERE s.stat_date = %s GROUP BY s.ad_id, s.placement_id, a.campaign_id', $stats, $ads, $today ),
-			ARRAY_A
-		);
+		$rows = Db::results( 'SELECT s.ad_id, s.placement_id, SUM(s.impressions) AS impr, a.campaign_id FROM %i s LEFT JOIN %i a ON a.id = s.ad_id WHERE s.stat_date = %s GROUP BY s.ad_id, s.placement_id, a.campaign_id', array( $stats, $ads, $today ) );
 		foreach ( (array) $rows as $r ) {
 			$ad_id = (int) $r['ad_id'];
 			$impr  = (int) $r['impr'];
@@ -163,7 +161,7 @@ class DeliveryIndex {
 			}
 		}
 
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT id, campaign_id, total_impressions FROM %i', $ads ), ARRAY_A );
+		$rows = Db::results( 'SELECT id, campaign_id, total_impressions FROM %i', array( $ads ) );
 		foreach ( (array) $rows as $r ) {
 			$out['ad_total'][ (int) $r['id'] ] = (int) $r['total_impressions'];
 			if ( (int) $r['campaign_id'] ) {
@@ -171,10 +169,7 @@ class DeliveryIndex {
 			}
 		}
 
-		$rows = $wpdb->get_results(
-			$wpdb->prepare( 'SELECT placement_id, ad_id, SUM(impressions) AS impr, SUM(clicks) AS clk FROM %i WHERE stat_date >= %s GROUP BY placement_id, ad_id', $stats, $from ),
-			ARRAY_A
-		);
+		$rows = Db::results( 'SELECT placement_id, ad_id, SUM(impressions) AS impr, SUM(clicks) AS clk FROM %i WHERE stat_date >= %s GROUP BY placement_id, ad_id', array( $stats, $from ) );
 		// phpcs:enable
 		$totals = array();
 		foreach ( (array) $rows as $r ) {

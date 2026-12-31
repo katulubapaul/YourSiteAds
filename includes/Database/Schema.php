@@ -31,10 +31,8 @@ final class Schema {
 	 * Drop all tables. Used by uninstall only.
 	 */
 	public static function drop(): void {
-		global $wpdb;
 		foreach ( Tables::all() as $table ) {
-			$name = Tables::name( $table );
-			$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $name ) );
+			Db::drop_table( Tables::name( $table ) );
 		}
 	}
 

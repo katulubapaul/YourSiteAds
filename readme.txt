@@ -4,7 +4,7 @@ Tags: ads, advertising, banner, ad manager, ad rotation
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,6 +86,10 @@ YourSiteAds is © 2026 Katuluba Paul and licensed under the GPLv2 or later.
 
 == Changelog ==
 
+= 1.0.2 =
+* All database access now goes through one prepared, cached gateway. Reports and dashboards are faster on sites with a persistent object cache (Redis, Memcached).
+* Passes the WordPress.org Plugin Check with no errors or warnings.
+
 = 1.0.1 =
 * Links in the plugin header, Documentation page and docs now point to the new repository address, github.com/katulubapaul/YourSiteAds.
 
@@ -93,6 +97,9 @@ YourSiteAds is © 2026 Katuluba Paul and licensed under the GPLv2 or later.
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Faster dashboards with object caching and a cleaner database layer. No settings or data change.
 
 = 1.0.1 =
 Updates links to the new repository address. No functional changes.

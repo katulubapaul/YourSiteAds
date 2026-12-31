@@ -7,6 +7,8 @@
 
 namespace YourSiteAds\Optimization;
 
+use YourSiteAds\Database\Db;
+
 use WP_Error;
 use YourSiteAds\Ads\AdRepository;
 use YourSiteAds\Core\Clock;
@@ -49,7 +51,6 @@ class OptimizationLog {
 	 * @return int Number of changes.
 	 */
 	public function auto_apply(): int {
-		global $wpdb;
 		$table = Tables::opt_log();
 		$since = gmdate( 'Y-m-d H:i:s', Clock::local_ts() - 7 * DAY_IN_SECONDS );
 		$n     = 0;
@@ -57,7 +58,7 @@ class OptimizationLog {
 			if ( ! $rec['auto'] || 'weight_override' !== ( $rec['action']['kind'] ?? '' ) ) {
 				continue;
 			}
-			$recent = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE ad_id = %d AND placement_id = %d AND created_at >= %s AND reverted_at IS NULL', $table, $rec['action']['ad_id'], $rec['action']['placement_id'], $since ) );
+			$recent = (int) Db::value( 'SELECT COUNT(*) FROM %i WHERE ad_id = %d AND placement_id = %d AND created_at >= %s AND reverted_at IS NULL', array( $table, $rec['action']['ad_id'], $rec['action']['placement_id'], $since ) );
 			if ( $recent ) {
 				continue;
 			}
@@ -76,7 +77,6 @@ class OptimizationLog {
 	 * @return array<string,mixed>|WP_Error
 	 */
 	private function execute( array $rec, bool $automatic ) {
-		global $wpdb;
 		$action = $rec['action'];
 		switch ( $action['kind'] ) {
 			case 'weight_override':
@@ -95,7 +95,7 @@ class OptimizationLog {
 				return new WP_Error( 'yoursiteads_unknown_action', __( 'Unknown optimization action.', 'yoursiteads' ), array( 'status' => 400 ) );
 		}
 
-		$wpdb->insert(
+		$log_id = Db::insert(
 			Tables::opt_log(),
 			array(
 				'ad_id'        => (int) ( $action['ad_id'] ?? 0 ),
@@ -111,7 +111,7 @@ class OptimizationLog {
 			),
 			array( '%d', '%d', '%s', '%s', '%s', '%s', '%s', '%d', '%d', '%s' )
 		);
-		$entry = $this->find( (int) $wpdb->insert_id );
+		$entry  = $this->find( $log_id );
 		do_action( 'yoursiteads_optimization_applied', $entry );
 		return $entry;
 	}
@@ -123,7 +123,6 @@ class OptimizationLog {
 	 * @return array<string,mixed>|WP_Error
 	 */
 	public function revert( int $id ) {
-		global $wpdb;
 		$entry = $this->find( $id );
 		if ( ! $entry ) {
 			return new WP_Error( 'yoursiteads_not_found', __( 'Log entry not found.', 'yoursiteads' ), array( 'status' => 404 ) );
@@ -149,7 +148,7 @@ class OptimizationLog {
 				$this->placements->update( $entry['placement_id'], array( 'strategy' => $entry['old_value'] ) );
 				break;
 		}
-		$wpdb->update(
+		Db::update(
 			Tables::opt_log(),
 			array(
 				'reverted_at' => Clock::now(),
@@ -198,9 +197,8 @@ class OptimizationLog {
 	 * @return array<string,mixed>|null
 	 */
 	public function find( int $id ): ?array {
-		global $wpdb;
 		$table = Tables::opt_log();
-		$row   = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE id = %d', $table, $id ), ARRAY_A );
+		$row   = Db::row( 'SELECT * FROM %i WHERE id = %d', array( $table, $id ) );
 		return $row ? self::format( $row ) : null;
 	}
 
@@ -211,11 +209,10 @@ class OptimizationLog {
 	 * @return array<int,array<string,mixed>>
 	 */
 	public function recent( int $limit = 50 ): array {
-		global $wpdb;
 		$table = Tables::opt_log();
 		$ads   = Tables::ads();
 		$pl    = Tables::placements();
-		$rows  = $wpdb->get_results( $wpdb->prepare( 'SELECT l.*, a.title AS ad_title, p.name AS placement_name FROM %i l LEFT JOIN %i a ON a.id = l.ad_id LEFT JOIN %i p ON p.id = l.placement_id ORDER BY l.id DESC LIMIT %d', $table, $ads, $pl, $limit ), ARRAY_A );
+		$rows  = Db::results( 'SELECT l.*, a.title AS ad_title, p.name AS placement_name FROM %i l LEFT JOIN %i a ON a.id = l.ad_id LEFT JOIN %i p ON p.id = l.placement_id ORDER BY l.id DESC LIMIT %d', array( $table, $ads, $pl, $limit ) );
 		return array_map( array( self::class, 'format' ), (array) $rows );
 	}
 

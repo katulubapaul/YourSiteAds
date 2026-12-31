@@ -7,6 +7,8 @@
 
 namespace YourSiteAds\Ads;
 
+use YourSiteAds\Database\Db;
+
 use YourSiteAds\Database\Repository;
 use YourSiteAds\Database\Tables;
 
@@ -96,8 +98,7 @@ class AdRepository extends Repository {
 	 * @return array<string,int>
 	 */
 	public function status_counts(): array {
-		global $wpdb;
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT status, COUNT(*) AS n FROM %i GROUP BY status', $this->table() ), ARRAY_A );
+		$rows = Db::results( 'SELECT status, COUNT(*) AS n FROM %i GROUP BY status', array( $this->table() ) );
 		$out  = array_fill_keys( AdService::statuses(), 0 );
 		foreach ( (array) $rows as $row ) {
 			$out[ $row['status'] ] = (int) $row['n'];
@@ -113,8 +114,7 @@ class AdRepository extends Repository {
 	 * @param int $clicks      Clicks.
 	 */
 	public function set_counters( int $id, int $impressions, int $clicks ): void {
-		global $wpdb;
-		$wpdb->update(
+		Db::update(
 			$this->table(),
 			array(
 				'total_impressions' => $impressions,
@@ -133,10 +133,9 @@ class AdRepository extends Repository {
 	 * @param int    $id     Parent ID.
 	 */
 	public function detach( string $column, int $id ): void {
-		global $wpdb;
 		if ( ! in_array( $column, array( 'campaign_id', 'advertiser_id' ), true ) ) {
 			return;
 		}
-		$wpdb->update( $this->table(), array( $column => 0 ), array( $column => $id ), array( '%d' ), array( '%d' ) );
+		Db::update( $this->table(), array( $column => 0 ), array( $column => $id ), array( '%d' ), array( '%d' ) );
 	}
 }
